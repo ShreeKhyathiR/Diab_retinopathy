@@ -1,0 +1,355 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | Diabetes AI Care</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--ink:#10254d;--mute:#5b6f96;--blue:#2878f8;--line:#e1e9f7}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans","Segoe UI",sans-serif;color:var(--ink);background:#f5f8ff;font-size:14px}
+a{color:inherit;text-decoration:none}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:flex;min-height:100vh}
+.side{width:250px;flex:none;background:#fff;border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;padding:0 10px 18px;color:var(--blue)}
+.brand svg{width:34px;height:34px}.brand b{display:block;font-size:17px;color:var(--ink)}.brand small{color:var(--mute)}
+.nav{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;color:#3a4f7a;font-weight:500}
+.nav:hover{background:#f0f5ff}.nav.on{background:#e3eeff;color:var(--blue)}
+.main{flex:1;min-width:0}
+.top{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:0 32px}
+.ib{position:relative;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center}
+.badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e0475b;color:#fff;font-size:11px;font-weight:700;line-height:20px;text-align:center;display:none}
+.badge.on{display:block}
+.lang{position:relative;display:flex;align-items:center}
+.lang svg{position:absolute;pointer-events:none;color:#3a4f7a;width:18px;height:18px}
+.lang .g{left:12px}.lang .ch{right:11px;width:15px;height:15px}
+.lang select{appearance:none;-webkit-appearance:none;font:inherit;color:inherit;height:42px;padding:0 34px 0 38px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;cursor:pointer}
+.lang select:hover{background:#f0f5ff}
+.av{width:38px;height:38px;border-radius:50%;background:#cfe0ff;color:var(--blue);display:grid;place-items:center;font-weight:700}
+.lo{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+.lo:hover{background:#f0f5ff}
+.page{padding:28px 32px 40px;display:flex;flex-direction:column;gap:20px;max-width:1190px}
+h1{margin:0;font-size:28px;letter-spacing:-.02em}
+.sub{margin:4px 0 0;color:var(--mute)}
+h2{margin:0;font-size:17px}
+.banner{display:flex;gap:14px;align-items:center;border-radius:16px;padding:18px 20px;border:1px solid}
+.banner .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;flex:none}
+.banner b{display:block;font-size:17px}.banner span{font-size:13px}
+.b-ok{background:#edfaf7;border-color:#c8efe6;color:#0c7a5f}
+.b-warn{background:#fff8e6;border-color:#f8e4b5;color:#8a5a00}
+.b-bad{background:#fff1f3;border-color:#fcd9df;color:#b3283d}
+.b-na{background:#f0f4fb;border-color:var(--line);color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{border-radius:16px;padding:18px;border:1px solid}
+.stat .t{display:flex;align-items:center;gap:10px;font-weight:600}
+.stat .i{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.stat .v{font-size:32px;font-weight:800;margin:14px 0 8px;letter-spacing:-.02em}.stat .v small{font-size:14px;font-weight:500;color:var(--mute)}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700}
+.p-ok{background:#d9f6ec;color:#0c7a5f}.p-warn{background:#fff0cf;color:#9a6200}.p-bad{background:#ffdfe4;color:#b3283d}.p-na{background:#eef1f7;color:var(--mute)}
+.charts{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(35,77,137,.04)}
+.card h2{margin-bottom:12px}
+.cv{position:relative;height:220px}
+.al{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #eef2fa}
+.al:last-child{border:0;padding-bottom:0}.al p{margin:0;line-height:1.4}
+.empty{color:var(--mute);padding:6px 0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}}
+@media(max-width:860px){
+.app{flex-direction:column}
+.side{width:100%;height:auto;position:static;flex-direction:row;overflow-x:auto;padding:10px;align-items:center}
+.brand{padding:0 10px 0 4px}.brand small{display:none}.nav{white-space:nowrap}
+.top{padding:0 16px}.page{padding:18px 14px 40px}
+}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.stat .v{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.4 0z"/><path d="M12 10v6M9 13h6"/></svg><div><b>Diabetes AI Care</b><small>Your Health, Our Priority</small></div></div>
+  <a class="nav" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a class="nav on" href="/dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Dashboard</a>
+  <a class="nav" href="/monitoring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Monitoring</a>
+  <a class="nav" href="/dr-detection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Retinopathy Detection</a>
+  <a class="nav" href="/ai-doctor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-1"/><circle cx="19" cy="13" r="2"/></svg>AI Doctor</a>
+  <a class="nav" href="/medications-appointments"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Medication &amp; Appointments</a>
+  <a class="nav" href="/nutrition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-2-6-1-6 4 0 5 3 9 6 9s6-4 6-9c0-5-4-6-6-4zM12 7c0-2 1-4 3-4"/></svg>Nutrition &amp; Diet</a>
+  <a class="nav" href="/profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</a>
+</aside>
+
+<div class="main">
+  <header class="top">
+    <div class="lang"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><select id="lang" data-lang aria-label="Language"></select><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+    <a class="ib" href="/medications-appointments" aria-label="Reminders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="badge" id="badge"></span></a>
+    <a href="/profile" style="display:flex;gap:10px;align-items:center;font-weight:600"><div class="av" id="av">U</div><span id="uname">User</span></a>
+    <button type="button" class="lo" id="logout">Log out</button>
+  </header>
+
+  <div class="page">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div><h1>Dashboard</h1><p class="sub" id="updated">Latest readings</p></div>
+      <button type="button" class="lo" id="enableAlerts">Turn on health alerts</button>
+    </div>
+
+    <div id="banner" class="banner b-na"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></span><div><b>Checking…</b></div></div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="charts">
+      <div class="card"><h2>Glucose</h2><div class="cv"><canvas id="c-glucose"></canvas></div></div>
+      <div class="card"><h2>Heart rate</h2><div class="cv"><canvas id="c-heart"></canvas></div></div>
+      <div class="card"><h2>Temperature</h2><div class="cv"><canvas id="c-temp"></canvas></div></div>
+      <div class="card"><h2>Hydration</h2><div class="cv"><canvas id="c-hydration"></canvas></div></div>
+    </div>
+
+    <div class="card" id="alertsCard" style="display:none"><h2>Alerts</h2><div id="alerts"><div class="empty">Loading…</div></div></div>
+  </div>
+</div>
+</div>
+
+<script>
+const uid=localStorage.getItem("user_id");
+if(!uid){location.href="/login"}
+const $=id=>document.getElementById(id);
+
+/* ===================== LANGUAGE ===================== */
+// The choice is saved in localStorage key "lang" so other pages can read the same value.
+const LANGS=[["en","English"],["hi","हिन्दी"],["kn","ಕನ್ನಡ"],["ta","தமிழ்"],["te","తెలుగు"],["ml","മലയാളം"]];
+const LOC={en:undefined,hi:"hi-IN",kn:"kn-IN",ta:"ta-IN",te:"te-IN",ml:"ml-IN"},LI={hi:0,kn:1,ta:2,te:3,ml:4};
+let lang=localStorage.getItem("lang");if(!LANGS.some(l=>l[0]===lang))lang="en";
+// English text : [Hindi, Kannada, Tamil, Telugu, Malayalam]
+const PAGE="Dashboard";
+const T={
+"Your Health, Our Priority":['आपका स्वास्थ्य, हमारी प्राथमिकता','ನಿಮ್ಮ ಆರೋಗ್ಯ, ನಮ್ಮ ಆದ್ಯತೆ','உங்கள் ஆரோக்கியம், எங்கள் முன்னுரிமை','మీ ఆరోగ్యం, మా ప్రాధాన్యత','നിങ്ങളുടെ ആരോഗ്യം, ഞങ്ങളുടെ മുൻഗണന'],
+"Home":['होम','ಮುಖಪುಟ','முகப்பு','హోమ్','ഹോം'],
+"Dashboard":['डैशबोर्ड','ಡ್ಯಾಶ್‌ಬೋರ್ಡ್','டாஷ்போர்டு','డాష్‌బోర్డ్','ഡാഷ്ബോർഡ്'],
+"Monitoring":['निगरानी','ಮೇಲ್ವಿಚಾರಣೆ','கண்காணிப்பு','పర్యవేక్షణ','നിരീക്ഷണം'],
+"Retinopathy Detection":['रेटिनोपैथी जांच','ರೆಟಿನೋಪತಿ ಪತ್ತೆ','ரெட்டினோபதி கண்டறிதல்','రెటినోపతి గుర్తింపు','റെറ്റിനോപ്പതി കണ്ടെത്തൽ'],
+"AI Doctor":['एआई डॉक्टर','ಎಐ ವೈದ್ಯ','AI மருத்துவர்','AI డాక్టర్','എഐ ഡോക്ടർ'],
+"Medication & Appointments":['दवाएं और अपॉइंटमेंट','ಔಷಧಿ ಮತ್ತು ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್‌ಗಳು','மருந்துகள் & சந்திப்புகள்','మందులు & అపాయింట్‌మెంట్లు','മരുന്നുകളും അപ്പോയിന്റ്മെന്റുകളും'],
+"Nutrition & Diet":['पोषण और आहार','ಪೋಷಣೆ ಮತ್ತು ಆಹಾರ','ஊட்டச்சத்து & உணவு','పోషణ & ఆహారం','പോഷകാഹാരവും ഭക്ഷണക്രമവും'],
+"Profile":['प्रोफ़ाइल','ಪ್ರೊಫೈಲ್','சுயவிவரம்','ప్రొఫైల్','പ്രൊഫൈൽ'],
+"Log out":['लॉग आउट','ಲಾಗ್ ಔಟ್','வெளியேறு','లాగ్ అవుట్','ലോഗ് ഔട്ട്'],
+"Language":['भाषा','ಭಾಷೆ','மொழி','భాష','ഭാഷ'],
+"Reminders":['रिमाइंडर','ರಿಮೈಂಡರ್‌ಗಳು','நினைவூட்டல்கள்','రిమైండర్లు','റിമൈൻഡറുകൾ'],
+"Latest readings":['नवीनतम रीडिंग','ಇತ್ತೀಚಿನ ರೀಡಿಂಗ್‌ಗಳು','சமீபத்திய அளவீடுகள்','తాజా రీడింగ్‌లు','ഏറ്റവും പുതിയ റീഡിംഗുകൾ'],
+"Updated {t}":['अंतिम अपडेट: {t}','ನವೀಕರಿಸಲಾಗಿದೆ: {t}','புதுப்பிக்கப்பட்டது: {t}','నవీకరించబడింది: {t}','അപ്ഡേറ്റ് ചെയ്തത്: {t}'],
+"Checking…":['जांच हो रही है…','ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…','சரிபார்க்கிறது…','తనిఖీ చేస్తోంది…','പരിശോധിക്കുന്നു…'],
+"No readings yet":['अभी तक कोई रीडिंग नहीं','ಇನ್ನೂ ಯಾವುದೇ ರೀಡಿಂಗ್ ಇಲ್ಲ','இன்னும் அளவீடுகள் இல்லை','ఇంకా రీడింగ్‌లు లేవు','ഇതുവരെ റീഡിംഗുകൾ ഇല്ല'],
+"Critical":['गंभीर','ಗಂಭೀರ','கடுமையான','తీవ్రమైన','ഗുരുതരം'],
+"Warning":['चेतावनी','ಎಚ್ಚರಿಕೆ','எச்சரிக்கை','హెచ్చరిక','മുന്നറിയിപ്പ്'],
+"All normal":['सब सामान्य','ಎಲ್ಲವೂ ಸಾಮಾನ್ಯ','அனைத்தும் இயல்பு','అన్నీ సాధారణం','എല്ലാം സാധാരണം'],
+"Everything is in range.":['सब कुछ सामान्य सीमा में है।','ಎಲ್ಲವೂ ಸಾಮಾನ್ಯ ಮಿತಿಯಲ್ಲಿದೆ.','அனைத்தும் இயல்பான வரம்பில் உள்ளது.','అన్నీ సాధారణ పరిధిలో ఉన్నాయి.','എല്ലാം സാധാരണ പരിധിയിലാണ്.'],
+"Check: ":['जांचें: ','ಪರಿಶೀಲಿಸಿ: ','சரிபார்க்கவும்: ','తనిఖీ చేయండి: ','പരിശോധിക്കുക: '],
+"Glucose":['ग्लूकोज़','ಗ್ಲೂಕೋಸ್','குளுக்கோஸ்','గ్లూకోజ్','ഗ്ലൂക്കോസ്'],
+"Heart rate":['हृदय गति','ಹೃದಯ ಬಡಿತ','இதயத் துடிப்பு','హృదయ స్పందన రేటు','ഹൃദയമിടിപ്പ്'],
+"Temperature":['तापमान','ತಾಪಮಾನ','வெப்பநிலை','ఉష్ణోగ్రత','താപനില'],
+"Hydration":['हाइड्रेशन','ಜಲಸಂಚಯನ','நீரேற்றம்','హైడ్రేషన్','ജലാംശം'],
+"Normal":['सामान्य','ಸಾಮಾನ್ಯ','இயல்பு','సాధారణం','സാധാരണം'],
+"Check":['जांचें','ಪರಿಶೀಲಿಸಿ','சரிபார்','తనిఖీ','പരിശോധിക്കുക'],
+"Alert":['अलर्ट','ಅಲರ್ಟ್','எச்சரிக்கை','అలర్ట్','അലർട്ട്'],
+"No data":['कोई डेटा नहीं','ಡೇಟಾ ಇಲ್ಲ','தரவு இல்லை','డేటా లేదు','ഡാറ്റ ഇല്ല'],
+"Alerts":['अलर्ट','ಎಚ್ಚರಿಕೆಗಳು','எச்சரிக்கைகள்','హెచ్చరికలు','അലേർട്ടുകൾ'],
+"Loading…":['लोड हो रहा है…','ಲೋಡ್ ಆಗುತ್ತಿದೆ…','ஏற்றுகிறது…','లోడ్ అవుతోంది…','ലോഡ് ചെയ്യുന്നു…'],
+"No data yet.":['अभी कोई डेटा नहीं।','ಇನ್ನೂ ಡೇಟಾ ಇಲ್ಲ.','இன்னும் தரவு இல்லை.','ఇంకా డేటా లేదు.','ഇതുവരെ ഡാറ്റ ഇല്ല.'],
+"No alerts. Everything looks normal.":['कोई अलर्ट नहीं। सब कुछ सामान्य दिख रहा है।','ಯಾವುದೇ ಎಚ್ಚರಿಕೆಗಳಿಲ್ಲ. ಎಲ್ಲವೂ ಸಾಮಾನ್ಯವಾಗಿದೆ.','எச்சரிக்கைகள் இல்லை. அனைத்தும் இயல்பாக உள்ளது.','హెచ్చరికలు లేవు. అన్నీ సాధారణంగా ఉన్నాయి.','അലേർട്ടുകളൊന്നുമില്ല. എല്ലാം സാധാരണമായി കാണുന്നു.'],
+"Could not load alerts.":['अलर्ट लोड नहीं हो सके।','ಎಚ್ಚರಿಕೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.','எச்சரிக்கைகளை ஏற்ற முடியவில்லை.','హెచ్చరికలను లోడ్ చేయలేకపోయాం.','അലേർട്ടുകൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.'],
+"Manual entry":['मनुअल यूश्यर्','मनुआल नमोदे','कैइप्पिट्यतुम्','मनुअल् नमोद्दुआ','मनुआल नमोदे'],
+"Turn on health alerts":['स्वास्थ्य अलर्ट चालू करें','आरोग्य अआलर्ट्गळु ओनुत्तोळे','चुक्क्वाॄत्तुम् आलर्ट्कळुीये','आरोग्यम् হेच्चरिकल्स् ओन्चेयु','आरोग्यं अलर्ट्कळुत्तेरिच्चुक्कं'],
+"Health alerts are on":['स्वास्थ्य अलर्ट चालू हैं','आरोग्य अआलर्ट्गळु ओनागिदे','चुक्क्वाॄत्तुम् आलर्ट्कळु गॆनप्पुक्कुेत्तु','आरोग्यम् হेच्चरिकल्स् ओन्दानुन्नायु','आरोग्यं अलर्ट्कळु ओनाय्त्तेआरुन्नु'],
+"Alerts on":['अलर्ट चालू','अआलर्ट्गळु ओन्','आलर्ट्कळु ओन्','হेच्चरिकल्स् ओन्','अलर्ट्कळु ओन्'],
+"Alerts not supported here.":['यहां अलर्ट समर्थित नहीं हैं।','इल्लि अआलर्ट्गळु बेम्बाले इल्ले','इंग्क्कुत्तुम् आलर्ट्कळु आतरव्त्तुम् इल्लै','इक्कडे হेच्चरिकल्स् मद्दुआडु कादु','इविडे अलर्ट्कळु पिन्तिक्षेपिक्कल्ले'],
+"Allow notifications in Chrome site settings.":['Chrome साइट सेटिंग्स में सूचनाएं अनुमति दें।','Chrome साइट् सेट्टिंग्स्नल्लि नोटिफिकेशन्गळु अनुमति नीड्डे','Chrome तळणैमैप्पाड्यिल् अमर्तिप्पुे आनुमत्ति वेळ्क्कवुम्','Chrome साइट् सेटिंग्स्लो नोटिफिकेशन्स् अनुमति इआल्पाडु','Chrome साइट् क्रमेत्कळ्ल्ले नोटिफिकेशन्कृ अनुमति न्नुक्कुके'],
+"Could not load push key.":['पुश कुंजी लोड नहीं हो सकी।','पुश् कीएलि लोड् आगलुवले','पुश् वीत्तुप्पाड्यिल् ऒम्त्तुम् िल्लै','पुश् कीं लोड् चेययलेदु','पुश् कीअ् लोड् चेय्यान् साध्यमाय्त्तेआरुन्नु'],
+"Could not turn on alerts":['अलर्ट चालू नहीं हो सके','अआलर्ट्गळु ओन् माडल्लुवले','आलर्ट्कळुेय्त्तुम् विफलमान्त्तु','হेच्चरिकल्स् ओन् चेययलेदु','अलर्ट्कळु ओनाओळ्त्तेआरुन्नु'],
+};
+const R=[];
+const tr=k=>(lang==="en"||!T[k])?k:T[k][LI[lang]];
+function tx(s){
+  if(lang==="en")return s;
+  const v=s.trim();
+  if(T[v])return s.replace(v,()=>T[v][LI[lang]]);
+  for(const[re,t]of R){if(re.test(s))return s.replace(re,t[LI[lang]])}
+  return s;
+}
+const skip={acceptNode:n=>n.parentElement&&n.parentElement.closest("script,style,.nt,select#lang")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT};
+function applyLang(){
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,skip);let n;
+  while(n=w.nextNode()){
+    if(n.__o===undefined)n.__o=n.nodeValue;
+    const t=tx(n.__o);if(n.nodeValue!==t)n.nodeValue=t;
+  }
+  document.querySelectorAll("[placeholder],[aria-label],[title]").forEach(el=>{
+    el.__a=el.__a||{};
+    ["placeholder","aria-label","title"].forEach(a=>{
+      if(!el.hasAttribute(a))return;
+      if(!(a in el.__a))el.__a[a]=el.getAttribute(a);
+      const t=tx(el.__a[a]);if(el.getAttribute(a)!==t)el.setAttribute(a,t);
+    });
+  });
+  document.title=tx(PAGE)+" | Diabetes AI Care";
+}
+// Translate new content automatically whenever the page renders it
+let raf;new MutationObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(applyLang)}).observe(document.body,{childList:true,subtree:true});
+const sel=document.querySelector("select[data-lang]")||$("lang");
+sel.innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join("");sel.value=lang;
+document.documentElement.lang=lang;
+sel.onchange=()=>{lang=sel.value;localStorage.setItem("lang",lang);document.documentElement.lang=lang;applyLang();if(typeof onLang==="function")onLang()};
+/* =================== END LANGUAGE =================== */
+
+const SV=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+function ts(s){if(!s)return new Date(NaN);let t=String(s).replace(" ","T");if(!/[zZ]|[+-]\d\d:?\d\d$/.test(t))t+="Z";return new Date(t)}
+const fmt=s=>{const d=ts(s); if(isNaN(d)) return String(s||""); return d.toLocaleString(LOC[lang]||"en-IN",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});};
+const fmtFull=s=>{const d=ts(s); if(isNaN(d)) return String(s||""); return d.toLocaleString(LOC[lang]||"en-IN",{year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});};
+
+$("logout").onclick=()=>{["user_id","user_name","name"].forEach(k=>localStorage.removeItem(k));location.href="/"};
+const _ea=$("enableAlerts"); if(_ea) _ea.onclick=enableNotifications;
+if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").then(refreshAlertButton).catch(()=>{});
+fetch("/api/profile/"+uid).then(r=>r.json()).then(p=>{if(p&&p.name){$("uname").textContent=p.name;$("av").textContent=p.name[0].toUpperCase()}}).catch(()=>{});
+
+// level: 0 normal, 1 warning, 2 critical (same thresholds as the backend)
+const lvl=(v,cl,ch,wl,wh)=>(v<cl||v>ch)?2:(v<wl||v>wh)?1:0;
+const METRICS=[
+ {k:"glucose",l:"Glucose",u:"mg/dL",c:"#2878f8",bg:"#eef5ff",bd:"#d3e4ff",ic:'<path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.4 0z"/>',lv:v=>lvl(v,54,250,70,180),canvas:"c-glucose"},
+ {k:"heart_rate",l:"Heart rate",u:"bpm",c:"#e0475b",bg:"#fff1f3",bd:"#fcd9df",ic:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',lv:v=>lvl(v,40,130,50,110),canvas:"c-heart"},
+ {k:"temperature",l:"Temperature",u:"°C",c:"#7a5af8",bg:"#f4f0ff",bd:"#e1d7ff",ic:'<path d="M14 14.8V3a2 2 0 0 0-4 0v11.8a4 4 0 1 0 4 0z"/>',lv:v=>lvl(v,35,39,36,37.8),canvas:"c-temp"},
+ {k:"hydration",l:"Hydration",u:"%",c:"#0e9f8a",bg:"#edfaf7",bd:"#c8efe6",ic:'<path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.4 0z"/>',lv:v=>v<30?2:(v<45||v>90)?1:0,canvas:"c-hydration"}
+];
+const PILL=[["Normal","p-ok"],["Check","p-warn"],["Alert","p-bad"]];
+
+function render(latest){
+  const has=latest&&latest.glucose!==undefined;
+  $("stats").innerHTML=METRICS.map(m=>{
+    const v=has?latest[m.k]:null,ok=v!==null&&v!==undefined;
+    const p=ok?PILL[m.lv(v)]:["No data","p-na"];
+    return '<div class="stat" style="background:'+m.bg+';border-color:'+m.bd+'"><div class="t"><span class="i" style="color:'+m.c+'">'+SV(m.ic)+'</span>'+m.l+'</div>'+
+      '<div class="v">'+(ok?v:"—")+' <small>'+m.u+'</small></div><span class="pill '+p[1]+'">'+p[0]+'</span></div>';
+  }).join("");
+
+  const b=$("banner");
+  if(!has){b.className="banner b-na";b.innerHTML='<span class="ic">'+SV('<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>')+'</span><div><b>No readings yet</b></div>';return}
+  $("updated").textContent=tr("Updated {t}").replace("{t}",fmt(latest.timestamp));
+  const crit=[],warn=[];
+  METRICS.forEach(m=>{const l=m.lv(latest[m.k]);if(l===2)crit.push(tr(m.l));else if(l===1)warn.push(tr(m.l))});
+  if(crit.length){b.className="banner b-bad";b.innerHTML='<span class="ic">'+SV('<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01')+'</span><div><b>Critical</b><span>'+tr("Check: ")+crit.join(", ")+'</span></div>'}
+  else if(warn.length){b.className="banner b-warn";b.innerHTML='<span class="ic">'+SV('<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>')+'</span><div><b>Warning</b><span>'+tr("Check: ")+warn.join(", ")+'</span></div>'}
+  else{b.className="banner b-ok";b.innerHTML='<span class="ic">'+SV('<path d="M5 12l5 5 9-10"/>')+'</span><div><b>All normal</b><span>Everything is in range.</span></div>'}
+}
+
+function chart(m,hist){
+  const el=$(m.canvas);
+  const gl=m.k==="glucose";
+  let rows=hist;
+  if(gl){
+    const entries=(DATA.g||[]).filter(x=>x&&x.glucose!==undefined&&x.glucose!==null&&x.timestamp);
+    rows=[
+      ...hist,
+      ...entries.map(e=>({timestamp:e.timestamp,glucose:e.glucose,source:e.source||"manual"}))
+    ].filter(r=>r&&r[m.k]!==undefined&&r[m.k]!==null&&!isNaN(ts(r.timestamp)))
+     .sort((a,b)=>ts(a.timestamp)-ts(b.timestamp));
+  }
+  if(!rows.length){el.parentElement.innerHTML='<div class="empty">No data yet.</div>';return}
+  const pointBorderColors=gl?rows.map(r=>r.source==="manual"?"#f59a1a":m.c):m.c;
+  const chartObj=new Chart(el,{type:"line",
+    data:{labels:rows.map(r=>fmt(r.timestamp)),datasets:[{data:rows.map(r=>r[m.k]),borderColor:m.c,backgroundColor:m.c+"22",fill:true,tension:.35,borderWidth:2.5,pointRadius:3,pointBackgroundColor:"#fff",pointBorderColor:pointBorderColors,pointBorderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"nearest",intersect:false},
+      plugins:{legend:{display:false},tooltip:{callbacks:{
+        title:ctx=>fmtFull(rows[ctx[0].dataIndex]&&rows[ctx[0].dataIndex].timestamp),
+        label:ctx=>{
+          const base=ctx.parsed.y+" "+m.u;
+          const r=rows[ctx.dataIndex];
+          return gl&&r&&r.source==="manual"?[base,tr("Manual entry")]:base;
+        }
+      }}},
+      scales:{x:{ticks:{maxTicksLimit:8,autoSkip:true,maxRotation:0,minRotation:0,color:"#5b6f96",font:{size:11}},grid:{display:false}},y:{ticks:{color:"#5b6f96",font:{size:11}},grid:{color:"rgba(120,140,180,.15)"}}}}});
+  if(gl) chartObj._rows=rows;
+}
+
+let DATA=null;
+// Called when the user picks another language: redraw the banner, cards and chart dates
+function onLang(){
+  if(!DATA)return;
+  render(DATA.l);
+  METRICS.forEach(m=>{const el=$(m.canvas),c=el&&Chart.getChart(el);if(c){
+    const rows=(m.k==="glucose"&&c._rows)?c._rows:DATA.h;
+    c.data.labels=rows.map(r=>fmt(r.timestamp));
+    c.update();
+  }});
+}
+
+async function loadBadge(){
+  try{
+    const r=await fetch("/api/reminders/"+encodeURIComponent(uid));
+    const a=await r.json();
+    const n=Array.isArray(a)?a.filter(x=>x.status==="active").length:0;
+    const b=$("badge"); if(b){b.textContent=n||""; b.classList.toggle("on",n>0);}
+  }catch{}
+}
+async function load(){
+  try{
+    loadBadge();
+    const [l,h,g,ge]=await Promise.all([
+      fetch("/api/latest-health-data?user_id="+encodeURIComponent(uid)).then(r=>r.json()),
+      fetch("/api/health-history?user_id="+encodeURIComponent(uid)+"&limit=48").then(r=>r.json()),
+      fetch("/api/latest-glucose/"+encodeURIComponent(uid)).then(r=>r.json()).catch(()=>null),
+      fetch("/api/glucose-entry/"+encodeURIComponent(uid)).then(r=>r.json()).catch(()=>[])
+    ]);
+    const latest = (l && l.glucose!==undefined) ? {...l} : {};
+    if(g && g.glucose!==undefined && g.glucose!==null){
+      // show latest glucose across simulator + manual (matches profile/AI doctor)
+      latest.glucose = g.glucose;
+      latest.glucose_source = g.source;
+      latest.glucose_timestamp = g.timestamp;
+      if(!latest.timestamp) latest.timestamp = g.timestamp;
+    }
+    render(latest);
+    const hist=Array.isArray(h)?h:[];
+    const gEntries=Array.isArray(ge)?ge:[];
+    DATA={l:latest,h:hist,g:gEntries};
+    METRICS.forEach(m=>chart(m,hist));
+  }catch(e){console.error("Dashboard error:",e);render(null)}
+}
+
+async function enableNotifications(){
+  try{
+    if(!("Notification" in window) || !("serviceWorker" in navigator)) { toast(tr("Alerts not supported here.")); return; }
+    const perm = await Notification.requestPermission();
+    if(perm!=="granted"){ toast(tr("Allow notifications in Chrome site settings.")); return; }
+    const reg = await navigator.serviceWorker.register("/sw.js");
+    const keyRes = await fetch("/api/push-public-key");
+    if(!keyRes.ok){ toast(tr("Could not load push key.")); return; }
+    const {publicKey} = await keyRes.json();
+    function b64ToU8(b64){ const pad="=".repeat((4-b64.length%4)%4); const base=(b64+pad).replace(/-/g,"+").replace(/_/g,"/"); const raw=atob(base); const out=new Uint8Array(raw.length); for(let i=0;i<raw.length;i++) out[i]=raw.charCodeAt(i); return out; }
+    let sub = await reg.pushManager.getSubscription();
+    if(!sub){ sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToU8(publicKey)}); }
+    const j=sub.toJSON();
+    const save = await fetch("/api/push-subscriptions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user_id:+uid, endpoint:j.endpoint, p256dh_key:j.keys.p256dh, auth_key:j.keys.auth})});
+    if(!save.ok) throw new Error();
+    toast(tr("Health alerts are on"));
+    const b=$("enableAlerts"); if(b) b.textContent=tr("Alerts on");
+  }catch(e){ console.error(e); toast(tr("Could not turn on alerts")); }
+}
+
+async function refreshAlertButton(){
+  if(!("Notification" in window) || !("serviceWorker" in navigator)) return;
+  try{
+    if(Notification.permission!=="granted") return;
+    const reg=await navigator.serviceWorker.getRegistration("/sw.js");
+    const sub=reg && await reg.pushManager.getSubscription();
+    if(sub){const b=$("enableAlerts"); if(b) b.textContent=tr("Alerts on");}
+  }catch{}
+}
+
+function toast(msg){ let t=$("toast"); if(!t){t=document.createElement("div");t.id="toast";t.style.cssText="position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#10254d;color:#fff;padding:10px 16px;border-radius:10px;font:600 13px/1.3 'Plus Jakarta Sans',sans-serif;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.2)";document.body.appendChild(t);} t.textContent=msg; t.style.display="block"; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display="none",2600); }
+
+if(uid)load();
+</script>
+</body>
+</html>
+
+
+

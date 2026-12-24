@@ -1,0 +1,634 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitoring | Diabetes AI Care</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#10254d;--mute:#5b6f96;--blue:#2878f8;--line:#e1e9f7;--bg:#f5f8ff;--green:#16a37f;--amber:#d98a0b;--red:#e0475b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+i[data-i]{display:inline-flex;width:20px;height:20px}
+i svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:#fff;border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.side svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.brand{display:flex;gap:10px;align-items:center;padding:0 10px 18px;color:var(--blue)}
+.brand svg{width:34px;height:34px}.brand b{display:block;font-size:17px;color:var(--ink)}.brand small{color:var(--mute)}
+.nav{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;color:#3a4f7a;font-weight:500}
+.nav:hover{background:#f0f5ff}.nav.on{background:#e3eeff;color:var(--blue)}
+.top{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:0 28px}
+.ib{position:relative;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e0475b;color:#fff;font-size:11px;font-weight:700;line-height:20px;text-align:center;display:none}
+.badge.on{display:block}
+.lang{position:relative;display:flex;align-items:center}
+.lang svg{position:absolute;pointer-events:none;color:#3a4f7a;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lang .g{left:12px}.lang .ch{right:11px;width:15px;height:15px}
+.lang select{appearance:none;-webkit-appearance:none;font:inherit;color:inherit;height:42px;padding:0 34px 0 38px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;cursor:pointer}
+.lang select:hover{background:#f0f5ff}
+.av{width:38px;height:38px;border-radius:50%;background:#cfe0ff;color:var(--blue);display:grid;place-items:center;font-weight:700}
+.lo{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+.lo:hover{background:#f0f5ff}
+.page{padding:26px 28px 40px}
+h1{margin:0 0 4px;font-size:28px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.col{display:grid;gap:20px;min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(35,77,137,.04)}
+.card h2{margin:0;font-size:17px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.link{color:var(--blue);background:none;border:0;cursor:pointer;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{border-radius:16px;padding:16px;border:1px solid}
+.stat .t{display:flex;align-items:center;gap:10px;font-weight:500}
+.stat .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff}
+.stat .v{font-size:30px;font-weight:700;margin:14px 0 8px}.stat .v small{font-size:14px;font-weight:500;color:var(--mute)}
+.stat .d{font-size:12px;color:var(--mute);margin-top:10px}
+.c-blue{background:#eef5ff;border-color:#d3e4ff;color:var(--blue)}
+.c-pink{background:#fff1f3;border-color:#fcd9df;color:var(--red)}
+.c-violet{background:#f4f0ff;border-color:#e1d7ff;color:#7a5af8}
+.c-teal{background:#edfaf7;border-color:#c8efe6;color:#0e9f8a}
+.stat .t span,.stat .v,.stat .d{color:var(--ink)}.stat .d{color:var(--mute)}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:600}
+.p-ok{background:#d9f6ec;color:#0c7a5f}.p-warn{background:#fff0cf;color:#9a6200}.p-bad{background:#ffdfe4;color:#b3283d}.p-na{background:#eef1f7;color:var(--mute)}
+.seg{display:flex;gap:6px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;font-weight:600;color:var(--mute)}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.chart{position:relative;height:300px}
+canvas{width:100%;height:100%;display:block}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;white-space:nowrap;transform:translate(-50%,-120%)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:12px;margin-top:8px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;color:var(--mute);font-weight:500;padding:10px 12px;background:#f6f9ff}
+th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
+td{padding:13px 12px;border-bottom:1px solid #eef2fa}
+.empty{color:var(--mute);padding:18px 0;text-align:center}
+.sg{display:flex;gap:12px;padding:13px;border-radius:12px;background:#fff;border:1px solid #d9f1ea;margin-top:10px}
+.sg .ic{flex:none;width:36px;height:36px;border-radius:50%;background:#e3f7f1;color:var(--green);display:grid;place-items:center}
+.sg b{display:block;margin-bottom:2px}.sg span{color:var(--mute);font-size:13px;line-height:1.4}
+.ai{background:#f1fcf9;border-color:#c8efe6}
+.beta{background:#d3f5ec;color:#0a7d6a;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.note{font-size:11px;color:var(--mute);margin:12px 0 0}
+.qa{display:grid;gap:10px}
+.qa button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-weight:600;color:var(--ink);text-align:left}
+.qa button:hover{background:#f0f5ff}.qa i{color:var(--blue)}
+.rl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
+.rem{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fbfdff}
+.rem .ic{flex:none;width:42px;height:42px;border-radius:12px;background:#eaf2ff;color:var(--blue);display:grid;place-items:center}
+.rem .ic.med{background:#fff0e3;color:#d9730b}
+.rem .b{flex:1;min-width:0}
+.rem .b b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rem .b small{display:block;color:var(--mute);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rem .a{display:flex;gap:6px;flex:none}
+.ibt{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--mute)}
+.ibt.ok:hover{background:#d9f6ec;color:#0c7a5f;border-color:#bfeadb}.ibt.no:hover{background:#ffdfe4;color:#b3283d;border-color:#f6c5cd}
+.ibt svg{width:18px;height:18px}
+.mini{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;font-weight:600}
+.mini:hover{background:#f0f5ff}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:600;cursor:pointer;width:100%}
+.btn:hover{background:#1768e9}.btn:disabled{opacity:.5}
+.btn.g{background:#eef4ff;color:var(--blue)}
+dialog{border:0;border-radius:18px;padding:24px;width:min(440px,92vw);box-shadow:0 20px 60px rgba(16,37,77,.25);color:var(--ink)}
+dialog::backdrop{background:rgba(16,37,77,.35)}
+dialog h2{margin:0 0 14px}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d6e1f4;border-radius:10px;background:#fbfdff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#76a8ff;box-shadow:0 0 0 3px rgba(40,120,248,.12)}
+.row{display:flex;gap:10px;margin-top:18px}
+.big{font-size:22px;font-weight:700;text-align:center}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
+#toast.on{opacity:1}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+.app{grid-template-columns:1fr}
+.side{width:100%;height:auto;position:static;flex-direction:row;overflow-x:auto;padding:10px;align-items:center}
+.top{padding:0 16px}.page{padding:18px 14px 40px}
+}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.stat .v{font-size:24px}th:nth-child(3),td:nth-child(3),th:nth-child(5),td:nth-child(5){display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.4 0z"/><path d="M12 10v6M9 13h6"/></svg><div><b>Diabetes AI Care</b><small>Your Health, Our Priority</small></div></div>
+  <a class="nav" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a class="nav" href="/dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Dashboard</a>
+  <a class="nav on" href="/monitoring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Monitoring</a>
+  <a class="nav" href="/dr-detection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Retinopathy Detection</a>
+  <a class="nav" href="/ai-doctor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-1"/><circle cx="19" cy="13" r="2"/></svg>AI Doctor</a>
+  <a class="nav" href="/medications-appointments"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Medication &amp; Appointments</a>
+  <a class="nav" href="/nutrition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-2-6-1-6 4 0 5 3 9 6 9s6-4 6-9c0-5-4-6-6-4zM12 7c0-2 1-4 3-4"/></svg>Nutrition &amp; Diet</a>
+  <a class="nav" href="/profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</a>
+</aside>
+
+<main>
+<header class="top">
+  <div class="lang"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><select id="lang" data-lang aria-label="Language"></select><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+  <a class="ib" href="/medications-appointments" aria-label="Reminders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="badge" id="badge"></span></a>
+  <a href="/profile" style="display:flex;gap:10px;align-items:center;font-weight:600"><div class="av" id="av">U</div><span id="uname">User</span></a>
+  <button type="button" class="lo" id="logout">Log out</button>
+</header>
+
+<div class="page">
+  <h1>Health Monitoring</h1>
+  <p class="sub">Track your glucose and other health metrics.</p>
+
+  <div class="grid">
+  <div class="col">
+    <div class="stats" id="stats"></div>
+
+    <section class="card">
+      <div class="hd"><h2>Glucose Trend</h2>
+        <div class="seg" id="range"><button data-d="7" class="on">7D</button><button data-d="30">30D</button><button data-d="90">90D</button></div>
+      </div>
+      <div class="chart"><canvas id="cv" role="img" aria-label="Glucose trend chart"></canvas><div id="tip" hidden></div></div>
+      <div class="legend"><span><b style="background:#2878f8"></b>Glucose</span><span><b style="background:#d5f3e9"></b>Target 70–180</span><span><b style="background:#ffe3e7"></b>High</span><span><b style="background:#fff0cf"></b>Low</span></div>
+    </section>
+
+    <section class="card">
+      <div class="hd"><h2>Recent Readings</h2><button class="link" id="all">View all</button></div>
+      <table><thead><tr><th>Date &amp; time</th><th>Glucose (mg/dL)</th><th>Type</th><th>Status</th><th>After meal</th></tr></thead><tbody id="rows"></tbody></table>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="card ai">
+      <div class="hd"><h2>AI Suggestions</h2><span class="beta">Beta</span></div>
+      <div id="sug"></div>
+      <p class="note">Tracking aid only. Follow your doctor’s advice.</p>
+    </section>
+
+    <section class="card">
+      <div class="hd"><h2>Quick Actions</h2></div>
+      <div class="qa">
+        <button id="qAdd"><i data-i="plus"></i>Add Glucose Reading</button>
+        <button id="qRem"><i data-i="cal"></i>Set Reminder</button>
+        <button id="qCsv"><i data-i="down"></i>Download Data</button>
+      </div>
+    </section>
+
+  </div>
+  </div>
+  <section class="card" id="reminders" style="margin-top:20px">
+    <div class="hd">
+      <h2>Reminders</h2>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="seg" id="remTabs"><button type="button" data-t="up" class="on">Upcoming</button><button type="button" data-t="hist">History</button></div>
+        <button type="button" class="mini" id="refreshReminders">Refresh</button>
+      </div>
+    </div>
+    <div id="reminderList"></div>
+  </section>
+</div>
+</main>
+</div>
+
+<dialog id="gDlg">
+  <h2>Add glucose reading</h2>
+  <label for="glucose">Glucose (mg/dL)</label>
+  <input id="glucose" type="number" min="20" max="600" step="1" placeholder="20–600" inputmode="numeric">
+  <label for="source">Type</label>
+  <select id="source"><option value="manual">Glucometer reading</option><option value="simulated">Demo (not real)</option></select>
+  <div class="row"><button class="btn g" data-close>Cancel</button><button class="btn" id="gSave">Save</button></div>
+</dialog>
+
+<dialog id="rDlg">
+  <h2>New reminder</h2>
+  <form id="reminderForm">
+    <label for="reminderType">Type</label>
+    <select id="reminderType"><option value="medication">Medicine</option><option value="appointment">Doctor visit</option></select>
+    <label for="reminderTitle">Title</label>
+    <input id="reminderTitle" required placeholder="Morning medicine">
+    <div id="medFields">
+      <label for="medicineName">Medicine</label><input id="medicineName" placeholder="Name">
+      <label for="dosage">Dosage</label><input id="dosage" placeholder="As prescribed">
+      <label for="foodInstruction">Food</label><select id="foodInstruction"><option value="">Any time</option><option value="Before food">Before food</option><option value="After food">After food</option><option value="With food">With food</option></select>
+    </div>
+    <label for="reminderDescription">Note</label><textarea id="reminderDescription" rows="2" placeholder="Optional"></textarea>
+    <label for="scheduledAt">When</label><input id="scheduledAt" type="datetime-local" required>
+    <label for="recurrence">Repeat</label>
+    <select id="recurrence"><option value="none">Once</option><option value="daily">Daily</option><option value="weekly">Weekly</option></select>
+    <div class="row"><button type="button" class="btn g" data-close>Cancel</button><button type="submit" class="btn">Save</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+const ICONS={
+dash:'<rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>',
+home:'<path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+star:'<path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-1"/><circle cx="19" cy="13" r="2"/>',
+chat:'<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/>',
+cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',
+plus:'<circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/>',
+down:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+drop:'<path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.4 0z"/>',
+heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+temp:'<path d="M14 14.8V3a2 2 0 0 0-4 0v11.8a4 4 0 1 0 4 0z"/>',
+pill:'<path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7zM8.5 8.5l7 7"/>',
+trend:'<path d="M23 6l-9.5 9.5-5-5L1 18M17 6h6v6"/>'};
+document.querySelectorAll("i[data-i]").forEach(e=>e.innerHTML='<svg viewBox="0 0 24 24">'+ICONS[e.dataset.i]+'</svg>');
+const ic=n=>'<i style="width:20px;height:20px"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round">'+ICONS[n]+'</svg></i>';
+const $=id=>document.getElementById(id);
+
+/* ===================== LANGUAGE ===================== */
+// The choice is saved in localStorage key "lang" so other pages can read the same value.
+const LANGS=[["en","English"],["hi","हिन्दी"],["kn","ಕನ್ನಡ"],["ta","தமிழ்"],["te","తెలుగు"],["ml","മലയാളം"]];
+const LOC={en:undefined,hi:"hi-IN",kn:"kn-IN",ta:"ta-IN",te:"te-IN",ml:"ml-IN"},LI={hi:0,kn:1,ta:2,te:3,ml:4};
+let lang=localStorage.getItem("lang");if(!LANGS.some(l=>l[0]===lang))lang="en";
+// English text : [Hindi, Kannada, Tamil, Telugu, Malayalam]
+const PAGE="Monitoring";
+const T={
+"Your Health, Our Priority":['आपका स्वास्थ्य, हमारी प्राथमिकता','ನಿಮ್ಮ ಆರೋಗ್ಯ, ನಮ್ಮ ಆದ್ಯತೆ','உங்கள் ஆரோக்கியம், எங்கள் முன்னுரிமை','మీ ఆరోగ్యం, మా ప్రాధాన్యత','നിങ്ങളുടെ ആരോഗ്യം, ഞങ്ങളുടെ മുൻഗണന'],
+"Home":['होम','ಮುಖಪುಟ','முகப்பு','హోమ్','ഹോം'],
+"Dashboard":['डैशबोर्ड','ಡ್ಯಾಶ್‌ಬೋರ್ಡ್','டாஷ்போர்டு','డాష్‌బోర్డ్','ഡാഷ്ബോർഡ്'],
+"Monitoring":['निगरानी','ಮೇಲ್ವಿಚಾರಣೆ','கண்காணிப்பு','పర్యవేక్షణ','നിരീക്ഷണം'],
+"Retinopathy Detection":['रेटिनोपैथी जांच','ರೆಟಿನೋಪತಿ ಪತ್ತೆ','ரெட்டினோபதி கண்டறிதல்','రెటినోపతి గుర్తింపు','റെറ്റിനോപ്പതി കണ്ടെത്തൽ'],
+"AI Doctor":['एआई डॉक्टर','ಎಐ ವೈದ್ಯ','AI மருத்துவர்','AI డాక్టర్','എഐ ഡോക്ടർ'],
+"Medication & Appointments":['दवाएं और अपॉइंटमेंट','ಔಷಧಿ ಮತ್ತು ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್‌ಗಳು','மருந்துகள் & சந்திப்புகள்','మందులు & అపాయింట్‌మెంట్లు','മരുന്നുകളും അപ്പോയിന്റ്മെന്റുകളും'],
+"Nutrition & Diet":['पोषण और आहार','ಪೋಷಣೆ ಮತ್ತು ಆಹಾರ','ஊட்டச்சத்து & உணவு','పోషణ & ఆహారం','പോഷകാഹാരവും ഭക്ഷണക്രമവും'],
+"Profile":['प्रोफ़ाइल','ಪ್ರೊಫೈಲ್','சுயவிவரம்','ప్రొఫైల్','പ്രൊഫൈൽ'],
+"Log out":['लॉग आउट','ಲಾಗ್ ಔಟ್','வெளியேறு','లాగ్ అవుట్','ലോഗ് ഔട്ട്'],
+"Language":['भाषा','ಭಾಷೆ','மொழி','భాష','ഭാഷ'],
+"Reminders":['रिमाइंडर','ರಿಮೈಂಡರ್‌ಗಳು','நினைவூட்டல்கள்','రిమైండర్లు','റിമൈൻഡറുകൾ'],
+"Temperature":['तापमान','ತಾಪಮಾನ','வெப்பநிலை','ఉష్ణోగ్రత','താപനില'],
+"Hydration":['हाइड्रेशन','ಜಲಸಂಚಯನ','நீரேற்றம்','హైడ్రేషన్','ജലാംശം'],
+"Heart rate":['हृदय गति','ಹೃದಯ ಬಡಿತ','இதயத் துடிப்பு','హృదయ స్పందన రేటు','ഹൃദയമിടിപ്പ്'],
+"Glucose":['ग्लूकोज़','ಗ್ಲೂಕೋಸ್','குளுக்கோஸ்','గ్లూకోజ్','ഗ്ലൂക്കോസ്'],
+"Normal":['सामान्य','ಸಾಮಾನ್ಯ','இயல்பு','సాధారణం','സാധാരണം'],
+"Check":['जांचें','ಪರಿಶೀಲಿಸಿ','சரிபார்','తనిఖీ','പരിശോധിക്കുക'],
+"Alert":['अलर्ट','ಅಲರ್ಟ್','எச்சரிக்கை','అలర్ట్','അലർട്ട്'],
+"Low":['कम','ಕಡಿಮೆ','குறைவு','తక్కువ','കുറവ്'],
+"High":['उच्च','ಹೆಚ್ಚು','அதிகம்','ఎక్కువ','ഉയർന്നത്'],
+"Very low":['बहुत कम','ಅತಿ ಕಡಿಮೆ','மிகக் குறைவு','చాలా తక్కువ','വളരെ കുറവ്'],
+"Very high":['बहुत उच्च','ಅತಿ ಹೆಚ್ಚು','மிக அதிகம்','చాలా ఎక్కువ','വളരെ ഉയർന്നത്'],
+"Good":['अच्छा','ಒಳ್ಳೆಯದು','நன்று','మంచిది','നല്ലത്'],
+"Breakfast":['नाश्ता','ಬೆಳಗಿನ ತಿಂಡಿ','காலை உணவு','అల్పాహారం','പ്രഭാതഭക്ഷണം'],
+"Lunch":['दोपहर का भोजन','ಮಧ್ಯಾಹ್ನದ ಊಟ','மதிய உணவு','మధ్యాహ్న భోజనం','ഉച്ചഭക്ഷണം'],
+"Dinner":['रात का खाना','ರಾತ್ರಿಯ ಊಟ','இரவு உணவு','రాత్రి భోజనం','അത്താഴം'],
+"Snack":['स्नैक','ಸ್ನ್ಯಾಕ್','சிற்றுண்டி','స్నాక్','ലഘുഭക്ഷണം'],
+"Cancel":['रद्द करें','ರದ್ದುಮಾಡಿ','ரத்து செய்','రద్దు చేయండి','റദ്ദാക്കുക'],
+"Save":['सहेजें','ಉಳಿಸಿ','சேமி','సేవ్ చేయండి','സംരക്ഷിക്കുക'],
+"Glucose (mg/dL)":['ग्लूकोज़ (mg/dL)','ಗ್ಲೂಕೋಸ್ (mg/dL)','குளுக்கோஸ் (mg/dL)','గ్లూకోజ్ (mg/dL)','ഗ്ലൂക്കോസ് (mg/dL)'],
+"Enter a value from 20 to 600.":['20 से 600 के बीच मान दर्ज करें।','20 ರಿಂದ 600 ರ ನಡುವಿನ ಮೌಲ್ಯವನ್ನು ನಮೂದಿಸಿ.','20 முதல் 600 வரையிலான மதிப்பை உள்ளிடுங்கள்.','20 నుండి 600 మధ్య విలువను నమోదు చేయండి.','20 മുതൽ 600 വരെയുള്ള മൂല്യം നൽകുക.'],
+"Name":['नाम','ಹೆಸರು','பெயர்','పేరు','പേര്'],
+"Morning medicine":['सुबह की दवा','ಬೆಳಗಿನ ಔಷಧಿ','காலை மருந்து','ఉదయం మందు','രാവിലത്തെ മരുന്ന്'],
+"Could not load reminders.":['रिमाइंडर लोड नहीं हो सके।','ರಿಮೈಂಡರ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.','நினைவூட்டல்களை ஏற்ற முடியவில்லை.','రిమైండర్లను లోడ్ చేయలేకపోయాం.','റിമൈൻഡറുകൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.'],
+"Log in to see reminders.":['रिमाइंडर देखने के लिए लॉग इन करें।','ರಿಮೈಂಡರ್‌ಗಳನ್ನು ನೋಡಲು ಲಾಗ್ ಇನ್ ಮಾಡಿ.','நினைவூட்டல்களைப் பார்க்க உள்நுழையவும்.','రిమైండర్లను చూడటానికి లాగిన్ చేయండి.','റിമൈൻഡറുകൾ കാണാൻ ലോഗിൻ ചെയ്യുക.'],
+"Health Monitoring":['स्वास्थ्य निगरानी','ಆರೋಗ್ಯ ಮೇಲ್ವಿಚಾರಣೆ','சுகாதார கண்காணிப்பு','ఆరోగ్య పర్యవేక్షణ','ആരോഗ്യ നിരീക്ഷണം'],
+"Track your glucose and other health metrics.":['अपने ग्लूकोज़ और अन्य स्वास्थ्य मापदंडों को ट्रैक करें।','ನಿಮ್ಮ ಗ್ಲೂಕೋಸ್ ಮತ್ತು ಇತರ ಆರೋಗ್ಯ ಮಾಪನಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ.','உங்கள் குளுக்கோஸ் மற்றும் பிற சுகாதார அளவீடுகளைக் கண்காணியுங்கள்.','మీ గ్లూకోజ్ మరియు ఇతర ఆరోగ్య కొలతలను ట్రాక్ చేయండి.','നിങ്ങളുടെ ഗ്ലൂക്കോസും മറ്റ് ആരോഗ്യ അളവുകളും ട്രാക്ക് ചെയ്യുക.'],
+"Turn on reminder alerts":['रिमाइंडर अलर्ट चालू करें','ರಿಮೈಂಡರ್ ಅಲರ್ಟ್‌ಗಳನ್ನು ಆನ್ ಮಾಡಿ','நினைவூட்டல் அறிவிப்புகளை இயக்கு','రిమైండర్ అలర్ట్‌లను ఆన్ చేయండి','റിമൈൻഡർ അലർട്ടുകൾ ഓണാക്കുക'],
+"Alerts on":['अलर्ट चालू','ಅಲರ್ಟ್‌ಗಳು ಆನ್','அறிவிப்புகள் இயக்கத்தில்','అలర్ట్‌లు ఆన్','അലർട്ടുകൾ ഓണാണ്'],
+"Latest Glucose":['नवीनतम ग्लूकोज़','ಇತ್ತೀಚಿನ ಗ್ಲೂಕೋಸ್','சமீபத்திய குளுக்கோஸ்','తాజా గ్లూకోజ్','ഏറ്റവും പുതിയ ഗ്ലൂക്കോസ്'],
+"Heart Rate":['हृदय गति','ಹೃದಯ ಬಡಿತ','இதயத் துடிப்பு','హృదయ స్పందన రేటు','ഹൃദയമിടിപ്പ്'],
+"No reading yet":['अभी तक कोई रीडिंग नहीं','ಇನ್ನೂ ರೀಡಿಂಗ್ ಇಲ್ಲ','இன்னும் அளவீடு இல்லை','ఇంకా రీడింగ్ లేదు','ഇതുവരെ റീഡിംഗ് ഇല്ല'],
+"Glucose Trend":['ग्लूकोज़ ट्रेंड','ಗ್ಲೂಕೋಸ್ ಪ್ರವೃತ್ತಿ','குளுக்கோஸ் போக்கு','గ్లూకోజ్ ట్రెండ్','ഗ്ലൂക്കോസ് ട്രെൻഡ്'],
+"7D":['7 दिन','7 ದಿನ','7 நாள்','7 రోజులు','7 ദിവസം'],
+"30D":['30 दिन','30 ದಿನ','30 நாள்','30 రోజులు','30 ദിവസം'],
+"90D":['90 दिन','90 ದಿನ','90 நாள்','90 రోజులు','90 ദിവസം'],
+"Glucose trend chart":['ग्लूकोज़ ट्रेंड चार्ट','ಗ್ಲೂಕೋಸ್ ಪ್ರವೃತ್ತಿ ಚಾರ್ಟ್','குளுக்கோஸ் போக்கு வரைபடம்','గ్లూకోజ్ ట్రెండ్ చార్ట్','ഗ്ലൂക്കോസ് ട്രെൻഡ് ചാർട്ട്'],
+"Target 70–180":['लक्ष्य 70–180','ಗುರಿ 70–180','இலக்கு 70–180','లక్ష్యం 70–180','ലക്ഷ്യം 70–180'],
+"No readings in this period":['इस अवधि में कोई रीडिंग नहीं','ಈ ಅವಧಿಯಲ್ಲಿ ರೀಡಿಂಗ್‌ಗಳಿಲ್ಲ','இந்தக் காலத்தில் அளவீடுகள் இல்லை','ఈ కాలంలో రీడింగ్‌లు లేవు','ഈ കാലയളവിൽ റീഡിംഗുകൾ ഇല്ല'],
+"Demo":['डेमो','ಡೆಮೊ','டெமோ','డెమో','ഡെമോ'],
+"Manual":['मैनुअल','ಹಸ್ತಚಾಲಿತ','கைமுறை','మాన్యువల్','മാനുവൽ'],
+"Recent Readings":['हाल की रीडिंग','ಇತ್ತೀಚಿನ ರೀಡಿಂಗ್‌ಗಳು','சமீபத்திய அளவீடுகள்','ఇటీవలి రీడింగ్‌లు','സമീപകാല റീഡിംഗുകൾ'],
+"View all":['सभी देखें','ಎಲ್ಲವನ್ನೂ ನೋಡಿ','அனைத்தையும் காண்க','అన్నీ చూడండి','എല്ലാം കാണുക'],
+"Show less":['कम दिखाएं','ಕಡಿಮೆ ತೋರಿಸಿ','குறைவாகக் காட்டு','తక్కువ చూపించు','കുറച്ച് കാണിക്കുക'],
+"Date & time":['तारीख और समय','ದಿನಾಂಕ ಮತ್ತು ಸಮಯ','தேதி & நேரம்','తేదీ & సమయం','തീയതിയും സമയവും'],
+"Type":['प्रकार','ಪ್ರಕಾರ','வகை','రకం','തരം'],
+"Status":['स्थिति','ಸ್ಥಿತಿ','நிலை','స్థితి','നില'],
+"After meal":['भोजन के बाद','ಊಟದ ನಂತರ','உணவுக்குப் பின்','భోజనం తర్వాత','ഭക്ഷണത്തിന് ശേഷം'],
+"No readings yet. Add your first one.":['अभी तक कोई रीडिंग नहीं। अपनी पहली रीडिंग जोड़ें।','ಇನ್ನೂ ರೀಡಿಂಗ್‌ಗಳಿಲ್ಲ. ನಿಮ್ಮ ಮೊದಲನೆಯದನ್ನು ಸೇರಿಸಿ.','இன்னும் அளவீடுகள் இல்லை. உங்கள் முதல் அளவீட்டைச் சேர்க்கவும்.','ఇంకా రీడింగ్‌లు లేవు. మీ మొదటి రీడింగ్ జోడించండి.','ഇതുവരെ റീഡിംഗുകൾ ഇല്ല. ആദ്യത്തേത് ചേർക്കുക.'],
+"AI Suggestions":['एआई सुझाव','ಎಐ ಸಲಹೆಗಳು','AI பரிந்துரைகள்','AI సూచనలు','എഐ നിർദ്ദേശങ്ങൾ'],
+"Beta":['बीटा','ಬೀಟಾ','பீட்டா','బీటా','ബീറ്റ'],
+"Tracking aid only. Follow your doctor’s advice.":['यह केवल ट्रैकिंग में सहायक है। अपने डॉक्टर की सलाह मानें।','ಇದು ಟ್ರ್ಯಾಕಿಂಗ್ ಸಹಾಯಕ ಮಾತ್ರ. ನಿಮ್ಮ ವೈದ್ಯರ ಸಲಹೆಯನ್ನು ಅನುಸರಿಸಿ.','இது கண்காணிப்பு உதவி மட்டுமே. உங்கள் மருத்துவரின் ஆலோசனையைப் பின்பற்றுங்கள்.','ఇది ట్రాకింగ్ సహాయం మాత్రమే. మీ డాక్టర్ సలహాను పాటించండి.','ഇത് ട്രാക്കിംഗ് സഹായി മാത്രം. നിങ്ങളുടെ ഡോക്ടറുടെ ഉപദേശം പാലിക്കുക.'],
+"Add a reading":['रीडिंग जोड़ें','ರೀಡಿಂಗ್ ಸೇರಿಸಿ','அளவீட்டைச் சேர்','రీడింగ్ జోడించండి','റീഡിംഗ് ചേർക്കുക'],
+"Start tracking to see trends.":['ट्रेंड देखने के लिए ट्रैकिंग शुरू करें।','ಪ್ರವೃತ್ತಿಗಳನ್ನು ನೋಡಲು ಟ್ರ್ಯಾಕಿಂಗ್ ಪ್ರಾರಂಭಿಸಿ.','போக்குகளைப் பார்க்க கண்காணிப்பைத் தொடங்குங்கள்.','ట్రెండ్‌లను చూడటానికి ట్రాకింగ్ ప్రారంభించండి.','ട്രെൻഡുകൾ കാണാൻ ട്രാക്കിംഗ് ആരംഭിക്കുക.'],
+"Set a reminder":['रिमाइंडर सेट करें','ರಿಮೈಂಡರ್ ಹೊಂದಿಸಿ','நினைவூட்டலை அமை','రిమైండర్ సెట్ చేయండి','റിമൈൻഡർ സജ്ജമാക്കുക'],
+"Never miss a dose.":['कोई खुराक न छूटे।','ಯಾವುದೇ ಡೋಸ್ ತಪ್ಪಿಸಬೇಡಿ.','எந்த டோஸையும் தவறவிடாதீர்கள்.','ఏ డోసును మిస్ కాకండి.','ഒരു ഡോസും മുടക്കരുത്.'],
+"Book a check-up":['चेक-अप बुक करें','ತಪಾಸಣೆ ಬುಕ್ ಮಾಡಿ','பரிசோதனையை முன்பதிவு செய்','చెక్-అప్ బుక్ చేయండి','ചെക്ക്-അപ്പ് ബുക്ക് ചെയ്യുക'],
+"Plan your next visit.":['अपनी अगली विज़िट की योजना बनाएं।','ನಿಮ್ಮ ಮುಂದಿನ ಭೇಟಿಯನ್ನು ಯೋಜಿಸಿ.','உங்கள் அடுத்த வருகையைத் திட்டமிடுங்கள்.','మీ తదుపరి సందర్శనను ప్లాన్ చేయండి.','നിങ്ങളുടെ അടുത്ത സന്ദർശനം ആസൂത്രണം ചെയ്യുക.'],
+"In your target range.":['आपकी लक्ष्य सीमा में है।','ನಿಮ್ಮ ಗುರಿ ವ್ಯಾಪ್ತಿಯಲ್ಲಿದೆ.','உங்கள் இலக்கு வரம்பிற்குள் உள்ளது.','మీ లక్ష్య పరిధిలో ఉంది.','നിങ്ങളുടെ ലക്ഷ്യ പരിധിയിലാണ്.'],
+"Talk to your doctor if this repeats.":['यह दोबारा हो तो अपने डॉक्टर से बात करें।','ಇದು ಪುನರಾವರ್ತನೆಯಾದರೆ ನಿಮ್ಮ ವೈದ್ಯರೊಂದಿಗೆ ಮಾತನಾಡಿ.','இது மீண்டும் நடந்தால் உங்கள் மருத்துவரிடம் பேசுங்கள்.','ఇది మళ్లీ జరిగితే మీ డాక్టర్‌తో మాట్లాడండి.','ഇത് ആവർത്തിച്ചാൽ ഡോക്ടറോട് സംസാരിക്കുക.'],
+"Rising lately.":['हाल में बढ़ रहा है।','ಇತ್ತೀಚೆಗೆ ಏರುತ್ತಿದೆ.','சமீபத்தில் அதிகரிக்கிறது.','ఇటీవల పెరుగుతోంది.','അടുത്തിടെ ഉയരുന്നു.'],
+"Falling lately.":['हाल में घट रहा है।','ಇತ್ತೀಚೆಗೆ ಇಳಿಯುತ್ತಿದೆ.','சமீபத்தில் குறைகிறது.','ఇటీవల తగ్గుతోంది.','അടുത്തിടെ കുറയുന്നു.'],
+"Steady.":['स्थिर।','ಸ್ಥಿರ.','நிலையானது.','స్థిరంగా ఉంది.','സ്ഥിരം.'],
+"Add more readings.":['और रीडिंग जोड़ें।','ಹೆಚ್ಚಿನ ರೀಡಿಂಗ್‌ಗಳನ್ನು ಸೇರಿಸಿ.','மேலும் அளவீடுகளைச் சேர்க்கவும்.','మరిన్ని రీడింగ్‌లు జోడించండి.','കൂടുതൽ റീഡിംഗുകൾ ചേർക്കുക.'],
+"Medicines":['दवाएं','ಔಷಧಿಗಳು','மருந்துகள்','మందులు','മരുന്നുകൾ'],
+"Take as prescribed. Don’t change doses here.":['डॉक्टर के बताए अनुसार लें। यहां खुराक न बदलें।','ಸೂಚಿಸಿದಂತೆ ತೆಗೆದುಕೊಳ್ಳಿ. ಇಲ್ಲಿ ಡೋಸ್ ಬದಲಾಯಿಸಬೇಡಿ.','பரிந்துரைத்தபடி எடுத்துக்கொள்ளுங்கள். இங்கே டோஸை மாற்ற வேண்டாம்.','సూచించిన విధంగా తీసుకోండి. ఇక్కడ డోసు మార్చకండి.','നിർദ്ദേശിച്ചതുപോലെ കഴിക്കുക. ഇവിടെ ഡോസ് മാറ്റരുത്.'],
+"Quick Actions":['त्वरित कार्य','ತ್ವರಿತ ಕ್ರಿಯೆಗಳು','விரைவு செயல்கள்','త్వరిత చర్యలు','ദ്രുത പ്രവർത്തനങ്ങൾ'],
+"Add Glucose Reading":['ग्लूकोज़ रीडिंग जोड़ें','ಗ್ಲೂಕೋಸ್ ರೀಡಿಂಗ್ ಸೇರಿಸಿ','குளுக்கோஸ் அளவீட்டைச் சேர்','గ్లూకోజ్ రీడింగ్ జోడించండి','ഗ്ലൂക്കോസ് റീഡിംഗ് ചേർക്കുക'],
+"Set Reminder":['रिमाइंडर सेट करें','ರಿಮೈಂಡರ್ ಹೊಂದಿಸಿ','நினைவூட்டலை அமை','రిమైండర్ సెట్ చేయండి','റിമൈൻഡർ സജ്ജമാക്കുക'],
+"Download Data":['डेटा डाउनलोड करें','ಡೇಟಾ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ','தரவைப் பதிவிறக்கு','డేటా డౌన్‌లోడ్ చేయండి','ഡാറ്റ ഡൗൺലോഡ് ചെയ്യുക'],
+"Upcoming":['आगामी','ಮುಂಬರುವ','வரவிருப்பவை','రాబోయేవి','വരാനിരിക്കുന്നവ'],
+"History":['इतिहास','ಇತಿಹಾಸ','வரலாறு','చరిత్ర','ചരിത്രം'],
+"Refresh":['रीफ्रेश','ರಿಫ್ರೆಶ್','புதுப்பி','రిఫ్రెష్','റിഫ്രഷ്'],
+"No upcoming reminders.":['कोई आगामी रिमाइंडर नहीं।','ಮುಂಬರುವ ರಿಮೈಂಡರ್‌ಗಳಿಲ್ಲ.','வரவிருக்கும் நினைவூட்டல்கள் இல்லை.','రాబోయే రిమైండర్లు లేవు.','വരാനിരിക്കുന്ന റിമൈൻഡറുകൾ ഇല്ല.'],
+"No history yet.":['अभी कोई इतिहास नहीं।','ಇನ್ನೂ ಇತಿಹಾಸವಿಲ್ಲ.','இன்னும் வரலாறு இல்லை.','ఇంకా చరిత్ర లేదు.','ഇതുവരെ ചരിത്രമില്ല.'],
+"daily":['रोज़','ಪ್ರತಿದಿನ','தினமும்','ప్రతిరోజు','ദിവസേന'],
+"weekly":['साप्ताहिक','ವಾರಕ್ಕೊಮ್ಮೆ','வாரந்தோறும்','ప్రతివారం','ആഴ്ചതോറും'],
+"Mark done":['पूरा करें','ಮುಗಿದಿದೆ ಎಂದು ಗುರುತಿಸಿ','முடிந்தது எனக் குறி','పూర్తయినట్లు గుర్తించండి','പൂർത്തിയായി എന്ന് അടയാളപ്പെടുത്തുക'],
+"Done":['पूर्ण','ಮುಗಿದಿದೆ','முடிந்தது','పూర్తయింది','പൂർത്തിയായി'],
+"Cancelled":['रद्द','ರದ್ದಾಗಿದೆ','ரத்து செய்யப்பட்டது','రద్దు చేయబడింది','റദ്ദാക്കി'],
+"Add glucose reading":['ग्लूकोज़ रीडिंग जोड़ें','ಗ್ಲೂಕೋಸ್ ರೀಡಿಂಗ್ ಸೇರಿಸಿ','குளுக்கோஸ் அளவீட்டைச் சேர்','గ్లూకోజ్ రీడింగ్ జోడించండి','ഗ്ലൂക്കോസ് റീഡിംഗ് ചേർക്കുക'],
+"20–600":['20–600','20–600','20–600','20–600','20–600'],
+"Glucometer reading":['ग्लूकोमीटर रीडिंग','ಗ್ಲೂಕೋಮೀಟರ್ ರೀಡಿಂಗ್','குளுக்கோமீட்டர் அளவீடு','గ్లూకోమీటర్ రీడింగ్','ഗ്ലൂക്കോമീറ്റർ റീഡിംഗ്'],
+"Demo (not real)":['डेमो (असली नहीं)','ಡೆಮೊ (ನಿಜವಲ್ಲ)','டெமோ (உண்மையானது அல்ல)','డెమో (నిజం కాదు)','ഡെമോ (യഥാർത്ഥമല്ല)'],
+"New reminder":['नया रिमाइंडर','ಹೊಸ ರಿಮೈಂಡರ್','புதிய நினைவூட்டல்','కొత్త రిమైండర్','പുതിയ റിമൈൻഡർ'],
+"Medicine":['दवा','ಔಷಧಿ','மருந்து','మందు','മരുന്ന്'],
+"Doctor visit":['डॉक्टर से मुलाकात','ವೈದ್ಯರ ಭೇಟಿ','மருத்துவர் சந்திப்பு','డాక్టర్ సందర్శన','ഡോക്ടറെ കാണൽ'],
+"Title":['शीर्षक','ಶೀರ್ಷಿಕೆ','தலைப்பு','శీర్షిక','ശീർഷകം'],
+"Dosage":['खुराक','ಡೋಸೇಜ್','டோஸ்','డోసేజ్','ഡോസ്'],
+"As prescribed":['डॉक्टर के बताए अनुसार','ಸೂಚಿಸಿದಂತೆ','பரிந்துரைத்தபடி','సూచించిన విధంగా','നിർദ്ദേശിച്ചതുപോലെ'],
+"Food":['भोजन','ಆಹಾರ','உணவு','ఆహారం','ഭക്ഷണം'],
+"Any time":['किसी भी समय','ಯಾವುದೇ ಸಮಯ','எந்த நேரமும்','ఎప్పుడైనా','ഏത് സമയവും'],
+"Before food":['भोजन से पहले','ಊಟದ ಮೊದಲು','உணவுக்கு முன்','భోజనానికి ముందు','ഭക്ഷണത്തിന് മുമ്പ്'],
+"After food":['भोजन के बाद','ಊಟದ ನಂತರ','உணவுக்குப் பின்','భోజనం తర్వాత','ഭക്ഷണത്തിന് ശേഷം'],
+"With food":['भोजन के साथ','ಊಟದ ಜೊತೆ','உணவுடன்','భోజనంతో','ഭക്ഷണത്തോടൊപ്പം'],
+"Note":['नोट','ಟಿಪ್ಪಣಿ','குறிப்பு','గమనిక','കുറിപ്പ്'],
+"Optional":['वैकल्पिक','ಐಚ್ಛಿಕ','விருப்பம்','ఐచ్ఛికం','ഓപ്ഷണൽ'],
+"When":['कब','ಯಾವಾಗ','எப்போது','ఎప్పుడు','എപ്പോൾ'],
+"Repeat":['दोहराएं','ಪುನರಾವರ್ತಿಸಿ','மீண்டும்','పునరావృతం','ആവർത്തിക്കുക'],
+"Once":['एक बार','ಒಮ್ಮೆ','ஒருமுறை','ఒకసారి','ഒരിക്കൽ'],
+"Daily":['रोज़','ಪ್ರತಿದಿನ','தினமும்','ప్రతిరోజు','ദിവസേന'],
+"Weekly":['साप्ताहिक','ವಾರಕ್ಕೊಮ್ಮೆ','வாரந்தோறும்','ప్రతివారం','ആഴ്ചതോറും'],
+"Log in to set reminders.":['रिमाइंडर सेट करने के लिए लॉग इन करें।','ರಿಮೈಂಡರ್ ಹೊಂದಿಸಲು ಲಾಗ್ ಇನ್ ಮಾಡಿ.','நினைவூட்டல்களை அமைக்க உள்நுழையவும்.','రిమైండర్లు సెట్ చేయడానికి లాగిన్ చేయండి.','റിമൈൻഡറുകൾ സജ്ജമാക്കാൻ ലോഗിൻ ചെയ്യുക.'],
+"Saved: {v} mg/dL":['सहेजा गया: {v} mg/dL','ಉಳಿಸಲಾಗಿದೆ: {v} mg/dL','சேமிக்கப்பட்டது: {v} mg/dL','సేవ్ చేయబడింది: {v} mg/dL','സംരക്ഷിച്ചു: {v} mg/dL'],
+"(demo)":['(डेमो)','(ಡೆಮೊ)','(டெமோ)','(డెమో)','(ഡെമോ)'],
+"Could not save":['सहेजा नहीं जा सका','ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ','சேமிக்க முடியவில்லை','సేవ్ చేయలేకపోయాం','സംരക്ഷിക്കാൻ കഴിഞ്ഞില്ല'],
+"Could not save.":['सहेजा नहीं जा सका।','ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.','சேமிக்க முடியவில்லை.','సేవ్ చేయలేకపోయాం.','സംരക്ഷിക്കാൻ കഴിഞ്ഞില്ല.'],
+"No data to download.":['डाउनलोड करने के लिए कोई डेटा नहीं।','ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಡೇಟಾ ಇಲ್ಲ.','பதிவிறக்க தரவு இல்லை.','డౌన్‌లోడ్ చేయడానికి డేటా లేదు.','ഡൗൺലോഡ് ചെയ്യാൻ ഡാറ്റ ഇല്ല.'],
+"Could not load readings. Is the server running?":['रीडिंग लोड नहीं हो सकीं। क्या सर्वर चल रहा है?','ರೀಡಿಂಗ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಸರ್ವರ್ ಚಾಲನೆಯಲ್ಲಿದೆಯೇ?','அளவீடுகளை ஏற்ற முடியவில்லை. சர்வர் இயங்குகிறதா?','రీడింగ్‌లను లోడ్ చేయలేకపోయాం. సర్వర్ నడుస్తోందా?','റീഡിംഗുകൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. സെർവർ പ്രവർത്തിക്കുന്നുണ്ടോ?'],
+"Marked done":['पूर्ण चिह्नित','ಮುಗಿದಿದೆ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ','முடிந்தது எனக் குறிக்கப்பட்டது','పూర్తయినట్లు గుర్తించబడింది','പൂർത്തിയായി എന്ന് അടയാളപ്പെടുത്തി'],
+"Could not update reminder":['रिमाइंडर अपडेट नहीं हो सका','ರಿಮೈಂಡರ್ ನವೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ','நினைவூட்டலைப் புதுப்பிக்க முடியவில்லை','రిమైండర్‌ను నవీకరించలేకపోయాం','റിമൈൻഡർ അപ്ഡേറ്റ് ചെയ്യാൻ കഴിഞ്ഞില്ല'],
+"Reminder saved":['रिमाइंडर सहेजा गया','ರಿಮೈಂಡರ್ ಉಳಿಸಲಾಗಿದೆ','நினைவூட்டல் சேமிக்கப்பட்டது','రిమైండర్ సేవ్ చేయబడింది','റിമൈൻഡർ സംരക്ഷിച്ചു'],
+"Log in first.":['पहले लॉग इन करें।','ಮೊದಲು ಲಾಗ್ ಇನ್ ಮಾಡಿ.','முதலில் உள்நுழையவும்.','ముందుగా లాగిన్ చేయండి.','ആദ്യം ലോഗിൻ ചെയ്യുക.'],
+"Alerts not supported here.":['यहां अलर्ट समर्थित नहीं हैं।','ಇಲ್ಲಿ ಅಲರ್ಟ್‌ಗಳಿಗೆ ಬೆಂಬಲವಿಲ್ಲ.','இங்கே அறிவிப்புகள் ஆதரிக்கப்படவில்லை.','ఇక్కడ అలర్ట్‌లకు మద్దతు లేదు.','ഇവിടെ അലർട്ടുകൾ പിന്തുണയ്ക്കുന്നില്ല.'],
+"Allow notifications in Chrome site settings.":['Chrome साइट सेटिंग में नोटिफ़िकेशन की अनुमति दें।','Chrome ಸೈಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅಧಿಸೂಚನೆಗಳಿಗೆ ಅನುಮತಿಸಿ.','Chrome தள அமைப்புகளில் அறிவிப்புகளை அனுமதிக்கவும்.','Chrome సైట్ సెట్టింగ్‌లలో నోటిఫికేషన్‌లను అనుమతించండి.','Chrome സൈറ്റ് ക്രമീകരണങ്ങളിൽ അറിയിപ്പുകൾ അനുവദിക്കുക.'],
+"Could not load push key.":['पुश कुंजी लोड नहीं हो सकी।','ಪುಶ್ ಕೀ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.','புஷ் விசையை ஏற்ற முடியவில்லை.','పుష్ కీని లోడ్ చేయలేకపోయాం.','പുഷ് കീ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.'],
+"Reminder alerts are on":['रिमाइंडर अलर्ट चालू हैं','ರಿಮೈಂಡರ್ ಅಲರ್ಟ್‌ಗಳು ಆನ್ ಆಗಿವೆ','நினைவூட்டல் அறிவிப்புகள் இயக்கத்தில் உள்ளன','రిమైండర్ అలర్ట్‌లు ఆన్‌లో ఉన్నాయి','റിമൈൻഡർ അലർട്ടുകൾ ഓണാണ്'],
+"Could not turn on alerts":['अलर्ट चालू नहीं हो सके','ಅಲರ್ಟ್‌ಗಳನ್ನು ಆನ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ','அறிவிப்புகளை இயக்க முடியவில்லை','అలర్ట్‌లను ఆన్ చేయలేకపోయాం','അലർട്ടുകൾ ഓണാക്കാൻ കഴിഞ്ഞില്ല']
+};
+const R=[
+[/^Last reading: (.+)$/,['अंतिम रीडिंग: $1','ಕೊನೆಯ ರೀಡಿಂಗ್: $1','கடைசி அளவீடு: $1','చివరి రీడింగ్: $1','അവസാന റീഡിംഗ്: $1']],
+[/^Latest: (\d+(?:\.\d+)?) mg\/dL$/,['नवीनतम: $1 mg/dL','ಇತ್ತೀಚಿನ: $1 mg/dL','சமீபத்திய: $1 mg/dL','తాజా: $1 mg/dL','ഏറ്റവും പുതിയത്: $1 mg/dL']],
+[/^Average: (\d+) mg\/dL$/,['औसत: $1 mg/dL','ಸರಾಸರಿ: $1 mg/dL','சராசரி: $1 mg/dL','సగటు: $1 mg/dL','ശരാശരി: $1 mg/dL']]
+];
+const tr=k=>(lang==="en"||!T[k])?k:T[k][LI[lang]];
+function tx(s){
+  if(lang==="en")return s;
+  const v=s.trim();
+  if(T[v])return s.replace(v,()=>T[v][LI[lang]]);
+  for(const[re,t]of R){if(re.test(s))return s.replace(re,t[LI[lang]])}
+  return s;
+}
+const skip={acceptNode:n=>n.parentElement&&n.parentElement.closest("script,style,.nt,select[data-lang]")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT};
+function applyLang(){
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,skip);let n;
+  while(n=w.nextNode()){
+    if(n.__o===undefined)n.__o=n.nodeValue;
+    const t=tx(n.__o);if(n.nodeValue!==t)n.nodeValue=t;
+  }
+  document.querySelectorAll("[placeholder],[aria-label],[title],[alt]").forEach(el=>{
+    el.__a=el.__a||{};
+    ["placeholder","aria-label","title","alt"].forEach(a=>{
+      if(!el.hasAttribute(a))return;
+      if(!(a in el.__a))el.__a[a]=el.getAttribute(a);
+      const t=tx(el.__a[a]);if(el.getAttribute(a)!==t)el.setAttribute(a,t);
+    });
+  });
+  document.title=tx(PAGE)+" | Diabetes AI Care";
+}
+// Translate new content automatically whenever the page renders it
+let raf;new MutationObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(applyLang)}).observe(document.body,{childList:true,subtree:true});
+const sels=document.querySelectorAll("select[data-lang]");
+sels.forEach(s=>{s.innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join("");s.value=lang;s.onchange=()=>{lang=s.value;localStorage.setItem("lang",lang);sels.forEach(x=>x.value=lang);document.documentElement.lang=lang;applyLang();if(typeof onLang==="function")onLang()}});
+document.documentElement.lang=lang;
+/* =================== END LANGUAGE =================== */
+
+const storedId=Number(localStorage.getItem("user_id"))||0;
+const uid=storedId||1;
+let entries=[],vitals=null,days=7,showAll=false,pts=[];
+
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2800)}
+function ts(s){let t=String(s).replace(" ","T");if(!/[zZ]|[+-]\d\d:?\d\d$/.test(t))t+="Z";return new Date(t)}
+const fmt=s=>ts(s).toLocaleString(LOC[lang]||[],{month:"short",day:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit"});
+const fmtShort=s=>ts(s).toLocaleDateString(LOC[lang]||[],{month:"short",day:"numeric"});
+
+// Called when the user picks another language: redraw everything that is built in JavaScript
+function onLang(){renderStats();renderRows();renderSug();renderChart();drawReminders();loadBadge()}
+
+// Status rules mirror the backend alert thresholds.
+function gStat(v){
+  if(v==null)return["—","p-na"];
+  if(v<54)return["Very low","p-bad"];if(v<70)return["Low","p-warn"];
+  if(v<=180)return["Normal","p-ok"];if(v<=250)return["High","p-warn"];return["Very high","p-bad"];
+}
+function rStat(v,cl,ch,wl,wh){
+  if(v==null)return["—","p-na"];
+  if(v<cl||v>ch)return["Alert","p-bad"];if(v<wl||v>wh)return["Check","p-warn"];return["Normal","p-ok"];
+}
+function pill(s){return '<span class="pill '+s[1]+'">'+s[0]+'</span>'}
+
+function renderStats(){
+  const g=entries[0],v=vitals||{};
+  const gv=g?Number(g.glucose):null;
+  const list=[
+    {c:"c-blue",i:"drop",l:"Latest Glucose",v:gv,u:"mg/dL",s:gStat(gv),t:g&&g.timestamp},
+    {c:"c-pink",i:"heart",l:"Heart Rate",v:v.heart_rate,u:"bpm",s:rStat(v.heart_rate,40,130,50,110),t:v.timestamp},
+    {c:"c-violet",i:"temp",l:"Temperature",v:v.temperature,u:"°C",s:rStat(v.temperature,35,39,36,37.8),t:v.timestamp},
+    {c:"c-teal",i:"drop",l:"Hydration",v:v.hydration,u:"%",s:v.hydration==null?["—","p-na"]:v.hydration<30?["Alert","p-bad"]:(v.hydration<45||v.hydration>90)?["Check","p-warn"]:["Good","p-ok"],t:v.timestamp}
+  ];
+  $("stats").innerHTML=list.map(x=>'<div class="stat '+x.c+'"><div class="t"><span class="ic">'+ic(x.i)+'</span><span>'+x.l+'</span></div>'+
+    '<div class="v">'+(x.v==null?'—':x.v)+' <small>'+x.u+'</small></div>'+pill(x.s)+
+    '<div class="d">'+(x.t?'Last reading: '+fmt(x.t):'No reading yet')+'</div></div>').join("");
+}
+
+let mealsList=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function mealFor(e){
+  const t=ts(e.timestamp).getTime();let best=null;
+  mealsList.forEach(x=>{const d=t-ts(x.eaten_at).getTime();if(d>=36e5&&d<=108e5&&(!best||d<best.d))best={d,x}});
+  if(!best)return'<span style="color:var(--mute)">—</span>';
+  const txt=best.x.description.length>22?best.x.description.slice(0,22)+"…":best.x.description;
+  return'<b style="font-weight:600">'+esc(best.x.meal_type)+'</b><br><small class="nt" style="color:var(--mute)">'+esc(txt)+'</small>';
+}
+function renderRows(){
+  const body=$("rows");
+  if(!entries.length){body.innerHTML='<tr><td colspan="5" class="empty">No readings yet. Add your first one.</td></tr>';return}
+  body.innerHTML=(showAll?entries:entries.slice(0,5)).map(e=>
+    '<tr><td>'+fmt(e.timestamp)+'</td><td><b>'+e.glucose+'</b></td><td>'+(e.source==="simulated"?'<span class="pill p-na">Demo</span>':'Manual')+'</td><td>'+pill(gStat(Number(e.glucose)))+'</td><td>'+mealFor(e)+'</td></tr>').join("");
+  $("all").textContent=showAll?"Show less":"View all";
+}
+async function loadMeals(){
+  try{const r=await fetch("/api/meals/"+uid+"?days=90");if(r.ok){mealsList=await r.json();renderRows()}}catch{}
+}
+function renderSug(){
+  const add=(i,t,d)=>'<div class="sg"><span class="ic">'+ic(i)+'</span><div><b>'+t+'</b><span>'+d+'</span></div></div>';
+  if(!entries.length){$("sug").innerHTML=add("plus","Add a reading","Start tracking to see trends.")+add("pill","Set a reminder","Never miss a dose.")+add("cal","Book a check-up","Plan your next visit.");return}
+  const r=entries.slice(0,5).map(e=>Number(e.glucose)),avg=Math.round(r.reduce((a,b)=>a+b,0)/r.length),last=r[0],st=gStat(last)[0];
+  const trend=r.length>1?(r[0]>r[r.length-1]?"Rising lately.":r[0]<r[r.length-1]?"Falling lately.":"Steady."):"Add more readings.";
+  $("sug").innerHTML=add("drop","Latest: "+last+" mg/dL",st==="Normal"?"In your target range.":tr(st)+". "+tr("Talk to your doctor if this repeats."))+
+    add("trend","Average: "+avg+" mg/dL",trend)+add("pill","Medicines","Take as prescribed. Don’t change doses here.");
+}
+
+function renderChart(){
+  const cv=$("cv"),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
+  const d=devicePixelRatio||1;cv.width=w*d;cv.height=h*d;const c=cv.getContext("2d");c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);pts=[];
+  const since=Date.now()-days*864e5;
+  const data=entries.filter(e=>ts(e.timestamp).getTime()>=since).reverse();
+  const m={t:12,r:14,b:30,l:38},pw=w-m.l-m.r,ph=h-m.t-m.b;
+  if(!data.length){c.fillStyle="#5b6f96";c.font="14px sans-serif";c.textAlign="center";c.fillText(tr("No readings in this period"),w/2,h/2);return}
+  const yMax=Math.max(300,Math.ceil(Math.max(...data.map(e=>+e.glucose))/50)*50);
+  const y=v=>m.t+(1-v/yMax)*ph,x=i=>m.l+(data.length===1?pw/2:i/(data.length-1)*pw);
+  c.fillStyle="#ffe9ec";c.fillRect(m.l,y(yMax),pw,y(180)-y(yMax));
+  c.fillStyle="#e3f7ef";c.fillRect(m.l,y(180),pw,y(70)-y(180));
+  c.fillStyle="#fff4da";c.fillRect(m.l,y(70),pw,y(0)-y(70));
+  c.font="11px sans-serif";c.textAlign="right";c.textBaseline="middle";
+  for(let v=0;v<=yMax;v+=50){c.fillStyle="#5b6f96";c.fillText(v,m.l-8,y(v));c.strokeStyle="rgba(120,140,180,.18)";c.beginPath();c.moveTo(m.l,y(v));c.lineTo(m.l+pw,y(v));c.stroke()}
+  const g=c.createLinearGradient(0,m.t,0,m.t+ph);g.addColorStop(0,"rgba(40,120,248,.25)");g.addColorStop(1,"rgba(40,120,248,0)");
+  c.beginPath();data.forEach((e,i)=>{const px=x(i),py=y(+e.glucose);i?c.lineTo(px,py):c.moveTo(px,py);pts.push({x:px,y:py,e})});
+  c.strokeStyle="#2878f8";c.lineWidth=2.5;c.lineJoin="round";c.stroke();
+  c.lineTo(x(data.length-1),y(0));c.lineTo(x(0),y(0));c.fillStyle=g;c.fill();
+  pts.forEach(p=>{c.beginPath();c.arc(p.x,p.y,4.5,0,7);c.fillStyle="#fff";c.fill();c.strokeStyle="#2878f8";c.lineWidth=2;c.stroke()});
+  c.fillStyle="#5b6f96";c.textBaseline="top";c.textAlign="center";
+  const n=Math.min(data.length,w<480?4:7);
+  for(let k=0;k<n;k++){const i=n===1?0:Math.round(k*(data.length-1)/(n-1));c.fillText(fmtShort(data[i].timestamp),x(i),h-m.b+10)}
+}
+const cv=$("cv"),tip=$("tip");
+function hover(ev){
+  const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;
+  let best=null,bd=22;pts.forEach(p=>{const q=Math.hypot(p.x-px,p.y-py);if(q<bd){bd=q;best=p}});
+  if(!best){tip.hidden=true;return}
+  tip.hidden=false;tip.style.left=best.x+"px";tip.style.top=best.y+"px";
+  tip.textContent=best.e.glucose+" mg/dL · "+fmt(best.e.timestamp)+(best.e.source==="simulated"?" · "+tr("Demo"):"");
+}
+cv.addEventListener("pointermove",hover);cv.addEventListener("pointerleave",()=>tip.hidden=true);cv.addEventListener("click",hover);
+addEventListener("resize",renderChart);
+$("range").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;days=+b.dataset.d;[...$("range").children].forEach(x=>x.classList.toggle("on",x===b));renderChart()});
+$("all").onclick=()=>{showAll=!showAll;renderRows()};
+
+async function loadGlucose(){
+  try{
+    const r=await fetch("/api/glucose-entry/"+uid);const d=await r.json();
+    if(!r.ok||!Array.isArray(d))throw 0;entries=d;
+  }catch{entries=[];toast("Could not load readings. Is the server running?")}
+  renderStats();renderRows();renderSug();renderChart();
+}
+async function loadVitals(){
+  try{const r=await fetch("/api/health-history");const d=await r.json();if(Array.isArray(d)&&d.length)vitals=d[d.length-1]}catch{}
+  renderStats();
+}
+async function loadName(){
+  if(!storedId)return;
+  try{const r=await fetch("/api/profile/"+storedId);const p=await r.json();if(p.name){$("uname").textContent=p.name;$("av").textContent=p.name[0].toUpperCase()}}catch{}
+}
+
+// Dialogs
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+$("qAdd").onclick=()=>{$("glucose").value="";$("source").value="manual";$("gDlg").showModal();$("glucose").focus()};
+$("qRem").onclick=()=>{
+  if(!storedId){toast("Log in to set reminders.");return}
+  $("reminderForm").reset();$("rDlg").showModal();toggleMed();
+};
+function toggleMed(){$("medFields").hidden=$("reminderType").value!=="medication"}
+$("reminderType").onchange=toggleMed;
+
+$("gSave").onclick=async()=>{
+  const v=Number($("glucose").value),s=$("source").value;
+  if(!$("glucose").value.trim()||!Number.isFinite(v)||v<20||v>600){toast("Enter a value from 20 to 600.");return}
+  $("gSave").disabled=true;
+  try{
+    const r=await fetch("/api/glucose-entry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user_id:uid,glucose:v,source:s})});
+    const d=await r.json();if(!r.ok)throw new Error(typeof d.detail==="string"?d.detail:"Could not save");
+    $("gDlg").close();toast(tr("Saved: {v} mg/dL").replace("{v}",d.glucose)+(s==="simulated"?" "+tr("(demo)"):""));await loadGlucose();
+  }catch(e){toast(e.message)}
+  $("gSave").disabled=false;
+};
+
+$("qCsv").onclick=()=>{
+  if(!entries.length){toast("No data to download.");return}
+  const csv="date,glucose_mg_dl,type\n"+entries.map(e=>[ts(e.timestamp).toISOString(),e.glucose,e.source].join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="glucose-readings.csv";a.click();URL.revokeObjectURL(a.href);
+};
+
+// Reminders
+const list=$("reminderList");
+let remAll=[],remTab="up";
+function drawReminders(){
+  list.replaceChildren();
+  const items=remAll.filter(x=>remTab==="up"?x.status==="active":x.status!=="active");
+  if(remTab==="hist")items.reverse();
+  if(!items.length){list.innerHTML='<div class="empty">'+(remTab==="up"?"No upcoming reminders.":"No history yet.")+'</div>';return}
+  const grid=document.createElement("div");grid.className="rl";
+  items.forEach(x=>{
+    const med=x.reminder_type==="medication",el=document.createElement("div");el.className="rem";
+    el.innerHTML='<div class="ic'+(med?" med":"")+'">'+ic(med?"pill":"cal")+'</div><div class="b"><b class="t nt"></b><small class="w"></small><small class="d nt"></small></div><div class="a"></div>';
+    const when=new Date(x.scheduled_at).toLocaleString(LOC[lang]||[],{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"})+(x.recurrence!=="none"?" · "+tr(x.recurrence):"");
+    const det=[x.medicine_name,x.dosage,x.food_instruction?tr(x.food_instruction):null].filter(Boolean).join(" · ");
+    const t=el.querySelector(".t");t.textContent=x.title;t.title=x.title;
+    el.querySelector(".w").textContent=when;
+    const d=el.querySelector(".d");
+    if(det){d.textContent=det;d.title=det}else d.remove();
+    const a=el.querySelector(".a");
+    if(x.status==="active"){
+      [["ok","Mark done","completed",'<path d="M5 12l5 5 9-10"/>'],["no","Cancel","cancelled",'<path d="M6 6l12 12M18 6L6 18"/>']].forEach(([c,l,s,p])=>{
+        const k=document.createElement("button");k.type="button";k.className="ibt "+c;k.title=tr(l);k.setAttribute("aria-label",tr(l));
+        k.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';k.onclick=()=>setStatus(x.id,s);a.appendChild(k);
+      });
+    }else{
+      const p=document.createElement("span");p.className="pill "+(x.status==="completed"?"p-ok":"p-na");p.textContent=x.status==="completed"?"Done":"Cancelled";a.appendChild(p);
+    }
+    grid.appendChild(el);
+  });
+  list.appendChild(grid);
+}
+async function loadReminders(){
+  if(!storedId){list.innerHTML='<div class="empty">Log in to see reminders.</div>';return}
+  try{
+    const r=await fetch("/api/reminders/"+storedId);if(!r.ok)throw 0;
+    remAll=await r.json();
+    {const n=remAll.filter(x=>x.status==="active").length; const b=$("badge"); b.textContent=n||""; b.classList.toggle("on",n>0);}
+    drawReminders();
+  }catch{list.innerHTML='<div class="empty">Could not load reminders.</div>'}
+}
+$("remTabs").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  remTab=b.dataset.t;[...$("remTabs").children].forEach(x=>x.classList.toggle("on",x===b));drawReminders();
+});
+async function setStatus(id,s){
+  try{const r=await fetch("/api/reminders/"+id+"/status?status="+encodeURIComponent(s)+"&user_id="+encodeURIComponent(storedId),{method:"PUT"});
+    if(!r.ok)throw 0;toast(s==="completed"?"Marked done":"Cancelled");loadReminders()}catch{toast("Could not update reminder")}
+}
+$("refreshReminders").onclick=loadReminders;
+
+$("reminderForm").addEventListener("submit",async ev=>{
+  ev.preventDefault();
+  const type=$("reminderType").value,med=type==="medication",val=id=>$(id).value.trim()||null;
+  const payload={user_id:storedId,reminder_type:type,title:$("reminderTitle").value.trim(),description:val("reminderDescription"),
+    medicine_name:med?val("medicineName"):null,dosage:med?val("dosage"):null,food_instruction:med?val("foodInstruction"):null,
+    scheduled_at:$("scheduledAt").value,recurrence:$("recurrence").value};
+  try{
+    const r=await fetch("/api/reminders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    const d=await r.json();if(!r.ok)throw new Error(typeof d.detail==="string"?d.detail:"Could not save");
+    $("rDlg").close();toast("Reminder saved");loadReminders().then(loadBadge);
+  }catch(e){toast(e.message)}
+});
+
+$("logout").onclick=()=>{["user_id","userId","user_name","name"].forEach(k=>localStorage.removeItem(k));location.href="/"};
+async function loadBadge(){ if(!storedId) return; try{const r=await fetch("/api/reminders/"+encodeURIComponent(storedId));const a=await r.json();const n=Array.isArray(a)?a.filter(x=>x.status==="active").length:0;const b=$("badge");if(b){b.textContent=n||""; b.classList.toggle("on",n>0);}}catch(e){} }
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
+loadGlucose().then(loadMeals);loadVitals();loadName();loadReminders().then(loadBadge);
+</script>
+</body>
+</html>

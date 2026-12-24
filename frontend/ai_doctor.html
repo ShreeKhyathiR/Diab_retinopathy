@@ -1,0 +1,325 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Doctor | Diabetes AI Care</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#10254d;--mute:#5b6f96;--blue:#2878f8;--line:#e1e9f7}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans","Segoe UI",sans-serif;color:var(--ink);background:#f5f8ff;font-size:14px}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:flex;min-height:100vh}
+.side{width:250px;flex:none;background:#fff;border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;padding:0 10px 18px;color:var(--blue)}
+.brand svg{width:34px;height:34px}.brand b{display:block;font-size:17px;color:var(--ink)}.brand small{color:var(--mute)}
+.nav{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;color:#3a4f7a;font-weight:500}
+.nav:hover{background:#f0f5ff}.nav.on{background:#e3eeff;color:var(--blue)}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{height:68px;flex:none;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:0 32px}
+.ib{position:relative;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center}
+.badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e0475b;color:#fff;font-size:11px;font-weight:700;line-height:20px;text-align:center;display:none}
+.badge.on{display:block}
+.lang{position:relative;display:flex;align-items:center}
+.lang svg{position:absolute;pointer-events:none;color:#3a4f7a;width:18px;height:18px}
+.lang .g{left:12px}.lang .ch{right:11px;width:15px;height:15px}
+.lang select{appearance:none;-webkit-appearance:none;font:inherit;color:inherit;height:42px;padding:0 34px 0 38px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;cursor:pointer}
+.lang select:hover{background:#f0f5ff}
+.av{width:38px;height:38px;border-radius:50%;background:#cfe0ff;color:var(--blue);display:grid;place-items:center;font-weight:700}
+.lo{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer}
+.lo:hover{background:#f0f5ff}
+.page{flex:1;padding:28px 32px 24px;display:flex;flex-direction:column;gap:16px;max-width:980px;width:100%;min-height:0}
+h1{margin:0;font-size:28px;letter-spacing:-.02em}
+.sub{margin:4px 0 0;color:var(--mute)}
+.chat{flex:1;min-height:420px;height:calc(100vh - 250px);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 18px rgba(35,77,137,.05);display:flex;flex-direction:column;overflow:hidden}
+.msgs{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:18px;scroll-behavior:smooth}
+.m{display:flex;gap:10px;align-items:flex-end;max-width:100%}
+.m.user{flex-direction:row-reverse}
+.pic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+.m.doctor .pic{background:#e3f7f1;color:#0e9f8a}
+.m.user .pic{background:#cfe0ff;color:var(--blue);font-weight:700;font-size:13px}
+.bub{max-width:min(640px,78%);padding:12px 16px;border-radius:16px;line-height:1.6;font-size:15px;overflow-wrap:anywhere}
+.m.doctor .bub{background:#f1f6ff;border-bottom-left-radius:4px}
+.m.user .bub{background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.bub p{margin:0}.bub p+p,.bub p+ul,.bub ul+p{margin-top:8px}
+.bub ul{margin:0;padding-left:20px}
+.dots{display:inline-flex;gap:5px;padding:4px 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:#9bb0d6;animation:b 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes b{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.dots i{animation:none;opacity:.7}.msgs{scroll-behavior:auto}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 14px 68px}
+.chip{border:1px solid #cfe0ff;background:#f8fbff;color:var(--blue);border-radius:99px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer}
+.chip:hover{background:#e3eeff}
+.bar{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line);background:#fff}
+.bar input{flex:1;border:1px solid #d6e1f4;border-radius:12px;padding:13px 16px;font-size:15px;background:#fbfdff;outline:none}
+.bar input:focus{border-color:#76a8ff;box-shadow:0 0 0 3px rgba(40,120,248,.12)}
+.send{width:48px;border:0;border-radius:12px;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center}
+.send:hover{background:#1768e9}.send:disabled{opacity:.45;cursor:not-allowed}
+.note{display:flex;gap:10px;align-items:center;color:#8a5a00;background:#fff8e6;border:1px solid #f8e4b5;border-radius:12px;padding:10px 14px;font-size:13px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:860px){
+.app{flex-direction:column}
+.side{width:100%;height:auto;position:static;flex-direction:row;overflow-x:auto;padding:10px;align-items:center}
+.brand{padding:0 10px 0 4px}.brand small{display:none}.nav{white-space:nowrap}
+.top{padding:0 16px}.page{padding:18px 14px 20px}
+.chat{height:70vh}.chips{padding-left:24px}.bub{max-width:86%}
+}
+.mw{position:relative}
+.mw input,.mw textarea{padding-right:48px}
+.mic{width:38px;height:38px;border:1px solid #cfe0ff;background:#f8fbff;color:#2878f8;border-radius:10px;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.mic:hover{background:#e3eeff}
+.mic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mic.on{background:#e0475b;border-color:#e0475b;color:#fff;animation:micp 1.2s infinite}
+.mw .mic{position:absolute;right:6px;top:50%;transform:translateY(-50%)}
+.mw .mic.ta{top:8px;transform:none}
+.mic.inl{width:48px;height:auto;border-radius:12px}
+@keyframes micp{0%,100%{box-shadow:0 0 0 0 rgba(224,71,91,.4)}50%{box-shadow:0 0 0 8px rgba(224,71,91,0)}}
+@media(prefers-reduced-motion:reduce){.mic.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.4 0z"/><path d="M12 10v6M9 13h6"/></svg><div><b>Diabetes AI Care</b><small>Your Health, Our Priority</small></div></div>
+  <a class="nav" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a class="nav" href="/dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Dashboard</a>
+  <a class="nav" href="/monitoring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Monitoring</a>
+  <a class="nav" href="/dr-detection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Retinopathy Detection</a>
+  <a class="nav on" href="/ai-doctor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-1"/><circle cx="19" cy="13" r="2"/></svg>AI Doctor</a>
+  <a class="nav" href="/monitoring#reminders"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Medication &amp; Appointments</a>
+  <a class="nav" href="/nutrition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-2-6-1-6 4 0 5 3 9 6 9s6-4 6-9c0-5-4-6-6-4zM12 7c0-2 1-4 3-4"/></svg>Nutrition &amp; Diet</a>
+  <a class="nav" href="/profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</a>
+</aside>
+
+<div class="main">
+  <header class="top">
+    <div class="lang"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><select id="lang" data-lang aria-label="Language"></select><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+    <a class="ib" href="/medications-appointments" aria-label="Reminders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="badge" id="badge"></span></a>
+    <a href="/profile" style="display:flex;gap:10px;align-items:center;font-weight:600"><div class="av" id="av">U</div><span id="uname">User</span></a>
+    <button type="button" class="lo" id="logout">Log out</button>
+  </header>
+
+  <div class="page">
+    <div><h1>AI Doctor</h1><p class="sub">Ask about diabetes, your readings, diet or exercise.</p></div>
+
+    <section class="chat">
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="chips" id="chips">
+        <button type="button" class="chip" data-q="What is my latest glucose?">What is my latest glucose?</button>
+        <button type="button" class="chip" data-q="Foods to avoid with diabetes">Foods to avoid with diabetes</button>
+        <button type="button" class="chip" data-q="Best exercise for diabetes">Best exercise for diabetes</button>
+        <button type="button" class="chip" data-q="Why is my glucose high?">Why is my glucose high?</button>
+      </div>
+      <div class="bar">
+        <input type="text" id="q" placeholder="Ask a question…" autocomplete="off" aria-label="Your question">
+        <button type="button" class="send" id="send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+      </div>
+    </section>
+
+    <div class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>For information only. It does not replace your doctor. In an emergency, get medical help.</div>
+  </div>
+</div>
+</div>
+
+<script>
+const uid=localStorage.getItem("user_id");
+if(!uid){location.replace("/login")}
+const $=id=>document.getElementById(id);
+const msgs=$("msgs"),q=$("q"),send=$("send");
+let initial="U";
+
+/* ===================== LANGUAGE ===================== */
+// The choice is saved in localStorage key "lang" so other pages can read the same value.
+const LANGS=[["en","English"],["hi","हिन्दी"],["kn","ಕನ್ನಡ"],["ta","தமிழ்"],["te","తెలుగు"],["ml","മലയാളം"]];
+const LOC={en:undefined,hi:"hi-IN",kn:"kn-IN",ta:"ta-IN",te:"te-IN",ml:"ml-IN"},LI={hi:0,kn:1,ta:2,te:3,ml:4};
+let lang=localStorage.getItem("lang");if(!LANGS.some(l=>l[0]===lang))lang="en";
+// English text : [Hindi, Kannada, Tamil, Telugu, Malayalam]
+const PAGE="AI Doctor";
+const T={
+"Your Health, Our Priority":['आपका स्वास्थ्य, हमारी प्राथमिकता','ನಿಮ್ಮ ಆರೋಗ್ಯ, ನಮ್ಮ ಆದ್ಯತೆ','உங்கள் ஆரோக்கியம், எங்கள் முன்னுரிமை','మీ ఆరోగ్యం, మా ప్రాధాన్యత','നിങ്ങളുടെ ആരോഗ്യം, ഞങ്ങളുടെ മുൻഗണന'],
+"Home":['होम','ಮುಖಪುಟ','முகப்பு','హోమ్','ഹോം'],
+"Dashboard":['डैशबोर्ड','ಡ್ಯಾಶ್‌ಬೋರ್ಡ್','டாஷ்போர்டு','డాష్‌బోర్డ్','ഡാഷ്ബോർഡ്'],
+"Monitoring":['निगरानी','ಮೇಲ್ವಿಚಾರಣೆ','கண்காணிப்பு','పర్యవేక్షణ','നിരീക്ഷണം'],
+"Retinopathy Detection":['रेटिनोपैथी जांच','ರೆಟಿನೋಪತಿ ಪತ್ತೆ','ரெட்டினோபதி கண்டறிதல்','రెటినోపతి గుర్తింపు','റെറ്റിനോപ്പതി കണ്ടെത്തൽ'],
+"AI Doctor":['एआई डॉक्टर','ಎಐ ವೈದ್ಯ','AI மருத்துவர்','AI డాక్టర్','എഐ ഡോക്ടർ'],
+"Medication & Appointments":['दवाएं और अपॉइंटमेंट','ಔಷಧಿ ಮತ್ತು ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್‌ಗಳು','மருந்துகள் & சந்திப்புகள்','మందులు & అపాయింట్‌మెంట్లు','മരുന്നുകളും അപ്പോയിന്റ്മെന്റുകളും'],
+"Nutrition & Diet":['पोषण और आहार','ಪೋಷಣೆ ಮತ್ತು ಆಹಾರ','ஊட்டச்சத்து & உணவு','పోషణ & ఆహారం','പോഷകാഹാരവും ഭക്ഷണക്രമവും'],
+"Profile":['प्रोफ़ाइल','ಪ್ರೊಫೈಲ್','சுயவிவரம்','ప్రొఫైల్','പ്രൊഫൈൽ'],
+"Log out":['लॉग आउट','ಲಾಗ್ ಔಟ್','வெளியேறு','లాగ్ అవుట్','ലോഗ് ഔട്ട്'],
+"Language":['भाषा','ಭಾಷೆ','மொழி','భాష','ഭാഷ'],
+"Reminders":['रिमाइंडर','ರಿಮೈಂಡರ್‌ಗಳು','நினைவூட்டல்கள்','రిమైండర్లు','റിമൈൻഡറുകൾ'],
+"Ask about diabetes, your readings, diet or exercise.":['मधुमेह, अपनी रीडिंग, आहार या व्यायाम के बारे में पूछें।','ಮಧುಮೇಹ, ನಿಮ್ಮ ರೀಡಿಂಗ್‌ಗಳು, ಆಹಾರ ಅಥವಾ ವ್ಯಾಯಾಮದ ಬಗ್ಗೆ ಕೇಳಿ.','நீரிழிவு, உங்கள் அளவீடுகள், உணவு அல்லது உடற்பயிற்சி பற்றி கேளுங்கள்.','మధుమేహం, మీ రీడింగ్‌లు, ఆహారం లేదా వ్యాయామం గురించి అడగండి.','പ്രമേഹം, നിങ്ങളുടെ റീഡിംഗുകൾ, ഭക്ഷണം അല്ലെങ്കിൽ വ്യായാമം എന്നിവയെക്കുറിച്ച് ചോദിക്കുക.'],
+"What is my latest glucose?":['मेरा नवीनतम ग्लूकोज़ क्या है?','ನನ್ನ ಇತ್ತೀಚಿನ ಗ್ಲೂಕೋಸ್ ಎಷ್ಟು?','எனது சமீபத்திய குளுக்கோஸ் என்ன?','నా తాజా గ్లూకోజ్ ఎంత?','എന്റെ ഏറ്റവും പുതിയ ഗ്ലൂക്കോസ് എത്രയാണ്?'],
+"Foods to avoid with diabetes":['मधुमेह में किन खाद्य पदार्थों से बचें','ಮಧುಮೇಹದಲ್ಲಿ ತಪ್ಪಿಸಬೇಕಾದ ಆಹಾರಗಳು','நீரிழிவில் தவிர்க்க வேண்டிய உணவுகள்','మధుమేహంలో నివారించాల్సిన ఆహారాలు','പ്രമേഹത്തിൽ ഒഴിവാക്കേണ്ട ഭക്ഷണങ്ങൾ'],
+"Best exercise for diabetes":['मधुमेह के लिए सबसे अच्छा व्यायाम','ಮಧುಮೇಹಕ್ಕೆ ಉತ್ತಮ ವ್ಯಾಯಾಮ','நீரிழிவுக்கு சிறந்த உடற்பயிற்சி','మధుమేహానికి ఉత్తమ వ్యాయామం','പ്രമേഹത്തിന് ഏറ്റവും നല്ല വ്യായാമം'],
+"Why is my glucose high?":['मेरा ग्लूकोज़ ज़्यादा क्यों है?','ನನ್ನ ಗ್ಲೂಕೋಸ್ ಏಕೆ ಹೆಚ್ಚಾಗಿದೆ?','எனது குளுக்கோஸ் ஏன் அதிகமாக உள்ளது?','నా గ్లూకోజ్ ఎందుకు ఎక్కువగా ఉంది?','എന്റെ ഗ്ലൂക്കോസ് എന്തുകൊണ്ട് ഉയർന്നിരിക്കുന്നു?'],
+"Ask a question…":['कोई सवाल पूछें…','ಪ್ರಶ್ನೆ ಕೇಳಿ…','ஒரு கேள்வி கேளுங்கள்…','ఒక ప్రశ్న అడగండి…','ഒരു ചോദ്യം ചോദിക്കുക…'],
+"Your question":['आपका सवाल','ನಿಮ್ಮ ಪ್ರಶ್ನೆ','உங்கள் கேள்வி','మీ ప్రశ్న','നിങ്ങളുടെ ചോദ്യം'],
+"Send":['भेजें','ಕಳುಹಿಸಿ','அனுப்பு','పంపండి','അയയ്ക്കുക'],
+"For information only. It does not replace your doctor. In an emergency, get medical help.":['केवल जानकारी के लिए। यह आपके डॉक्टर का विकल्प नहीं है। आपातकाल में तुरंत चिकित्सा सहायता लें।','ಮಾಹಿತಿಗಾಗಿ ಮಾತ್ರ. ಇದು ನಿಮ್ಮ ವೈದ್ಯರ ಬದಲಿಯಲ್ಲ. ತುರ್ತು ಸಂದರ್ಭದಲ್ಲಿ ವೈದ್ಯಕೀಯ ಸಹಾಯ ಪಡೆಯಿರಿ.','தகவலுக்காக மட்டுமே. இது உங்கள் மருத்துவருக்கு மாற்று அல்ல. அவசர நிலையில் மருத்துவ உதவி பெறுங்கள்.','సమాచారం కోసం మాత్రమే. ఇది మీ డాక్టర్‌కు ప్రత్యామ్నాయం కాదు. అత్యవసర పరిస్థితిలో వైద్య సహాయం పొందండి.','വിവരത്തിനായി മാത്രം. ഇത് നിങ്ങളുടെ ഡോക്ടർക്ക് പകരമല്ല. അടിയന്തര സാഹചര്യത്തിൽ വൈദ്യസഹായം തേടുക.'],
+"Hello! I’m your diabetes assistant. Ask me anything about diabetes, your readings, diet or exercise.":['नमस्ते! मैं आपका मधुमेह सहायक हूं। मधुमेह, अपनी रीडिंग, आहार या व्यायाम के बारे में मुझसे कुछ भी पूछें।','ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಮಧುಮೇಹ ಸಹಾಯಕ. ಮಧುಮೇಹ, ನಿಮ್ಮ ರೀಡಿಂಗ್‌ಗಳು, ಆಹಾರ ಅಥವಾ ವ್ಯಾಯಾಮದ ಬಗ್ಗೆ ಏನು ಬೇಕಾದರೂ ಕೇಳಿ.','வணக்கம்! நான் உங்கள் நீரிழிவு உதவியாளர். நீரிழிவு, உங்கள் அளவீடுகள், உணவு அல்லது உடற்பயிற்சி பற்றி எதையும் கேளுங்கள்.','నమస్కారం! నేను మీ మధుమేహ సహాయకుడిని. మధుమేహం, మీ రీడింగ్‌లు, ఆహారం లేదా వ్యాయామం గురించి ఏదైనా అడగండి.','നമസ്കാരം! ഞാൻ നിങ്ങളുടെ പ്രമേഹ സഹായിയാണ്. പ്രമേഹം, നിങ്ങളുടെ റീഡിംഗുകൾ, ഭക്ഷണം അല്ലെങ്കിൽ വ്യായാമം എന്നിവയെക്കുറിച്ച് എന്തും ചോദിക്കുക.'],
+"Sorry, I could not answer right now.":['क्षमा करें, मैं अभी जवाब नहीं दे सका।','ಕ್ಷಮಿಸಿ, ನನಗೆ ಈಗ ಉತ್ತರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.','மன்னிக்கவும், இப்போது என்னால் பதிலளிக்க முடியவில்லை.','క్షమించండి, ఇప్పుడు నేను సమాధానం ఇవ్వలేకపోయాను.','ക്ഷമിക്കണം, ഇപ്പോൾ എനിക്ക് മറുപടി നൽകാൻ കഴിഞ്ഞില്ല.'],
+"No answer was returned.":['कोई उत्तर नहीं मिला।','ಯಾವುದೇ ಉತ್ತರ ಬರಲಿಲ್ಲ.','பதில் எதுவும் வரவில்லை.','సమాధానం ఏదీ రాలేదు.','മറുപടി ഒന്നും ലഭിച്ചില്ല.'],
+"Can’t reach the AI Doctor. Make sure the server is running.":['एआई डॉक्टर से संपर्क नहीं हो पा रहा। सुनिश्चित करें कि सर्वर चल रहा है।','ಎಐ ವೈದ್ಯರನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಸರ್ವರ್ ಚಾಲನೆಯಲ್ಲಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿ.','AI மருத்துவரை அணுக முடியவில்லை. சர்வர் இயங்குவதை உறுதிசெய்யுங்கள்.','AI డాక్టర్‌ను చేరుకోలేకపోతున్నాం. సర్వర్ నడుస్తోందని నిర్ధారించుకోండి.','എഐ ഡോക്ടറെ ബന്ധപ്പെടാൻ കഴിയുന്നില്ല. സെർവർ പ്രവർത്തിക്കുന്നുണ്ടെന്ന് ഉറപ്പാക്കുക.'],
+"AI Doctor is typing":['एआई डॉक्टर टाइप कर रहा है','ಎಐ ವೈದ್ಯರು ಟೈಪ್ ಮಾಡುತ್ತಿದ್ದಾರೆ','AI மருத்துவர் தட்டச்சு செய்கிறார்','AI డాక్టర్ టైప్ చేస్తున్నారు','എഐ ഡോക്ടർ ടൈപ്പ് ചെയ്യുന്നു'],
+"Speak":['बोलें','ಮಾತನಾಡಿ','பேசுங்கள்','మాట్లాడండి','സംസാരിക്കുക'],
+"Listening… tap to stop":['सुन रहा है… रोकने के लिए टैप करें','ಆಲಿಸುತ್ತಿದೆ… ನಿಲ್ಲಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ','கேட்கிறது… நிறுத்த தட்டவும்','వింటోంది… ఆపడానికి ట్యాప్ చేయండి','കേൾക്കുന്നു… നിർത്താൻ ടാപ്പ് ചെയ്യുക'],
+"Microphone is blocked. Allow it in the browser's site settings.":['माइक्रोफ़ोन ब्लॉक है। ब्राउज़र की साइट सेटिंग में इसे अनुमति दें।','ಮೈಕ್ರೊಫೋನ್ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ. ಬ್ರೌಸರ್‌ನ ಸೈಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ.','மைக்ரோஃபோன் தடுக்கப்பட்டுள்ளது. உலாவியின் தள அமைப்புகளில் அனுமதிக்கவும்.','మైక్రోఫోన్ బ్లాక్ చేయబడింది. బ్రౌజర్ సైట్ సెట్టింగ్‌లలో అనుమతించండి.','മൈക്രോഫോൺ തടഞ്ഞിരിക്കുന്നു. ബ്രൗസറിന്റെ സൈറ്റ് ക്രമീകരണങ്ങളിൽ അനുവദിക്കുക.'],
+"Could not hear anything. Please try again.":['कुछ सुनाई नहीं दिया। कृपया फिर कोशिश करें।','ಏನೂ ಕೇಳಿಸಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.','எதுவும் கேட்கவில்லை. மீண்டும் முயற்சிக்கவும்.','ఏమీ వినిపించలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.','ഒന്നും കേട്ടില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.']
+};
+const R=[];
+const tr=k=>(lang==="en"||!T[k])?k:T[k][LI[lang]];
+function tx(s){
+  if(lang==="en")return s;
+  const v=s.trim();
+  if(T[v])return s.replace(v,()=>T[v][LI[lang]]);
+  for(const[re,t]of R){if(re.test(s))return s.replace(re,t[LI[lang]])}
+  return s;
+}
+const skip={acceptNode:n=>n.parentElement&&n.parentElement.closest("script,style,.nt,select#lang")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT};
+function applyLang(){
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,skip);let n;
+  while(n=w.nextNode()){
+    if(n.__o===undefined)n.__o=n.nodeValue;
+    const t=tx(n.__o);if(n.nodeValue!==t)n.nodeValue=t;
+  }
+  document.querySelectorAll("[placeholder],[aria-label],[title]").forEach(el=>{
+    el.__a=el.__a||{};
+    ["placeholder","aria-label","title"].forEach(a=>{
+      if(!el.hasAttribute(a))return;
+      if(!(a in el.__a))el.__a[a]=el.getAttribute(a);
+      const t=tx(el.__a[a]);if(el.getAttribute(a)!==t)el.setAttribute(a,t);
+    });
+  });
+  document.title=tx(PAGE)+" | Diabetes AI Care";
+}
+// Translate new content automatically whenever the page renders it
+let raf;new MutationObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(applyLang)}).observe(document.body,{childList:true,subtree:true});
+const sel=document.querySelector("select[data-lang]")||$("lang");
+sel.innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join("");sel.value=lang;
+document.documentElement.lang=lang;
+sel.onchange=()=>{lang=sel.value;localStorage.setItem("lang",lang);document.documentElement.lang=lang;applyLang();if(typeof onLang==="function")onLang()};
+/* =================== END LANGUAGE =================== */
+/* ===== Voice typing: microphone button (works in Chrome and Edge) ===== */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const SPEECH={en:"en-IN",hi:"hi-IN",kn:"kn-IN",ta:"ta-IN",te:"te-IN",ml:"ml-IN"};
+const micSay=m=>typeof toast==="function"?toast(m):alert(m);
+function addMic(el,inline){
+  if(!SR||!el)return;                       // browsers without speech support simply get no button
+  const b=document.createElement("button");
+  b.type="button";b.className="mic"+(inline?" inl":"")+(el.tagName==="TEXTAREA"?" ta":"");
+  b.title="Speak";b.setAttribute("aria-label","Speak");
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  if(inline)el.after(b);
+  else{const w=document.createElement("div");w.className="mw";el.before(w);w.append(el,b)}
+  let rec=null;
+  b.onclick=()=>{
+    if(rec){rec.stop();return}
+    const r=new SR(),base=el.value.trim()?el.value.trim()+" ":"";
+    rec=r;r.lang=SPEECH[lang]||"en-IN";r.interimResults=true;r.continuous=false;
+    b.classList.add("on");b.title=tr("Listening… tap to stop");
+    r.onresult=e=>{let t="";for(const x of e.results)t+=x[0].transcript;el.value=base+t;el.dispatchEvent(new Event("input",{bubbles:true}))};
+    r.onerror=e=>{
+      if(e.error==="not-allowed"||e.error==="service-not-allowed")micSay(tr("Microphone is blocked. Allow it in the browser's site settings."));
+      else if(e.error==="no-speech")micSay(tr("Could not hear anything. Please try again."));
+    };
+    r.onend=()=>{rec=null;b.classList.remove("on");b.title=tr("Speak")};
+    try{r.start()}catch(err){rec=null;b.classList.remove("on");b.title=tr("Speak")}
+  };
+}
+addMic(q,true);
+
+
+$("logout").onclick=()=>{["user_id","user_name","name"].forEach(k=>localStorage.removeItem(k));location.href="/"};
+async function loadBadge(){
+  if(!uid) return;
+  try{const r=await fetch("/api/reminders/"+encodeURIComponent(uid));const a=await r.json();const n=Array.isArray(a)?a.filter(x=>x.status==="active").length:0;const b=document.getElementById("badge");if(b){b.textContent=n||"";b.classList.toggle("on",n>0);}}catch(e){}
+}
+loadBadge();
+fetch("/api/profile/"+uid).then(r=>r.json()).then(p=>{
+  if(p&&p.name){initial=p.name[0].toUpperCase();$("uname").textContent=p.name;$("av").textContent=initial;
+    document.querySelectorAll(".m.user .pic").forEach(e=>e.textContent=initial)}
+}).catch(()=>{});
+
+// Show text safely: line breaks, bullet lists and **bold**
+function fill(el,text){
+  const frag=document.createDocumentFragment();let ul=null;
+  const bold=(parent,line)=>line.split(/(\*\*[^*]+\*\*)/g).forEach(p=>{
+    if(/^\*\*[^*]+\*\*$/.test(p)){const s=document.createElement("strong");s.textContent=p.slice(2,-2);parent.appendChild(s)}
+    else if(p)parent.appendChild(document.createTextNode(p));
+  });
+  String(text).split("\n").forEach(raw=>{
+    const line=raw.trim();if(!line){ul=null;return}
+    const li=line.match(/^[*\-•]\s+(.*)$/);
+    if(li){if(!ul){ul=document.createElement("ul");frag.appendChild(ul)}const i=document.createElement("li");bold(i,li[1]);ul.appendChild(i)}
+    else{ul=null;const p=document.createElement("p");bold(p,line.replace(/^#+\s*/,""));frag.appendChild(p)}
+  });
+  el.appendChild(frag);
+}
+const DOC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-1"/><circle cx="19" cy="13" r="2"/></svg>';
+function add(text,who){
+  const m=document.createElement("div");m.className="m "+who;
+  const pic=document.createElement("div");pic.className="pic";
+  if(who==="doctor")pic.innerHTML=DOC;else pic.textContent=initial;
+  // "nt" = never auto-translated (chat messages are the user's or the AI's own words)
+  const b=document.createElement("div");b.className="bub nt";
+  if(who==="doctor")fill(b,text);else b.textContent=text;
+  m.append(pic,b);msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;return m;
+}
+function typing(){
+  const m=add("","doctor");m.id="typing";
+  m.querySelector(".bub").innerHTML='<span class="dots" aria-label="'+tr("AI Doctor is typing")+'"><i></i><i></i><i></i></span>';
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+async function loadHistory(clear){
+  try{
+    if(clear)msgs.querySelectorAll(".m").forEach(m=>{if(m!==welcome)m.remove()});
+    const r=await fetch("/api/chat-history/"+uid+"?language="+encodeURIComponent(lang));
+    if(!r.ok)return;
+    const chats=await r.json();
+    $("chips").hidden=chats.length>0;
+    chats.forEach(c=>{add(c.user_message,"user");add(c.ai_response,"doctor")});
+  }catch(e){console.error("Chat history loading error:",e)}
+}
+
+async function ask(text,shown){
+  const question=(text||q.value).trim();
+  if(!question)return;
+  if(!localStorage.getItem("user_id")){location.replace("/login");return}
+  $("chips").hidden=true;
+  add(shown||question,"user");q.value="";
+  send.disabled=q.disabled=true;typing();
+  try{
+    // "language" tells the backend which language to answer in (en, hi, kn, ta, te, ml)
+    const r=await fetch("/api/ai-doctor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user_id:parseInt(uid),question,language:lang})});
+    const d=await r.json();
+    $("typing")?.remove();
+    if(!r.ok){console.error("AI Doctor backend error:",d);add(tr("Sorry, I could not answer right now."),"doctor")}
+    else add(d.answer||tr("No answer was returned."),"doctor");
+  }catch(e){
+    $("typing")?.remove();console.error("AI Doctor connection error:",e);
+    add(tr("Can’t reach the AI Doctor. Make sure the server is running."),"doctor");
+  }
+  send.disabled=q.disabled=false;q.focus();
+}
+send.onclick=()=>ask();
+q.addEventListener("keydown",e=>{if(e.key==="Enter")ask()});
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>ask(c.textContent));
+
+const WELCOME="Hello! I’m your diabetes assistant. Ask me anything about diabetes, your readings, diet or exercise.";
+const welcome=add(tr(WELCOME),"doctor");
+// Called when the user picks another language: re-write the greeting and reload chat in that language
+function onLang(){const b=welcome.querySelector(".bub");b.replaceChildren();fill(b,tr(WELCOME));loadHistory(true)}
+loadHistory();
+</script>
+</body>
+</html>
+
+
+
+

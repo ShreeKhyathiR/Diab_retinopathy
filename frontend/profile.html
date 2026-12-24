@@ -1,0 +1,307 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile | Diabetes AI Care</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#10254d;--mute:#5b6f96;--blue:#2878f8;--line:#e1e9f7}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans","Segoe UI",sans-serif;color:var(--ink);background:#f5f8ff;font-size:14px}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:flex;min-height:100vh}
+.side{width:250px;flex:none;background:#fff;border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;padding:0 10px 18px;color:var(--blue)}
+.brand svg{width:34px;height:34px}.brand b{display:block;font-size:17px;color:var(--ink)}.brand small{color:var(--mute)}
+.nav{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;color:#3a4f7a;font-weight:500}
+.nav:hover{background:#f0f5ff}.nav.on{background:#e3eeff;color:var(--blue)}
+.main{flex:1;min-width:0}
+.top{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:0 32px}
+.ib{position:relative;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center}
+.badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e0475b;color:#fff;font-size:11px;font-weight:700;line-height:20px;text-align:center;display:none}
+.badge.on{display:block}
+.lang{position:relative;display:flex;align-items:center}
+.lang svg{position:absolute;pointer-events:none;color:#3a4f7a;width:18px;height:18px}
+.lang .g{left:12px}.lang .ch{right:11px;width:15px;height:15px}
+.lang select{appearance:none;-webkit-appearance:none;font:inherit;color:inherit;height:42px;padding:0 34px 0 38px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;cursor:pointer}
+.lang select:hover{background:#f0f5ff}
+.av{width:38px;height:38px;border-radius:50%;background:#cfe0ff;color:var(--blue);display:grid;place-items:center;font-weight:700}
+.lo{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer}
+.lo:hover{background:#f0f5ff}
+.page{padding:28px 32px 40px;display:flex;flex-direction:column;gap:20px;max-width:1100px}
+h1{margin:0;font-size:28px;letter-spacing:-.02em}
+.sub{margin:4px 0 0;color:var(--mute)}
+h2{margin:0 0 16px;font-size:17px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 4px 18px rgba(35,77,137,.04)}
+.who{display:flex;gap:18px;align-items:center;background:linear-gradient(120deg,#eaf3ff,#edfaf7);border-color:#d3e4ff}
+.big{width:76px;height:76px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:800;flex:none}
+.who b{display:block;font-size:22px;letter-spacing:-.01em}.who span{color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.col{display:grid;gap:20px;min-width:0}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f .full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:6px;color:#304a77}
+input{width:100%;padding:12px 14px;border:1px solid #d6e1f4;border-radius:12px;background:#fbfdff;outline:none}
+input:focus{border-color:#76a8ff;box-shadow:0 0 0 3px rgba(40,120,248,.12)}
+input[readonly]{background:#f1f4fa;color:var(--mute)}
+.unit{position:relative}.unit input{padding-right:48px}
+.unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:13px}
+.unit.lbl{margin-top:0}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;border:1px solid #d6e1f4;background:#fbfdff;border-radius:12px;padding:12px;font-weight:600;cursor:pointer;color:var(--mute)}
+.seg button:hover{background:#f0f5ff}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn{width:100%;background:var(--blue);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:700;cursor:pointer;margin-top:20px}
+.btn:hover{background:#1768e9}.btn:disabled{opacity:.5;cursor:not-allowed}
+.bmi{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.bmi small{font-size:14px;font-weight:500;color:var(--mute)}
+.pill{display:inline-block;padding:5px 14px;border-radius:99px;font-size:13px;font-weight:700;margin-top:10px}
+.p-ok{background:#d9f6ec;color:#0c7a5f}.p-warn{background:#fff0cf;color:#9a6200}.p-bad{background:#ffdfe4;color:#b3283d}.p-na{background:#eef1f7;color:var(--mute)}
+.scale{position:relative;height:10px;border-radius:99px;margin:22px 0 8px;background:linear-gradient(90deg,#7fb2ff 0 18%,#16a37f 18% 50%,#e0a400 50% 72%,#e0475b 72%)}
+.scale i{position:absolute;top:-5px;width:6px;height:20px;border-radius:4px;background:var(--ink);transform:translateX(-50%);transition:left .3s;left:0;display:none}
+.ticks{display:flex;justify-content:space-between;color:var(--mute);font-size:11px}
+.stat{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eef2fa}
+.stat:last-of-type{border:0}
+.stat .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
+.stat b{font-size:18px;display:block}.stat span{color:var(--mute);font-size:13px}
+.out{width:100%;margin-top:6px;border:1px solid #f6c5cd;background:#fff5f6;color:#b3283d;border-radius:12px;padding:12px;font-weight:700;cursor:pointer}
+.out:hover{background:#ffe9ec}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
+#toast.on{opacity:1}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+@media(max-width:860px){
+.app{flex-direction:column}
+.side{width:100%;height:auto;position:static;flex-direction:row;overflow-x:auto;padding:10px;align-items:center}
+.brand{padding:0 10px 0 4px}.brand small{display:none}.nav{white-space:nowrap}
+.top{padding:0 16px}.page{padding:18px 14px 40px}
+}
+@media(max-width:520px){.f{grid-template-columns:1fr}.who{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.4 0z"/><path d="M12 10v6M9 13h6"/></svg><div><b>Diabetes AI Care</b><small>Your Health, Our Priority</small></div></div>
+  <a class="nav" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a class="nav" href="/dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Dashboard</a>
+  <a class="nav" href="/monitoring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Monitoring</a>
+  <a class="nav" href="/dr-detection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Retinopathy Detection</a>
+  <a class="nav" href="/ai-doctor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-1"/><circle cx="19" cy="13" r="2"/></svg>AI Doctor</a>
+  <a class="nav" href="/medications-appointments"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Medication &amp; Appointments</a>
+  <a class="nav" href="/nutrition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-2-6-1-6 4 0 5 3 9 6 9s6-4 6-9c0-5-4-6-6-4zM12 7c0-2 1-4 3-4"/></svg>Nutrition &amp; Diet</a>
+  <a class="nav on" href="/profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</a>
+</aside>
+
+<div class="main">
+  <header class="top">
+    <div class="lang"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><select id="lang" data-lang aria-label="Language"></select><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+    <a class="ib" href="/medications-appointments" aria-label="Reminders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="badge" id="badge"></span></a>
+    <a href="/profile" style="display:flex;gap:10px;align-items:center;font-weight:600"><div class="av" id="av">U</div><span id="uname">User</span></a>
+    <button type="button" class="lo" id="logout">Log out</button>
+  </header>
+
+  <div class="page">
+    <div><h1>My Profile</h1><p class="sub">Your personal details.</p></div>
+
+    <section class="card who">
+      <div class="big" id="big">U</div>
+      <div><b id="wName">—</b><span id="wEmail">—</span></div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Personal information</h2>
+        <div class="f">
+          <div><label for="name">Name</label><input id="name" readonly></div>
+          <div><label for="email">Email</label><input id="email" type="email" readonly></div>
+          <div class="full"><label>Sex</label>
+            <div class="seg" id="sex"><button type="button" data-v="Male">Male</button><button type="button" data-v="Female">Female</button><button type="button" data-v="Other">Other</button></div>
+          </div>
+          <div><label for="age">Age</label><div class="unit"><input id="age" type="number" min="1" max="120" inputmode="numeric" placeholder="e.g. 35"><span>yrs</span></div></div>
+          <div></div>
+          <div><label for="height">Height</label><div class="unit"><input id="height" type="number" min="50" max="250" inputmode="decimal" placeholder="e.g. 170"><span>cm</span></div></div>
+          <div><label for="weight">Weight</label><div class="unit"><input id="weight" type="number" min="10" max="400" inputmode="decimal" placeholder="e.g. 70"><span>kg</span></div></div>
+        </div>
+        <button type="button" class="btn" id="save">Save changes</button>
+      </section>
+
+      <div class="col">
+        <section class="card">
+          <h2>Body mass index</h2>
+          <div class="bmi"><span id="bmi">—</span> <small>kg/m²</small></div>
+          <span class="pill p-na" id="bmiCat">Add height and weight</span>
+          <div class="scale"><i id="mark"></i></div>
+          <div class="ticks"><span>15</span><span>18.5</span><span>25</span><span>30</span><span>40</span></div>
+        </section>
+
+        <section class="card">
+          <h2>Summary</h2>
+                    <div class="stat"><span class="ic" style="background:#eef5ff;color:#2878f8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.4 0z"/></svg></span><div><b id="sGlu">-</b><span id="sGluLbl">Latest glucose (mg/dL)</span><small id="sGluMeta" style="display:block;color:var(--muted);font-size:11px;margin-top:2px"></small></div></div>
+          <div class="stat"><span class="ic" style="background:#edfaf7;color:#0e9f8a"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><b id="sRem">—</b><span>Active reminders</span></div></div>
+          <button type="button" class="out" id="logout2">Log out</button>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const uid=localStorage.getItem("user_id");
+if(!uid){location.href="/login"}
+const $=id=>document.getElementById(id);
+
+/* ===================== LANGUAGE ===================== */
+// The choice is saved in localStorage key "lang" so other pages can read the same value.
+const LANGS=[["en","English"],["hi","हिन्दी"],["kn","ಕನ್ನಡ"],["ta","தமிழ்"],["te","తెలుగు"],["ml","മലയാളം"]];
+const LOC={en:undefined,hi:"hi-IN",kn:"kn-IN",ta:"ta-IN",te:"te-IN",ml:"ml-IN"},LI={hi:0,kn:1,ta:2,te:3,ml:4};
+let lang=localStorage.getItem("lang");if(!LANGS.some(l=>l[0]===lang))lang="en";
+// English text : [Hindi, Kannada, Tamil, Telugu, Malayalam]
+const PAGE="Profile";
+const T={
+"Your Health, Our Priority":['आपका स्वास्थ्य, हमारी प्राथमिकता','ನಿಮ್ಮ ಆರೋಗ್ಯ, ನಮ್ಮ ಆದ್ಯತೆ','உங்கள் ஆரோக்கியம், எங்கள் முன்னுரிமை','మీ ఆరోగ్యం, మా ప్రాధాన్యత','നിങ്ങളുടെ ആരോഗ്യം, ഞങ്ങളുടെ മുൻഗണന'],
+"Home":['होम','ಮುಖಪುಟ','முகப்பு','హోమ్','ഹോം'],
+"Dashboard":['डैशबोर्ड','ಡ್ಯಾಶ್‌ಬೋರ್ಡ್','டாஷ்போர்டு','డాష్‌బోర్డ్','ഡാഷ്ബോർഡ്'],
+"Monitoring":['निगरानी','ಮೇಲ್ವಿಚಾರಣೆ','கண்காணிப்பு','పర్యవేక్షణ','നിരീക്ഷണം'],
+"Retinopathy Detection":['रेटिनोपैथी जांच','ರೆಟಿನೋಪತಿ ಪತ್ತೆ','ரெட்டினோபதி கண்டறிதல்','రెటినోపతి గుర్తింపు','റെറ്റിനോപ്പതി കണ്ടെത്തൽ'],
+"AI Doctor":['एआई डॉक्टर','ಎಐ ವೈದ್ಯ','AI மருத்துவர்','AI డాక్టర్','എഐ ഡോക്ടർ'],
+"Medication & Appointments":['दवाएं और अपॉइंटमेंट','ಔಷಧಿ ಮತ್ತು ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್‌ಗಳು','மருந்துகள் & சந்திப்புகள்','మందులు & అపాయింట్‌మెంట్లు','മരുന്നുകളും അപ്പോയിന്റ്മെന്റുകളും'],
+"Nutrition & Diet":['पोषण और आहार','ಪೋಷಣೆ ಮತ್ತು ಆಹಾರ','ஊட்டச்சத்து & உணவு','పోషణ & ఆహారం','പോഷകാഹാരവും ഭക്ഷണക്രമവും'],
+"Profile":['प्रोफ़ाइल','ಪ್ರೊಫೈಲ್','சுயவிவரம்','ప్రొఫైల్','പ്രൊഫൈൽ'],
+"Log out":['लॉग आउट','ಲಾಗ್ ಔಟ್','வெளியேறு','లాగ్ అవుట్','ലോഗ് ഔട്ട്'],
+"Language":['भाषा','ಭಾಷೆ','மொழி','భాష','ഭാഷ'],
+"Reminders":['रिमाइंडर','ರಿಮೈಂಡರ್‌ಗಳು','நினைவூட்டல்கள்','రిమైండర్లు','റിമൈൻഡറുകൾ'],
+"Email":['ईमेल','ಇಮೇಲ್','மின்னஞ்சல்','ఇమెయిల్','ഇമെയിൽ'],
+"My Profile":['मेरी प्रोफ़ाइल','ನನ್ನ ಪ್ರೊಫೈಲ್','எனது சுயவிவரம்','నా ప్రొఫైల్','എന്റെ പ്രൊഫൈൽ'],
+"Your personal details.":['आपकी व्यक्तिगत जानकारी।','ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ವಿವರಗಳು.','உங்கள் தனிப்பட்ட விவரங்கள்.','మీ వ్యక్తిగత వివరాలు.','നിങ്ങളുടെ വ്യക്തിഗത വിവരങ്ങൾ.'],
+"Personal information":['व्यक्तिगत जानकारी','ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ','தனிப்பட்ட தகவல்','వ్యక్తిగత సమాచారం','വ്യക്തിഗത വിവരങ്ങൾ'],
+"Name":['नाम','ಹೆಸರು','பெயர்','పేరు','പേര്'],
+"Sex":['लिंग','ಲಿಂಗ','பாலினம்','లింగం','ലിംഗം'],
+"Male":['पुरुष','ಪುರುಷ','ஆண்','పురుషుడు','പുരുഷൻ'],
+"Female":['महिला','ಮಹಿಳೆ','பெண்','స్త్రీ','സ്ത്രീ'],
+"Other":['अन्य','ಇತರೆ','மற்றவை','ఇతర','മറ്റുള്ളവ'],
+"Age":['आयु','ವಯಸ್ಸು','வயது','వయస్సు','പ്രായം'],
+"Height":['ऊंचाई','ಎತ್ತರ','உயரம்','ఎత్తు','ഉയരം'],
+"Weight":['वजन','ತೂಕ','எடை','బరువు','ഭാരം'],
+"yrs":['वर्ष','ವರ್ಷ','வயது','సం.','വയസ്സ്'],
+"e.g. 35":['जैसे 35','ಉದಾ. 35','எ.கா. 35','ఉదా. 35','ഉദാ. 35'],
+"e.g. 170":['जैसे 170','ಉದಾ. 170','எ.கா. 170','ఉదా. 170','ഉദാ. 170'],
+"e.g. 70":['जैसे 70','ಉದಾ. 70','எ.கா. 70','ఉదా. 70','ഉദാ. 70'],
+"Save changes":['बदलाव सहेजें','ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ','மாற்றங்களைச் சேமி','మార్పులను సేవ్ చేయండి','മാറ്റങ്ങൾ സംരക്ഷിക്കുക'],
+"Saving…":['सहेजा जा रहा है…','ಉಳಿಸಲಾಗುತ್ತಿದೆ…','சேமிக்கிறது…','సేవ్ అవుతోంది…','സംരക്ഷിക്കുന്നു…'],
+"Body mass index":['बॉडी मास इंडेक्स','ಬಾಡಿ ಮಾಸ್ ಇಂಡೆಕ್ಸ್','உடல் நிறை குறியீடு','బాడీ మాస్ ఇండెక్స్','ബോഡി മാസ് ഇൻഡെക്സ്'],
+"Add height and weight":['ऊंचाई और वजन जोड़ें','ಎತ್ತರ ಮತ್ತು ತೂಕ ಸೇರಿಸಿ','உயரம் மற்றும் எடையைச் சேர்க்கவும்','ఎత్తు మరియు బరువు జోడించండి','ഉയരവും ഭാരവും ചേർക്കുക'],
+"Underweight":['कम वजन','ಕಡಿಮೆ ತೂಕ','எடை குறைவு','తక్కువ బరువు','ഭാരക്കുറവ്'],
+"Healthy weight":['स्वस्थ वजन','ಆರೋಗ್ಯಕರ ತೂಕ','ஆரோக்கியமான எடை','ఆరోగ్యకరమైన బరువు','ആരോഗ്യകരമായ ഭാരം'],
+"Overweight":['अधिक वजन','ಹೆಚ್ಚು ತೂಕ','அதிக எடை','అధిక బరువు','അമിതഭാരം'],
+"Obese":['मोटापा','ಬೊಜ್ಜು','உடல் பருமன்','ఊబకాయం','പൊണ്ണത്തടി'],
+"Summary":['सारांश','ಸಾರಾಂಶ','சுருக்கம்','సారాంశం','സംഗ്രഹം'],
+"Latest glucose (mg/dL)":['नवीनतम ग्लूकोज़ (mg/dL)','ಇತ್ತೀಚಿನ ಗ್ಲೂಕೋಸ್ (mg/dL)','சமீபத்திய குளுக்கோஸ் (mg/dL)','తాజా గ్లూకోజ్ (mg/dL)','ഏറ്റവും പുതിയ ഗ്ലൂക്കോസ് (mg/dL)'],
+"Active reminders":['सक्रिय रिमाइंडर','ಸಕ್ರಿಯ ರಿಮೈಂಡರ್‌ಗಳು','செயலில் உள்ள நினைவூட்டல்கள்','క్రియాశీల రిమైండర్లు','സജീവ റിമൈൻഡറുകൾ'],
+"Unable to load profile.":['प्रोफ़ाइल लोड नहीं हो सकी।','ಪ್ರೊಫೈಲ್ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.','சுயவிவரத்தை ஏற்ற முடியவில்லை.','ప్రొఫైల్‌ను లోడ్ చేయలేకపోయాం.','പ്രൊഫൈൽ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.'],
+"Unable to connect to server.":['सर्वर से कनेक्ट नहीं हो सका।','ಸರ್ವರ್‌ಗೆ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.','சர்வருடன் இணைக்க முடியவில்லை.','సర్వర్‌కు కనెక్ట్ కాలేకపోయాం.','സെർവറുമായി ബന്ധിപ്പിക്കാൻ കഴിഞ്ഞില്ല.'],
+"Please enter all profile details.":['कृपया प्रोफ़ाइल की सभी जानकारी दर्ज करें।','ದಯವಿಟ್ಟು ಎಲ್ಲಾ ಪ್ರೊಫೈಲ್ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.','தயவுசெய்து அனைத்து சுயவிவர விவரங்களையும் உள்ளிடுங்கள்.','దయచేసి ప్రొఫైల్ వివరాలన్నీ నమోదు చేయండి.','ദയവായി പ്രൊഫൈൽ വിവരങ്ങളെല്ലാം നൽകുക.'],
+"Please check your age, height and weight.":['कृपया अपनी आयु, ऊंचाई और वजन जांचें।','ದಯವಿಟ್ಟು ನಿಮ್ಮ ವಯಸ್ಸು, ಎತ್ತರ ಮತ್ತು ತೂಕವನ್ನು ಪರಿಶೀಲಿಸಿ.','தயவுசெய்து உங்கள் வயது, உயரம் மற்றும் எடையைச் சரிபார்க்கவும்.','దయచేసి మీ వయస్సు, ఎత్తు, బరువును తనిఖీ చేయండి.','ദയവായി നിങ്ങളുടെ പ്രായം, ഉയരം, ഭാരം എന്നിവ പരിശോധിക്കുക.'],
+"Profile updated":['प्रोफ़ाइल अपडेट हो गई','ಪ್ರೊಫೈಲ್ ನವೀಕರಿಸಲಾಗಿದೆ','சுயவிவரம் புதுப்பிக்கப்பட்டது','ప్రొఫైల్ నవీకరించబడింది','പ്രൊഫൈൽ അപ്ഡേറ്റ് ചെയ്തു'],
+"Failed to update profile.":['प्रोफ़ाइल अपडेट नहीं हो सकी।','ಪ್ರೊಫೈಲ್ ನವೀಕರಿಸಲು ವಿಫಲವಾಗಿದೆ.','சுயவிவரத்தைப் புதுப்பிக்க முடியவில்லை.','ప్రొఫైల్‌ను నవీకరించడం విఫలమైంది.','പ്രൊഫൈൽ അപ്ഡേറ്റ് ചെയ്യാൻ കഴിഞ്ഞില്ല.']
+};
+const R=[];
+const tr=k=>(lang==="en"||!T[k])?k:T[k][LI[lang]];
+function tx(s){
+  if(lang==="en")return s;
+  const v=s.trim();
+  if(T[v])return s.replace(v,()=>T[v][LI[lang]]);
+  for(const[re,t]of R){if(re.test(s))return s.replace(re,t[LI[lang]])}
+  return s;
+}
+const skip={acceptNode:n=>n.parentElement&&n.parentElement.closest("script,style,.nt,select[data-lang]")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT};
+function applyLang(){
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,skip);let n;
+  while(n=w.nextNode()){
+    if(n.__o===undefined)n.__o=n.nodeValue;
+    const t=tx(n.__o);if(n.nodeValue!==t)n.nodeValue=t;
+  }
+  document.querySelectorAll("[placeholder],[aria-label],[title],[alt]").forEach(el=>{
+    el.__a=el.__a||{};
+    ["placeholder","aria-label","title","alt"].forEach(a=>{
+      if(!el.hasAttribute(a))return;
+      if(!(a in el.__a))el.__a[a]=el.getAttribute(a);
+      const t=tx(el.__a[a]);if(el.getAttribute(a)!==t)el.setAttribute(a,t);
+    });
+  });
+  document.title=tx(PAGE)+" | Diabetes AI Care";
+}
+// Translate new content automatically whenever the page renders it
+let raf;new MutationObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(applyLang)}).observe(document.body,{childList:true,subtree:true});
+const sels=document.querySelectorAll("select[data-lang]");
+sels.forEach(s=>{s.innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join("");s.value=lang;s.onchange=()=>{lang=s.value;localStorage.setItem("lang",lang);sels.forEach(x=>x.value=lang);document.documentElement.lang=lang;applyLang();if(typeof onLang==="function")onLang()}});
+document.documentElement.lang=lang;
+/* =================== END LANGUAGE =================== */
+
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3000)}
+function logout(){["user_id","userId","user_name","name"].forEach(k=>localStorage.removeItem(k));location.href="/"}
+$("logout").onclick=logout;$("logout2").onclick=logout;
+
+let sex="";
+function setSex(v){sex=v||"";document.querySelectorAll("#sex button").forEach(b=>b.classList.toggle("on",b.dataset.v===sex))}
+$("sex").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setSex(b.dataset.v)});
+
+// BMI, updates as you type
+function bmi(){
+  const h=Number($("height").value)/100,w=Number($("weight").value);
+  const pill=$("bmiCat"),mark=$("mark");
+  if(!h||!w||h<.5){$("bmi").textContent="—";pill.className="pill p-na";pill.textContent="Add height and weight";mark.style.display="none";return}
+  const v=w/(h*h);$("bmi").textContent=v.toFixed(1);
+  const c=v<18.5?["Underweight","p-warn"]:v<25?["Healthy weight","p-ok"]:v<30?["Overweight","p-warn"]:["Obese","p-bad"];
+  pill.className="pill "+c[1];pill.textContent=c[0];
+  mark.style.display="block";mark.style.left=Math.max(0,Math.min(100,(v-15)/25*100))+"%";
+}
+["height","weight"].forEach(id=>$(id).addEventListener("input",bmi));
+
+async function load(){
+  try{
+    const r=await fetch("/api/profile/"+uid);const u=await r.json();
+    if(!r.ok){toast(typeof u.detail==="string"?u.detail:"Unable to load profile.");return}
+    $("name").value=u.name||"";$("email").value=u.email||"";
+    $("age").value=u.age||"";$("height").value=u.height||"";$("weight").value=u.weight||"";
+    setSex(u.sex);bmi();
+    const n=u.name||"User",i=n[0].toUpperCase();
+    $("uname").textContent=n;$("av").textContent=i;$("big").textContent=i;$("wName").textContent=n;$("wEmail").textContent=u.email||"";
+  }catch{toast("Unable to connect to server.")}
+}
+
+$("save").onclick=async()=>{
+  const d={age:Number($("age").value),sex,height:Number($("height").value),weight:Number($("weight").value)};
+  if(!d.age||!d.sex||!d.height||!d.weight){toast("Please enter all profile details.");return}
+  if(d.age<1||d.age>120||d.height<50||d.height>250||d.weight<10||d.weight>400){toast("Please check your age, height and weight.");return}
+  const b=$("save");b.disabled=true;b.textContent="Saving…";
+  try{
+    const r=await fetch("/api/profile/"+uid,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});
+    const j=await r.json();
+    toast(r.ok?"Profile updated":(typeof j.detail==="string"?j.detail:"Failed to update profile."));
+  }catch{toast("Unable to connect to server.")}
+  b.disabled=false;b.textContent="Save changes";
+};
+
+// Summary
+fetch("/api/latest-glucose/"+uid).then(r=>r.json()).then(j=>{
+  if(j && j.glucose!==undefined && j.glucose!==null){
+    $("sGlu").textContent=j.glucose;
+    const src=j.source==="manual"?"Manual":"Simulator";
+    const t=j.timestamp? new Date(j.timestamp).toLocaleString(LOCALE[LANG]||"en-IN",{dateStyle:"medium",timeStyle:"short"}) : "";
+    $("sGluMeta").textContent = t ? (src+" • "+t) : src;
+  }
+}).catch(()=>{});
+fetch("/api/reminders/"+uid).then(r=>r.json()).then(a=>{if(Array.isArray(a)){const n=a.filter(x=>x.status==="active").length; $("sRem").textContent=n; const b=$("badge"); if(b){b.textContent=n||""; b.classList.toggle("on",n>0);} }}).catch(()=>{});
+
+load();
+</script>
+</body>
+</html>
+
+

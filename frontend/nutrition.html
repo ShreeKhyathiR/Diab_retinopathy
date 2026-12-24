@@ -1,0 +1,754 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrition &amp; Diet | Diabetes AI Care</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+
+:root{--ink:#10254d;--mute:#5b6f96;--blue:#2878f8;--line:#e1e9f7}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans","Segoe UI",sans-serif;color:var(--ink);background:#f5f8ff;font-size:14px}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:flex;min-height:100vh}
+.side{width:250px;flex:none;background:#fff;border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;padding:0 10px 18px;color:var(--blue)}
+.brand svg{width:34px;height:34px}.brand b{display:block;font-size:17px;color:var(--ink)}.brand small{color:var(--mute)}
+.nav{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;color:#3a4f7a;font-weight:500}
+.nav:hover{background:#f0f5ff}.nav.on{background:#e3eeff;color:var(--blue)}
+.main{flex:1;min-width:0}
+.top{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:0 32px}
+.ib{position:relative;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center}
+.badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e0475b;color:#fff;font-size:11px;font-weight:700;line-height:20px;text-align:center;display:none}
+.badge.on{display:block}
+.lang{position:relative;display:flex;align-items:center}
+.lang svg{position:absolute;pointer-events:none;color:#3a4f7a;width:18px;height:18px}
+.lang .g{left:12px}.lang .ch{right:11px;width:15px;height:15px}
+.lang select{appearance:none;-webkit-appearance:none;font:inherit;color:inherit;height:42px;padding:0 34px 0 38px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;cursor:pointer}
+.lang select:hover{background:#f0f5ff}
+.av{width:38px;height:38px;border-radius:50%;background:#cfe0ff;color:var(--blue);display:grid;place-items:center;font-weight:700}
+.lo{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer}
+.lo:hover{background:#f0f5ff}
+.page{padding:28px 32px 40px;display:flex;flex-direction:column;gap:20px;max-width:1100px}
+h1{margin:0;font-size:28px;letter-spacing:-.02em}
+.sub{margin:4px 0 0;color:var(--mute)}
+h2{margin:0 0 16px;font-size:17px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 4px 18px rgba(35,77,137,.04)}
+.who{display:flex;gap:18px;align-items:center;background:linear-gradient(120deg,#eaf3ff,#edfaf7);border-color:#d3e4ff}
+.big{width:76px;height:76px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:800;flex:none}
+.who b{display:block;font-size:22px;letter-spacing:-.01em}.who span{color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.col{display:grid;gap:20px;min-width:0}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f .full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:6px;color:#304a77}
+input{width:100%;padding:12px 14px;border:1px solid #d6e1f4;border-radius:12px;background:#fbfdff;outline:none}
+input:focus{border-color:#76a8ff;box-shadow:0 0 0 3px rgba(40,120,248,.12)}
+input[readonly]{background:#f1f4fa;color:var(--mute)}
+.unit{position:relative}.unit input{padding-right:48px}
+.unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:13px}
+.unit.lbl{margin-top:0}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;border:1px solid #d6e1f4;background:#fbfdff;border-radius:12px;padding:12px;font-weight:600;cursor:pointer;color:var(--mute)}
+.seg button:hover{background:#f0f5ff}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn{width:100%;background:var(--blue);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:700;cursor:pointer;margin-top:20px}
+.btn:hover{background:#1768e9}.btn:disabled{opacity:.5;cursor:not-allowed}
+.bmi{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.bmi small{font-size:14px;font-weight:500;color:var(--mute)}
+.pill{display:inline-block;padding:5px 14px;border-radius:99px;font-size:13px;font-weight:700;margin-top:10px}
+.p-ok{background:#d9f6ec;color:#0c7a5f}.p-warn{background:#fff0cf;color:#9a6200}.p-bad{background:#ffdfe4;color:#b3283d}.p-na{background:#eef1f7;color:var(--mute)}
+.scale{position:relative;height:10px;border-radius:99px;margin:22px 0 8px;background:linear-gradient(90deg,#7fb2ff 0 18%,#16a37f 18% 50%,#e0a400 50% 72%,#e0475b 72%)}
+.scale i{position:absolute;top:-5px;width:6px;height:20px;border-radius:4px;background:var(--ink);transform:translateX(-50%);transition:left .3s;left:0;display:none}
+.ticks{display:flex;justify-content:space-between;color:var(--mute);font-size:11px}
+.stat{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eef2fa}
+.stat:last-of-type{border:0}
+.stat .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
+.stat b{font-size:18px;display:block}.stat span{color:var(--mute);font-size:13px}
+.out{width:100%;margin-top:6px;border:1px solid #f6c5cd;background:#fff5f6;color:#b3283d;border-radius:12px;padding:12px;font-weight:700;cursor:pointer}
+.out:hover{background:#ffe9ec}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
+#toast.on{opacity:1}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+@media(max-width:860px){
+.app{flex-direction:column}
+.side{width:100%;height:auto;position:static;flex-direction:row;overflow-x:auto;padding:10px;align-items:center}
+.brand{padding:0 10px 0 4px}.brand small{display:none}.nav{white-space:nowrap}
+.top{padding:0 16px}.page{padding:18px 14px 40px}
+}
+@media(max-width:520px){.f{grid-template-columns:1fr}.who{flex-direction:column;text-align:center}}
+
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sc{border-radius:16px;padding:18px;border:1px solid}
+.sc .t{display:flex;align-items:center;gap:10px;font-weight:600}
+.sc .i{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.sc .v{font-size:30px;font-weight:800;margin:12px 0 2px;letter-spacing:-.02em}.sc .v small{font-size:14px;font-weight:500;color:var(--mute)}
+.sc>span{color:var(--mute);font-size:12px}
+.gl{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.gl button{width:26px;height:30px;border:0;background:none;cursor:pointer;color:#b6d8d2;padding:0}
+.gl button.on{color:#0e9f8a}.gl svg{width:22px;height:26px;fill:currentColor;stroke:none}
+.mrow{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eef2fa}
+.mrow:last-child{border:0}
+.mrow .b{flex:1;min-width:0}.mrow .b b{display:block;overflow-wrap:anywhere}.mrow .b small{color:var(--mute)}
+.tag{padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#eaf2ff;color:#1a5bc4;flex:none}
+.x{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--mute);display:grid;place-items:center;flex:none}
+.x:hover{background:#ffdfe4;color:#b3283d}.x svg{width:16px;height:16px}
+.fl{max-height:360px;overflow-y:auto;margin-top:12px}
+.frow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eef2fa}
+.frow .b{flex:1;min-width:0}.frow .b small{display:block;color:var(--mute)}
+.frow .c{font-weight:700;width:52px;text-align:right}
+.add{border:1px solid #cfe0ff;background:#f8fbff;color:var(--blue);border-radius:10px;padding:6px 12px;font-weight:700;cursor:pointer}
+.add:hover{background:#e3eeff}
+.swaps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sw{background:#f7faff;border:1px solid var(--line);border-radius:12px;padding:12px;line-height:1.4}
+.sw s{color:var(--mute)}.sw b{color:#0c7a5f}
+.plate{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.plate svg{width:190px;height:190px;stroke:none}
+.plate ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;flex:1;min-width:170px}
+.plate li{display:flex;gap:10px;align-items:flex-start;line-height:1.35}.plate li i{width:14px;height:14px;border-radius:4px;margin-top:3px;flex:none}
+.plate small{color:var(--mute);display:block}
+.ins{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eef2fa}
+.ins:last-of-type{border:0}.ins b{width:84px}.ins span{flex:1;color:var(--mute)}
+.muted{color:var(--mute);line-height:1.5}
+select{width:100%;padding:12px 14px;border:1px solid #d6e1f4;border-radius:12px;background:#fbfdff;outline:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.out{margin-top:14px;background:#f4f8ff;border-radius:12px;padding:14px;line-height:1.6;font-size:14px}
+.out p{margin:0}.out p+p,.out p+ul,.out ul+p{margin-top:8px}.out ul{margin:0;padding-left:20px}
+.wk{display:flex;gap:8px;align-items:flex-end;height:110px;margin-top:6px}
+.wk div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;color:var(--mute);font-size:11px}
+.wk i{display:block;width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background:#cfe0ff;min-height:4px}
+.wk i.on{background:var(--blue)}
+.note{display:flex;gap:10px;align-items:center;color:#8a5a00;background:#fff8e6;border:1px solid #f8e4b5;border-radius:12px;padding:10px 14px;font-size:13px}
+.hd2{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}.hd2 h2{margin:0}
+.lnk{color:var(--blue);font-weight:700;font-size:13px}
+.big2{background:#f1f7ff;border:1px solid #d3e4ff;border-radius:14px;padding:14px 16px;line-height:1.5;font-weight:600;margin-bottom:14px}
+.big2 b{color:var(--blue)}
+.fb{display:grid;grid-template-columns:112px 1fr 40px;gap:10px;align-items:center;padding:7px 0}
+.fb .fn b{display:block;font-size:13px}.fb .fn small{color:var(--mute);font-size:11px}
+.trk{height:14px;border-radius:99px;background:linear-gradient(90deg,#fff4da 0 23.3%,#e3f7ef 23.3% 60%,#ffe9ec 60%);overflow:hidden}
+.trk i{display:block;height:100%;border-radius:99px;opacity:.9}
+.fb .fv{font-weight:800;text-align:right}
+.scalehint{display:grid;grid-template-columns:112px 1fr 40px;gap:10px;color:var(--mute);font-size:11px}
+.scalehint div{display:flex;justify-content:space-between}
+.due{color:#0c7a5f;font-weight:700}
+.lg{border:1px solid #cfe0ff;background:#f8fbff;color:var(--blue);border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer;flex:none}
+.lg:hover{background:#e3eeff}
+.btn.g{background:#eef4ff;color:var(--blue)}
+dialog{border:0;border-radius:18px;padding:24px;width:min(420px,92vw);box-shadow:0 20px 60px rgba(16,37,77,.25);color:var(--ink)}
+dialog::backdrop{background:rgba(16,37,77,.35)}
+.ins{background:linear-gradient(135deg,#eef5ff,#edfaf7);border:1px solid #d3e4ff;border-radius:18px;padding:24px}
+.insg{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.insg h3{margin:0 0 10px;font-size:15px}
+.ii{background:#fff;border:1px solid #e1e9f7;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.ii .top2{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ii .top2 b{font-size:15px}.ii .top2 span{font-weight:800;font-size:16px}.ii .top2 small{font-weight:500;color:var(--mute);font-size:12px}
+.ii>small{display:block;color:var(--mute);margin-top:2px}
+.ii .trk{margin-top:10px;height:10px}
+.ihead{font-weight:700;line-height:1.5;margin:0 0 14px}
+.ihead b{color:var(--blue)}
+@media(max-width:760px){.insg{grid-template-columns:1fr}}
+@media(max-width:1100px){.sum{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.swaps,.row2{grid-template-columns:1fr}.sc .v{font-size:24px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.4 0z"/><path d="M12 10v6M9 13h6"/></svg><div><b>Diabetes AI Care</b><small>Your Health, Our Priority</small></div></div>
+  <a class="nav" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a class="nav" href="/dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Dashboard</a>
+  <a class="nav" href="/monitoring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Monitoring</a>
+  <a class="nav" href="/dr-detection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Retinopathy Detection</a>
+  <a class="nav" href="/ai-doctor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-1"/><circle cx="19" cy="13" r="2"/></svg>AI Doctor</a>
+  <a class="nav" href="/medications-appointments"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Medication &amp; Appointments</a>
+  <a class="nav on" href="/nutrition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-2-6-1-6 4 0 5 3 9 6 9s6-4 6-9c0-5-4-6-6-4zM12 7c0-2 1-4 3-4"/></svg>Nutrition &amp; Diet</a>
+  <a class="nav" href="/profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</a>
+</aside>
+
+<div class="main">
+  <header class="top">
+    <div class="lang"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><select id="lang" data-lang aria-label="Language"></select><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+    <a class="ib" href="/medications-appointments" aria-label="Reminders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="badge" id="badge"></span></a>
+    <a href="/profile" style="display:flex;gap:10px;align-items:center;font-weight:600"><div class="av" id="av">U</div><span id="uname">User</span></a>
+    <button type="button" class="lo" id="logout">Log out</button>
+  </header>
+
+  <div class="page">
+    <div><h1>Nutrition &amp; Diet</h1><p class="sub">Log meals, track water, and see how food affects your glucose.</p></div>
+
+    <section class="sum">
+      <div class="sc" style="background:#edfaf7;border-color:#c8efe6"><div class="t"><span class="i" style="color:#0e9f8a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18M5 11a7 7 0 0 0 14 0M12 4v4"/></svg></span>Meals today</div><div class="v" id="sMeals">0</div><span>logged</span></div>
+      <div class="sc" style="background:#fff8e6;border-color:#f8e4b5"><div class="t"><span class="i" style="color:#d98a0b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-2-6-1-6 4 0 5 3 9 6 9s6-4 6-9c0-5-4-6-6-4zM12 7c0-2 1-4 3-4"/></svg></span>Carbs today</div><div class="v"><span id="sCarbs">0</span> <small>g</small></div><span>from meals with carbs entered</span></div>
+      <div class="sc" style="background:#eef5ff;border-color:#d3e4ff"><div class="t"><span class="i" style="color:#2878f8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.4 0z"/></svg></span>Water</div><div class="v"><span id="sWater">0</span> <small>/ 8 glasses</small></div><div class="gl" id="glasses"></div></div>
+      <div class="sc" style="background:#f4f0ff;border-color:#e1d7ff"><div class="t"><span class="i" style="color:#7a5af8"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>This week</div><div class="v"><span id="sDays">0</span> <small>/ 7 days</small></div><span>with meals logged</span></div>
+    </section>
+
+    <div class="grid">
+      <div class="col">
+        <section class="card" id="logCard">
+          <h2>Add a meal</h2>
+          <div class="seg" id="mtype"><button type="button" data-v="Breakfast">Breakfast</button><button type="button" data-v="Lunch">Lunch</button><button type="button" data-v="Dinner">Dinner</button><button type="button" data-v="Snack">Snack</button></div>
+          <div class="f" style="margin-top:16px">
+            <div class="full"><label for="desc">What did you eat?</label><input id="desc" maxlength="300" placeholder="e.g. 2 idli with sambar"></div>
+            <div><label for="carbs">Carbs (optional)</label><div class="unit"><input id="carbs" type="number" min="0" max="500" inputmode="decimal" placeholder="e.g. 45"><span>g</span></div></div>
+            <div><label for="when">Time</label><input id="when" type="datetime-local"></div>
+          </div>
+          <button type="button" class="btn" id="saveMeal">Save meal</button>
+        </section>
+
+        <section class="card"><h2>Today’s meals</h2><div id="todayList"></div></section>
+
+        <section class="card">
+          <h2>Food carb guide</h2>
+          <input id="search" placeholder="Search foods…" aria-label="Search foods">
+          <div class="seg" id="giTabs" style="margin-top:10px"><button type="button" data-v="" class="on">All</button><button type="button" data-v="L">Low GI</button><button type="button" data-v="M">Medium</button><button type="button" data-v="H">High</button></div>
+          <div class="fl" id="foods"></div>
+          <p class="muted" style="font-size:12px;margin:10px 0 0">Approximate values. They vary by recipe and portion.</p>
+        </section>
+
+        <section class="card"><h2>Smart swaps</h2><div class="swaps" id="swaps"></div></section>
+      </div>
+
+      <div class="col">
+        <section class="card">
+          <div class="hd2"><h2>Food &amp; glucose</h2><a href="/monitoring" class="lnk">Monitoring →</a></div>
+          <div id="insight"></div>
+        </section>
+
+        <section class="card">
+          <h2>Healthy plate</h2>
+          <div class="plate">
+            <svg viewBox="0 0 200 200" role="img" aria-label="Plate: half vegetables, quarter protein, quarter carbs"><path d="M100 10A90 90 0 0 0 100 190Z" fill="#16a37f"/><path d="M100 100L100 10A90 90 0 0 1 190 100Z" fill="#f2994a"/><path d="M100 100L190 100A90 90 0 0 1 100 190Z" fill="#e8c04a"/><g fill="#fff" font-size="13" font-weight="700" text-anchor="middle"><text x="52" y="104">½</text><text x="146" y="60">¼</text><text x="146" y="150">¼</text></g></svg>
+            <ul>
+              <li><i style="background:#16a37f"></i><span><b>Vegetables</b><small>Leafy greens, beans, salad</small></span></li>
+              <li><i style="background:#f2994a"></i><span><b>Protein</b><small>Dal, egg, fish, paneer, chicken</small></span></li>
+              <li><i style="background:#e8c04a"></i><span><b>Carbs</b><small>Millets, roti, brown rice</small></span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>AI meal ideas</h2>
+          <div class="row2">
+            <div><label for="ideaType">Meal</label><select id="ideaType"><option value="Any meal">Any meal</option><option value="Breakfast">Breakfast</option><option value="Lunch">Lunch</option><option value="Dinner">Dinner</option><option value="Snack">Snack</option></select></div>
+            <div><label for="pref">Style</label><select id="pref"><option value="Any">Any</option><option value="Vegetarian">Vegetarian</option><option value="Non-vegetarian">Non-vegetarian</option><option value="South Indian">South Indian</option><option value="North Indian">North Indian</option></select></div>
+          </div>
+          <button type="button" class="btn" id="ideaBtn">Get ideas</button>
+          <div class="out nt" id="ideaOut" hidden></div>
+        </section>
+
+        <section class="card"><h2>This week</h2><div class="wk" id="wk"></div><p class="muted" style="margin:12px 0 0" id="wkNote"></p></section>
+      </div>
+    </div>
+
+    <div class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>General guidance only. Follow your doctor’s or dietitian’s plan.</div>
+  </div>
+</div>
+</div>
+<dialog id="gDlg">
+  <h2 style="margin:0 0 6px">Log glucose</h2>
+  <p class="muted" id="gFor" style="margin:0 0 14px"></p>
+  <label for="gVal">Glucose (mg/dL)</label>
+  <input id="gVal" type="number" min="20" max="600" inputmode="numeric" placeholder="20 to 600">
+  <div class="row2" style="margin-top:18px"><button type="button" class="btn g" id="gCancel" style="margin:0">Cancel</button><button type="button" class="btn" id="gSave" style="margin:0">Save</button></div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+const uid=localStorage.getItem("user_id");
+if(!uid){location.href="/login"}
+const $=id=>document.getElementById(id);
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+/* ===================== LANGUAGE ===================== */
+// The choice is saved in localStorage key "lang" so other pages can read the same value.
+const LANGS=[["en","English"],["hi","हिन्दी"],["kn","ಕನ್ನಡ"],["ta","தமிழ்"],["te","తెలుగు"],["ml","മലയാളം"]];
+const LOC={en:undefined,hi:"hi-IN",kn:"kn-IN",ta:"ta-IN",te:"te-IN",ml:"ml-IN"},LI={hi:0,kn:1,ta:2,te:3,ml:4};
+let lang=localStorage.getItem("lang");if(!LANGS.some(l=>l[0]===lang))lang="en";
+// English text : [Hindi, Kannada, Tamil, Telugu, Malayalam]
+const T={
+"Your Health, Our Priority":['आपका स्वास्थ्य, हमारी प्राथमिकता','ನಿಮ್ಮ ಆರೋಗ್ಯ, ನಮ್ಮ ಆದ್ಯತೆ','உங்கள் ஆரோக்கியம், எங்கள் முன்னுரிமை','మీ ఆరోగ్యం, మా ప్రాధాన్యత','നിങ്ങളുടെ ആരോഗ്യം, ഞങ്ങളുടെ മുൻഗണന'],
+"Home":['होम','ಮುಖಪುಟ','முகப்பு','హోమ్','ഹോം'],
+"Dashboard":['डैशबोर्ड','ಡ್ಯಾಶ್‌ಬೋರ್ಡ್','டாஷ்போர்டு','డాష్‌బోర్డ్','ഡാഷ്ബോർഡ്'],
+"Monitoring":['निगरानी','ಮೇಲ್ವಿಚಾರಣೆ','கண்காணிப்பு','పర్యవేక్షణ','നിരീക്ഷണം'],
+"Retinopathy Detection":['रेटिनोपैथी जांच','ರೆಟಿನೋಪತಿ ಪತ್ತೆ','ரெட்டினோபதி கண்டறிதல்','రెటినోపతి గుర్తింపు','റെറ്റിനോപ്പതി കണ്ടെത്തൽ'],
+"AI Doctor":['एआई डॉक्टर','ಎಐ ವೈದ್ಯ','AI மருத்துவர்','AI డాక్టర్','എഐ ഡോക്ടർ'],
+"Medication & Appointments":['दवाएं और अपॉइंटमेंट','ಔಷಧಿ ಮತ್ತು ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್‌ಗಳು','மருந்துகள் & சந்திப்புகள்','మందులు & అపాయింట్‌మెంట్లు','മരുന്നുകളും അപ്പോയിന്റ്മെന്റുകളും'],
+"Nutrition & Diet":['पोषण और आहार','ಪೋಷಣೆ ಮತ್ತು ಆಹಾರ','ஊட்டச்சத்து & உணவு','పోషణ & ఆహారం','പോഷകാഹാരവും ഭക്ഷണക്രമവും'],
+"Profile":['प्रोफ़ाइल','ಪ್ರೊಫೈಲ್','சுயவிவரம்','ప్రొఫైల్','പ്രൊഫൈൽ'],
+"Log out":['लॉग आउट','ಲಾಗ್ ಔಟ್','வெளியேறு','లాగ్ అవుట్','ലോഗ് ഔട്ട്'],
+"Language":['भाषा','ಭಾಷೆ','மொழி','భాష','ഭാഷ'],
+"Notifications":['सूचनाएं','ಅಧಿಸೂಚನೆಗಳು','அறிவிப்புகள்','నోటిఫికేషన్లు','അറിയിപ്പുകൾ'],
+"Log your meals and see how they line up with your glucose readings.":['अपने भोजन दर्ज करें और देखें कि वे आपके ग्लूकोज़ रीडिंग से कैसे जुड़ते हैं।','ನಿಮ್ಮ ಊಟವನ್ನು ದಾಖಲಿಸಿ ಮತ್ತು ಅದು ನಿಮ್ಮ ಗ್ಲೂಕೋಸ್ ಓದುವಿಕೆಗಳೊಂದಿಗೆ ಹೇಗೆ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ ಎಂದು ನೋಡಿ.','உங்கள் உணவுகளைப் பதிவு செய்து, அவை உங்கள் குளுக்கோஸ் அளவுகளுடன் எப்படி தொடர்புடையவை என்று பாருங்கள்.','మీ భోజనాలను నమోదు చేసి, అవి మీ గ్లూకోజ్ రీడింగ్‌లతో ఎలా సంబంధం కలిగి ఉన్నాయో చూడండి.','നിങ്ങളുടെ ഭക്ഷണം രേഖപ്പെടുത്തി, അത് നിങ്ങളുടെ ഗ്ലൂക്കോസ് റീഡിംഗുകളുമായി എങ്ങനെ ബന്ധപ്പെടുന്നു എന്ന് കാണുക.'],
+"General guidance.":['सामान्य मार्गदर्शन।','ಸಾಮಾನ್ಯ ಮಾರ್ಗದರ್ಶನ.','பொதுவான வழிகாட்டுதல்.','సాధారణ మార్గదర్శకం.','പൊതുവായ മാർഗ്ഗനിർദ്ദേശം.'],
+"Follow your dietitian's plan. Carb values are approximate.":['अपने आहार विशेषज्ञ की योजना का पालन करें। कार्ब मान अनुमानित हैं।','ನಿಮ್ಮ ಆಹಾರ ತಜ್ಞರ ಯೋಜನೆಯನ್ನು ಅನುಸರಿಸಿ. ಕಾರ್ಬ್ ಮೌಲ್ಯಗಳು ಅಂದಾಜು.','உங்கள் உணவியல் நிபுணரின் திட்டத்தைப் பின்பற்றுங்கள். கார்ப் மதிப்புகள் தோராயமானவை.','మీ డైటీషియన్ ప్లాన్‌ను అనుసరించండి. కార్బ్ విలువలు సుమారుగా ఉంటాయి.','നിങ്ങളുടെ ഡയറ്റീഷ്യന്റെ പ്ലാൻ പിന്തുടരുക. കാർബ് മൂല്യങ്ങൾ ഏകദേശമാണ്.'],
+"Meals today":['आज के भोजन','ಇಂದಿನ ಊಟ','இன்றைய உணவுகள்','నేటి భోజనాలు','ഇന്നത്തെ ഭക്ഷണം'],
+"Carbs today":['आज के कार्ब्स','ಇಂದಿನ ಕಾರ್ಬ್ಸ್','இன்றைய கார்ப்ஸ்','నేటి కార్బ్స్','ഇന്നത്തെ കാർബ്സ്'],
+"Water":['पानी','ನೀರು','தண்ணீர்','నీరు','വെള്ളം'],
+"Avg after meals":['भोजन के बाद औसत','ಊಟದ ನಂತರದ ಸರಾಸರಿ','உணவுக்குப் பின் சராசரி','భోజనం తర్వాత సగటు','ഭക്ഷണശേഷമുള്ള ശരാശരി'],
+"Nothing logged":['कुछ दर्ज नहीं','ಏನೂ ದಾಖಲಿಸಿಲ್ಲ','எதுவும் பதிவாகவில்லை','ఏదీ నమోదు కాలేదు','ഒന്നും രേഖപ്പെടുത്തിയിട്ടില്ല'],
+"Logged today":['आज दर्ज','ಇಂದು ದಾಖಲಾಗಿದೆ','இன்று பதிவானது','నేడు నమోదైంది','ഇന്ന് രേഖപ്പെടുത്തി'],
+"No target set":['लक्ष्य तय नहीं','ಗುರಿ ಹೊಂದಿಸಿಲ್ಲ','இலக்கு அமைக்கப்படவில்லை','లక్ష్యం సెట్ చేయలేదు','ലക്ഷ്യം സജ്ജമാക്കിയിട്ടില്ല'],
+"Above your target":['लक्ष्य से ऊपर','ಗುರಿಗಿಂತ ಹೆಚ್ಚು','இலக்கை விட அதிகம்','లక్ష్యం కంటే ఎక్కువ','ലക്ഷ്യത്തിന് മുകളിൽ'],
+"Within your target":['लक्ष्य के भीतर','ಗುರಿಯೊಳಗೆ','இலக்கிற்குள்','లక్ష్యం లోపు','ലക്ഷ്യത്തിനുള്ളിൽ'],
+"Keep sipping":['पानी पीते रहें','ನೀರು ಕುಡಿಯುತ್ತಿರಿ','தொடர்ந்து குடியுங்கள்','తాగుతూ ఉండండి','കുടിച്ചുകൊണ്ടിരിക്കുക'],
+"Target reached":['लक्ष्य पूरा','ಗುರಿ ತಲುಪಿದೆ','இலக்கு எட்டப்பட்டது','లక్ష్యం చేరింది','ലക്ഷ്യം നേടി'],
+"Needs more data":['और डेटा चाहिए','ಇನ್ನಷ್ಟು ಡೇಟಾ ಬೇಕು','மேலும் தரவு தேவை','మరింత డేటా కావాలి','കൂടുതൽ ഡാറ്റ വേണം'],
+"Your logs, 30 days":['आपके रिकॉर्ड, 30 दिन','ನಿಮ್ಮ ದಾಖಲೆಗಳು, 30 ದಿನ','உங்கள் பதிவுகள், 30 நாட்கள்','మీ రికార్డులు, 30 రోజులు','നിങ്ങളുടെ രേഖകൾ, 30 ദിവസം'],
+"glasses":['गिलास','ಲೋಟ','டம்ளர்','గ్లాసులు','ഗ്ലാസ്'],
+"meals":['भोजन','ಊಟ','உணவுகள்','భోజనాలు','ഭക്ഷണം'],
+"carbs":['कार्ब्स','ಕಾರ್ಬ್ಸ್','கார்ப்ஸ்','కార్బ్స్','കാർബ്സ്'],
+"Glucose and food insights":['ग्लूकोज़ और भोजन की जानकारी','ಗ್ಲೂಕೋಸ್ ಮತ್ತು ಆಹಾರ ಒಳನೋಟ','குளுக்கோஸ் & உணவு பகுப்பாய்வு','గ్లూకోజ్ & ఆహార అంతర్దృష్టులు','ഗ്ലൂക്കോസും ഭക്ഷണവും: ഉൾക്കാഴ്ചകൾ'],
+"From your own logs":['आपके अपने रिकॉर्ड से','ನಿಮ್ಮ ಸ್ವಂತ ದಾಖಲೆಗಳಿಂದ','உங்கள் சொந்த பதிவுகளிலிருந்து','మీ స్వంత రికార్డుల నుండి','നിങ്ങളുടെ സ്വന്തം രേഖകളിൽ നിന്ന്'],
+"By meal":['भोजन के अनुसार','ಊಟದ ಪ್ರಕಾರ','உணவு வாரியாக','భోజనం వారీగా','ഭക്ഷണം അനുസരിച്ച്'],
+"By food":['खाद्य के अनुसार','ಆಹಾರದ ಪ್ರಕಾರ','உணவுப் பொருள் வாரியாக','ఆహారం వారీగా','ഭക്ഷ്യവസ്തു അനുസരിച്ച്'],
+"Avg change":['औसत बदलाव','ಸರಾಸರಿ ಬದಲಾವಣೆ','சராசரி மாற்றம்','సగటు మార్పు','ശരാശരി മാറ്റം'],
+"Ask AI Doctor about this":['इस बारे में एआई डॉक्टर से पूछें','ಈ ಬಗ್ಗೆ ಎಐ ವೈದ್ಯರನ್ನು ಕೇಳಿ','இதைப் பற்றி AI மருத்துவரிடம் கேளுங்கள்','దీని గురించి AI డాక్టర్‌ను అడగండి','ഇതിനെക്കുറിച്ച് എഐ ഡോക്ടറോട് ചോദിക്കുക'],
+"Based only on your own readings. Not medical advice.":['केवल आपकी अपनी रीडिंग पर आधारित। यह चिकित्सा सलाह नहीं है।','ಕೇವಲ ನಿಮ್ಮ ಸ್ವಂತ ಓದುವಿಕೆಗಳ ಆಧಾರದ ಮೇಲೆ. ವೈದ್ಯಕೀಯ ಸಲಹೆಯಲ್ಲ.','உங்கள் சொந்த அளவீடுகளின் அடிப்படையில் மட்டுமே. இது மருத்துவ ஆலோசனை அல்ல.','మీ స్వంత రీడింగ్‌ల ఆధారంగా మాత్రమే. ఇది వైద్య సలహా కాదు.','നിങ്ങളുടെ സ്വന്തം റീഡിംഗുകളെ മാത്രം അടിസ്ഥാനമാക്കിയുള്ളത്. വൈദ്യോപദേശമല്ല.'],
+"Not enough data yet. Log meals and take a reading 1 to 3 hours after eating.":['अभी पर्याप्त डेटा नहीं है। भोजन दर्ज करें और खाने के 1 से 3 घंटे बाद रीडिंग लें।','ಇನ್ನೂ ಸಾಕಷ್ಟು ಡೇಟಾ ಇಲ್ಲ. ಊಟವನ್ನು ದಾಖಲಿಸಿ ಮತ್ತು ತಿಂದ 1 ರಿಂದ 3 ಗಂಟೆಗಳ ನಂತರ ರೀಡಿಂಗ್ ತೆಗೆದುಕೊಳ್ಳಿ.','போதுமான தரவு இல்லை. உணவைப் பதிவு செய்து, சாப்பிட்ட 1 முதல் 3 மணி நேரத்திற்குப் பிறகு அளவீடு எடுங்கள்.','ఇంకా తగినంత డేటా లేదు. భోజనం నమోదు చేసి, తిన్న 1 నుండి 3 గంటల తర్వాత రీడింగ్ తీసుకోండి.','ആവശ്യത്തിന് ഡാറ്റ ഇല്ല. ഭക്ഷണം രേഖപ്പെടുത്തി, കഴിച്ച് 1 മുതൽ 3 മണിക്കൂറിന് ശേഷം റീഡിംഗ് എടുക്കുക.'],
+"Log more meals to see this.":['यह देखने के लिए और भोजन दर्ज करें।','ಇದನ್ನು ನೋಡಲು ಇನ್ನಷ್ಟು ಊಟ ದಾಖಲಿಸಿ.','இதைப் பார்க்க மேலும் உணவுகளைப் பதிவு செய்யுங்கள்.','దీన్ని చూడటానికి మరిన్ని భోజనాలు నమోదు చేయండి.','ഇത് കാണാൻ കൂടുതൽ ഭക്ഷണം രേഖപ്പെടുത്തുക.'],
+"Meal log":['भोजन लॉग','ಊಟದ ದಾಖಲೆ','உணவுப் பதிவு','భోజన లాగ్','ഭക്ഷണ രേഖ'],
+"Breakfast":['नाश्ता','ಬೆಳಗಿನ ತಿಂಡಿ','காலை உணவு','అల్పాహారం','പ്രഭാതഭക്ഷണം'],
+"Lunch":['दोपहर का भोजन','ಮಧ್ಯಾಹ್ನದ ಊಟ','மதிய உணவு','మధ్యాహ్న భోజనం','ഉച്ചഭക്ഷണം'],
+"Dinner":['रात का खाना','ರಾತ್ರಿಯ ಊಟ','இரவு உணவு','రాత్రి భోజనం','അത്താഴം'],
+"Snack":['स्नैक','ಸ್ನ್ಯಾಕ್','சிற்றுண்டி','స్నాక్','ലഘുഭക്ഷണം'],
+"Food (e.g. 2 idli, sambar)":['भोजन (जैसे 2 इडली, सांभर)','ಆಹಾರ (ಉದಾ. 2 ಇಡ್ಲಿ, ಸಾಂಬಾರ್)','உணவு (எ.கா. 2 இட்லி, சாம்பார்)','ఆహారం (ఉదా. 2 ఇడ్లీ, సాంబార్)','ഭക്ഷണം (ഉദാ. 2 ഇഡ്ഡലി, സാമ്പാർ)'],
+"Portion (optional)":['मात्रा (वैकल्पिक)','ಪ್ರಮಾಣ (ಐಚ್ಛಿಕ)','அளவு (விருப்பம்)','పరిమాణం (ఐచ్ఛికం)','അളവ് (ഓപ്ഷണൽ)'],
+"Carbs g":['कार्ब्स ग्राम','ಕಾರ್ಬ್ಸ್ ಗ್ರಾಂ','கார்ப்ஸ் கி','కార్బ్స్ గ్రా','കാർബ്സ് ഗ്രാം'],
+"Add meal":['भोजन जोड़ें','ಊಟ ಸೇರಿಸಿ','உணவைச் சேர்','భోజనం జోడించండి','ഭക്ഷണം ചേർക്കുക'],
+"Take a glucose reading 1 to 3 hours after to see its effect.":['असर देखने के लिए 1 से 3 घंटे बाद ग्लूकोज़ रीडिंग लें।','ಪರಿಣಾಮ ನೋಡಲು 1 ರಿಂದ 3 ಗಂಟೆಗಳ ನಂತರ ಗ್ಲೂಕೋಸ್ ರೀಡಿಂಗ್ ತೆಗೆದುಕೊಳ್ಳಿ.','விளைவைப் பார்க்க 1 முதல் 3 மணி நேரத்திற்குப் பிறகு குளுக்கோஸ் அளவீடு எடுங்கள்.','ప్రభావం చూడటానికి 1 నుండి 3 గంటల తర్వాత గ్లూకోజ్ రీడింగ్ తీసుకోండి.','ഫലം കാണാൻ 1 മുതൽ 3 മണിക്കൂറിന് ശേഷം ഗ്ലൂക്കോസ് റീഡിംഗ് എടുക്കുക.'],
+"No meals logged today. Add your first meal above or pick one from the food guide.":['आज कोई भोजन दर्ज नहीं है। ऊपर पहला भोजन जोड़ें या खाद्य गाइड से चुनें।','ಇಂದು ಯಾವುದೇ ಊಟ ದಾಖಲಾಗಿಲ್ಲ. ಮೇಲೆ ಮೊದಲ ಊಟ ಸೇರಿಸಿ ಅಥವಾ ಆಹಾರ ಮಾರ್ಗದರ್ಶಿಯಿಂದ ಆರಿಸಿ.','இன்று உணவு எதுவும் பதிவாகவில்லை. மேலே முதல் உணவைச் சேர்க்கவும் அல்லது உணவு வழிகாட்டியிலிருந்து தேர்ந்தெடுக்கவும்.','ఈ రోజు భోజనం నమోదు కాలేదు. పైన మొదటి భోజనం జోడించండి లేదా ఆహార గైడ్ నుండి ఎంచుకోండి.','ഇന്ന് ഭക്ഷണമൊന്നും രേഖപ്പെടുത്തിയിട്ടില്ല. മുകളിൽ ആദ്യ ഭക്ഷണം ചേർക്കുക അല്ലെങ്കിൽ ഭക്ഷണ ഗൈഡിൽ നിന്ന് തിരഞ്ഞെടുക്കുക.'],
+"Water tracker":['पानी ट्रैकर','ನೀರಿನ ಟ್ರ್ಯಾಕರ್','தண்ணீர் கண்காணிப்பு','నీటి ట్రాకర్','വെള്ളം ട്രാക്കർ'],
+"Your targets":['आपके लक्ष्य','ನಿಮ್ಮ ಗುರಿಗಳು','உங்கள் இலக்குகள்','మీ లక్ష్యాలు','നിങ്ങളുടെ ലക്ഷ്യങ്ങൾ'],
+"Enter what your doctor or dietitian advised. We don't set targets for you.":['आपके डॉक्टर या आहार विशेषज्ञ ने जो बताया वही दर्ज करें। हम आपके लिए लक्ष्य तय नहीं करते।','ನಿಮ್ಮ ವೈದ್ಯರು ಅಥವಾ ಆಹಾರ ತಜ್ಞರು ಹೇಳಿದ್ದನ್ನು ನಮೂದಿಸಿ. ನಾವು ನಿಮಗಾಗಿ ಗುರಿಗಳನ್ನು ಹೊಂದಿಸುವುದಿಲ್ಲ.','உங்கள் மருத்துவர் அல்லது உணவியல் நிபுணர் கூறியதை உள்ளிடுங்கள். நாங்கள் உங்களுக்காக இலக்குகளை அமைக்க மாட்டோம்.','మీ డాక్టర్ లేదా డైటీషియన్ సూచించినది నమోదు చేయండి. మేము మీ కోసం లక్ష్యాలు సెట్ చేయము.','നിങ്ങളുടെ ഡോക്ടറോ ഡയറ്റീഷ്യനോ നിർദ്ദേശിച്ചത് നൽകുക. ഞങ്ങൾ നിങ്ങൾക്കായി ലക്ഷ്യങ്ങൾ നിശ്ചയിക്കില്ല.'],
+"Carbs per day (g)":['प्रतिदिन कार्ब्स (ग्रा)','ದಿನಕ್ಕೆ ಕಾರ್ಬ್ಸ್ (ಗ್ರಾಂ)','தினசரி கார்ப்ஸ் (கி)','రోజుకు కార్బ్స్ (గ్రా)','ദിവസേന കാർബ്സ് (ഗ്രാം)'],
+"Water (glasses)":['पानी (गिलास)','ನೀರು (ಲೋಟ)','தண்ணீர் (டம்ளர்)','నీరు (గ్లాసులు)','വെള്ളം (ഗ്ലാസ്)'],
+"Not set":['तय नहीं','ಹೊಂದಿಸಿಲ್ಲ','அமைக்கவில்லை','సెట్ చేయలేదు','സജ്ജമാക്കിയിട്ടില്ല'],
+"Save targets":['लक्ष्य सहेजें','ಗುರಿಗಳನ್ನು ಉಳಿಸಿ','இலக்குகளைச் சேமி','లక్ష్యాలను సేవ్ చేయండి','ലക്ഷ്യങ്ങൾ സംരക്ഷിക്കുക'],
+"Food carb guide":['खाद्य कार्ब गाइड','ಆಹಾರ ಕಾರ್ಬ್ ಮಾರ್ಗದರ್ಶಿ','உணவு கார்ப் வழிகாட்டி','ఆహార కార్బ్ గైడ్','ഭക്ഷണ കാർബ് ഗൈഡ്'],
+"Approximate values per serving":['प्रति सर्विंग अनुमानित मान','ಪ್ರತಿ ಸರ್ವಿಂಗ್‌ಗೆ ಅಂದಾಜು ಮೌಲ್ಯಗಳು','ஒரு பரிமாறலுக்கு தோராய மதிப்புகள்','ఒక్కో సర్వింగ్‌కు సుమారు విలువలు','ഒരു സെർവിങ്ങിന് ഏകദേശ മൂല്യങ്ങൾ'],
+"Search idli, dosa, ragi, roti, rice, dal, fruit":['इडली, डोसा, रागी, रोटी, चावल, दाल, फल खोजें','ಇಡ್ಲಿ, ದೋಸೆ, ರಾಗಿ, ರೊಟ್ಟಿ, ಅನ್ನ, ಬೇಳೆ, ಹಣ್ಣು ಹುಡುಕಿ','இட்லி, தோசை, கேழ்வரகு, ரொட்டி, அரிசி, பருப்பு, பழம் தேடுங்கள்','ఇడ్లీ, దోసె, రాగి, రొట్టె, అన్నం, పప్పు, పండు వెతకండి','ഇഡ്ഡലി, ദോശ, റാഗി, റൊട്ടി, ചോറ്, പരിപ്പ്, പഴം തിരയുക'],
+"Add to meal log":['भोजन लॉग में जोड़ें','ಊಟದ ದಾಖಲೆಗೆ ಸೇರಿಸಿ','உணவுப் பதிவில் சேர்','భోజన లాగ్‌కు జోడించండి','ഭക്ഷണ രേഖയിൽ ചേർക്കുക'],
+"No foods match. Type the food in the meal log instead.":['कोई खाद्य नहीं मिला। इसके बजाय भोजन लॉग में लिखें।','ಯಾವುದೇ ಆಹಾರ ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ. ಬದಲಿಗೆ ಊಟದ ದಾಖಲೆಯಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ.','பொருந்தும் உணவு இல்லை. அதற்குப் பதிலாக உணவுப் பதிவில் தட்டச்சு செய்யுங்கள்.','సరిపోలే ఆహారం లేదు. బదులుగా భోజన లాగ్‌లో టైప్ చేయండి.','പൊരുത്തപ്പെടുന്ന ഭക്ഷണമില്ല. പകരം ഭക്ഷണ രേഖയിൽ ടൈപ്പ് ചെയ്യുക.'],
+"Low":['कम','ಕಡಿಮೆ','குறைவு','తక్కువ','കുറവ്'],
+"Medium":['मध्यम','ಮಧ್ಯಮ','நடுத்தரம்','మధ్యస్థం','ഇടത്തരം'],
+"High":['उच्च','ಹೆಚ್ಚು','அதிகம்','ఎక్కువ','ഉയർന്നത്'],
+"Diabetes plate guide":['डायबिटीज़ प्लेट गाइड','ಮಧುಮೇಹ ಪ್ಲೇಟ್ ಮಾರ್ಗದರ್ಶಿ','நீரிழிவு தட்டு வழிகாட்டி','మధుమేహ ప్లేట్ గైడ్','പ്രമേഹ പ്ലേറ്റ് ഗൈഡ്'],
+"Half:":['आधा:','ಅರ್ಧ:','பாதி:','సగం:','പകുതി:'],
+"non-starchy vegetables":['बिना स्टार्च वाली सब्जियां','ಪಿಷ್ಟರಹಿತ ತರಕಾರಿಗಳು','மாவுச்சத்து குறைந்த காய்கறிகள்','పిండి పదార్థం తక్కువ కూరగాయలు','അന്നജം കുറഞ്ഞ പച്ചക്കറികൾ'],
+"Quarter:":['चौथाई:','ಕಾಲು ಭಾಗ:','கால் பங்கு:','పావు భాగం:','കാൽ ഭാഗം:'],
+"protein (dal, egg, paneer, fish)":['प्रोटीन (दाल, अंडा, पनीर, मछली)','ಪ್ರೋಟೀನ್ (ಬೇಳೆ, ಮೊಟ್ಟೆ, ಪನೀರ್, ಮೀನು)','புரதம் (பருப்பு, முட்டை, பனீர், மீன்)','ప్రోటీన్ (పప్పు, గుడ్డు, పన్నీర్, చేప)','പ്രോട്ടീൻ (പരിപ്പ്, മുട്ട, പനീർ, മീൻ)'],
+"carbs (roti, millets, rice)":['कार्ब्स (रोटी, मोटे अनाज, चावल)','ಕಾರ್ಬ್ಸ್ (ರೊಟ್ಟಿ, ಸಿರಿಧಾನ್ಯ, ಅನ್ನ)','கார்ப்ஸ் (ரொட்டி, சிறுதானியம், அரிசி)','కార్బ్స్ (రొట్టె, చిరుధాన్యాలు, అన్నం)','കാർബ്സ് (റൊട്ടി, ചെറുധാന്യങ്ങൾ, ചോറ്)'],
+"Backend not reachable. Showing demo data.":['सर्वर नहीं मिला। डेमो डेटा दिखाया जा रहा है।','ಸರ್ವರ್ ಸಿಗಲಿಲ್ಲ. ಡೆಮೊ ಡೇಟಾ ತೋರಿಸಲಾಗುತ್ತಿದೆ.','சர்வரை அணுக முடியவில்லை. டெமோ தரவு காட்டப்படுகிறது.','సర్వర్ అందుబాటులో లేదు. డెమో డేటా చూపబడుతోంది.','സെർവർ ലഭ്യമല്ല. ഡെമോ ഡാറ്റ കാണിക്കുന്നു.'],
+"Meal added":['भोजन जोड़ा गया','ಊಟ ಸೇರಿಸಲಾಗಿದೆ','உணவு சேர்க்கப்பட்டது','భోజనం జోడించబడింది','ഭക്ഷണം ചേർത്തു'],
+"Meal deleted":['भोजन हटाया गया','ಊಟ ಅಳಿಸಲಾಗಿದೆ','உணவு நீக்கப்பட்டது','భోజనం తొలగించబడింది','ഭക്ഷണം ഇല്ലാതാക്കി'],
+"Targets saved":['लक्ष्य सहेजे गए','ಗುರಿಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ','இலக்குகள் சேமிக்கப்பட்டன','లక్ష్యాలు సేవ్ చేయబడ్డాయి','ലക്ഷ്യങ്ങൾ സംരക്ഷിച്ചു'],
+"Reminders":['रिमाइंडर','ರಿಮೈಂಡರ್‌ಗಳು','நினைவூட்டல்கள்','రిమైండర్లు','റിമൈൻഡറുകൾ'],
+"Log meals, track water, and see how food affects your glucose.":['भोजन दर्ज करें, पानी ट्रैक करें और देखें कि भोजन आपके ग्लूकोज़ को कैसे प्रभावित करता है।','ಊಟವನ್ನು ದಾಖಲಿಸಿ, ನೀರನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ ಮತ್ತು ಆಹಾರವು ನಿಮ್ಮ ಗ್ಲೂಕೋಸ್ ಮೇಲೆ ಹೇಗೆ ಪರಿಣಾಮ ಬೀರುತ್ತದೆ ಎಂದು ನೋಡಿ.','உணவுகளைப் பதிவு செய்யுங்கள், தண்ணீரைக் கண்காணியுங்கள், உணவு உங்கள் குளுக்கோஸை எப்படி பாதிக்கிறது என்று பாருங்கள்.','భోజనాలు నమోదు చేయండి, నీటిని ట్రాక్ చేయండి, ఆహారం మీ గ్లూకోజ్‌ను ఎలా ప్రభావితం చేస్తుందో చూడండి.','ഭക്ഷണം രേഖപ്പെടുത്തുക, വെള്ളം ട്രാക്ക് ചെയ്യുക, ഭക്ഷണം നിങ്ങളുടെ ഗ്ലൂക്കോസിനെ എങ്ങനെ ബാധിക്കുന്നു എന്ന് കാണുക.'],
+"logged":['दर्ज','ದಾಖಲಾಗಿದೆ','பதிவானது','నమోదైంది','രേഖപ്പെടുത്തി'],
+"from meals with carbs entered":['कार्ब्स दर्ज किए गए भोजन से','ಕಾರ್ಬ್ಸ್ ನಮೂದಿಸಿದ ಊಟಗಳಿಂದ','கார்ப்ஸ் உள்ளிட்ட உணவுகளிலிருந்து','కార్బ్స్ నమోదు చేసిన భోజనాల నుండి','കാർബ്സ് നൽകിയ ഭക്ഷണങ്ങളിൽ നിന്ന്'],
+"This week":['इस सप्ताह','ಈ ವಾರ','இந்த வாரம்','ఈ వారం','ഈ ആഴ്ച'],
+"with meals logged":['भोजन दर्ज वाले','ಊಟ ದಾಖಲಾದ','உணவு பதிவான','భోజనం నమోదైన','ഭക്ഷണം രേഖപ്പെടുത്തിയ'],
+"Add a meal":['भोजन जोड़ें','ಊಟ ಸೇರಿಸಿ','உணவைச் சேர்','భోజనం జోడించండి','ഭക്ഷണം ചേർക്കുക'],
+"What did you eat?":['आपने क्या खाया?','ನೀವು ಏನು ತಿಂದಿರಿ?','நீங்கள் என்ன சாப்பிட்டீர்கள்?','మీరు ఏమి తిన్నారు?','നിങ്ങൾ എന്താണ് കഴിച്ചത്?'],
+"e.g. 2 idli with sambar":['जैसे 2 इडली सांभर के साथ','ಉದಾ. 2 ಇಡ್ಲಿ ಸಾಂಬಾರ್ ಜೊತೆ','எ.கா. 2 இட்லி சாம்பாருடன்','ఉదా. 2 ఇడ్లీ సాంబార్‌తో','ഉദാ. 2 ഇഡ്ഡലി സാമ്പാറിനൊപ്പം'],
+"Carbs (optional)":['कार्ब्स (वैकल्पिक)','ಕಾರ್ಬ್ಸ್ (ಐಚ್ಛಿಕ)','கார்ப்ஸ் (விருப்பம்)','కార్బ్స్ (ఐచ్ఛికం)','കാർബ്സ് (ഓപ്ഷണൽ)'],
+"e.g. 45":['जैसे 45','ಉದಾ. 45','எ.கா. 45','ఉదా. 45','ഉദാ. 45'],
+"Time":['समय','ಸಮಯ','நேரம்','సమయం','സമയം'],
+"Save meal":['भोजन सहेजें','ಊಟ ಉಳಿಸಿ','உணவைச் சேமி','భోజనాన్ని సేవ్ చేయండి','ഭക്ഷണം സംരക്ഷിക്കുക'],
+"Today’s meals":['आज के भोजन','ಇಂದಿನ ಊಟ','இன்றைய உணவுகள்','నేటి భోజనాలు','ഇന്നത്തെ ഭക്ഷണം'],
+"No meals logged today.":['आज कोई भोजन दर्ज नहीं है।','ಇಂದು ಯಾವುದೇ ಊಟ ದಾಖಲಾಗಿಲ್ಲ.','இன்று உணவு எதுவும் பதிவாகவில்லை.','ఈ రోజు భోజనం ఏదీ నమోదు కాలేదు.','ഇന്ന് ഭക്ഷണമൊന്നും രേഖപ്പെടുത്തിയിട്ടില്ല.'],
+"Search foods…":['खाद्य खोजें…','ಆಹಾರ ಹುಡುಕಿ…','உணவுகளைத் தேடு…','ఆహారాలను వెతకండి…','ഭക്ഷണങ്ങൾ തിരയുക…'],
+"Search foods":['खाद्य खोजें','ಆಹಾರ ಹುಡುಕಿ','உணவுகளைத் தேடு','ఆహారాలను వెతకండి','ഭക്ഷണങ്ങൾ തിരയുക'],
+"Add":['जोड़ें','ಸೇರಿಸಿ','சேர்','జోడించు','ചേർക്കുക'],
+"2 pieces":['2 टुकड़े','2 ತುಂಡುಗಳು','2 துண்டுகள்','2 ముక్కలు','2 കഷണങ്ങൾ'],
+"1 medium":['1 मध्यम','1 ಮಧ್ಯಮ','1 நடுத்தரம்','1 మధ్యస్థం','1 ഇടത്തരം'],
+"1 cup":['1 कप','1 ಕಪ್','1 கோப்பை','1 కప్పు','1 കപ്പ്'],
+"1 cup cooked":['1 कप पका','1 ಕಪ್ ಬೇಯಿಸಿದ','1 கோப்பை வேகவைத்த','1 కప్పు వండిన','1 കപ്പ് വേവിച്ച'],
+"½ cup":['½ कप','½ ಕಪ್','½ கோப்பை','½ కప్పు','½ കപ്പ്'],
+"100 g":['100 ग्राम','100 ಗ್ರಾಂ','100 கிராம்','100 గ్రాములు','100 ഗ്രാം'],
+"1 whole":['1 पूरा','1 ಪೂರ್ಣ','1 முழு','1 మొత్తం','1 മുഴുവൻ'],
+"10 nuts":['10 बादाम','10 ಬೀಜಗಳು','10 பருப்புகள்','10 గింజలు','10 പരിപ്പുകൾ'],
+"1 slice":['1 स्लाइस','1 ಸ್ಲೈಸ್','1 துண்டு','1 ముక్క','1 കഷണം'],
+"1 bowl":['1 कटोरी','1 ಬಟ್ಟಲು','1 கிண்ணம்','1 గిన్నె','1 പാത്രം'],
+"1 piece":['1 टुकड़ा','1 ತುಂಡು','1 துண்டு','1 ముక్క','1 കഷണം'],
+"Plain dosa":['सादा दोसा','ಸಾದಾ ದೋಸೆ','சாதா தோசை','సాదా దోసె','സാധാരണ ദോസ'],
+"Ragi dosa":['रागी दोसा','ರಾಗಿ ದೋಸೆ','ராகி தோசை','రాగి దోసె','റാഗി ദോസ'],
+"Oats porridge":['ओट्स दलिया','ಓಟ್ಸ್ ಗಂಜಿ','ஓட்ஸ் கஞ்சி','ఓట్స్ గంజి','ഓട്സ് കഞ്ഞി'],
+"Jowar roti":['ज्वार रोटी','ಜೋಳದ ರೊಟ್ಟಿ','சோள ரொட்டி','జొన్న రోటీ','ചോളം റൊട്ടി'],
+"Brown rice":['भूरा चावल','ಬ್ರೌನ್ ಅಕ್ಕಿ','பழுப்பு அரிசி','బ్రౌన్ రైస్','ബ്രൗൺ അരി'],
+"White rice":['सफेद चावल','ಬಿಳಿ ಅಕ್ಕಿ','வெள்ளை அரிசி','తెల్ల రైస్','വെള്ള അരി'],
+"Rajma":['राजमा','ರಾಜ್ಮಾ','ராஜ்மா','రాజ్మా','റാജ്മ'],
+"Chana (chickpeas)":['चना','ಕಡಲೆ','கொண்டைக்கடலை','శనగలు','കടല'],
+"Sambar":['सांभर','ಸಾಂಬಾರ್','சாம்பார்','సాంబార్','സാമ്പാർ'],
+"Chicken curry":['चिकन करी','ಚಿಕನ್ ಕರಿ','சிக்கன் கறி','చికెన్ కర్రీ','ചിക്കൻ കറി'],
+"Fish curry":['मछली करी','ಮೀನು ಕರಿ','மீன் கறி','చేప కర్రీ','മീൻ കറി'],
+"Curd / yogurt":['दही','ಮೊಸರು','தயிர்','పెరుగు','തൈര്'],
+"Milk":['दूध','ಹಾಲು','பால்','పాలు','പാൽ'],
+"Cucumber salad":['खीरा सलाद','ಸೌತೆಕಾಯಿ ಸಲಾಡ್','வெள்ளரிக்காய் சலாட்','దోసకాయ సలాడ్','വെള്ളരിക്കാ സാലഡ്'],
+"Spinach, cooked":['पालक, पका','ಪಾಲಕ್, ಬೇಯಿಸಿದ','பசலைக்கீரை, வேகவைத்த','పాలకూర, వండిన','ചീര, വേവിച്ച'],
+"Almonds":['बादाम','ಬಾದಾಮಿ','பாதாம்','బాదం','ബാദാം'],
+"Apple":['सेब','ಸೇಬು','ஆப்பிள்','ఆపిల్','ആപ്പിൾ'],
+"Guava":['अमरूद','ಪೇರಲೆ','கொய்யா','పేరు','പേരയ്ക്ക'],
+"Orange":['संतरा','ಕಿತ್ತಳೆ','ஆரஞ்சு','నారింజ','ഓറഞ്ച്'],
+"Papaya":['पपीता','ಪಪ್ಪಾಯಿ','ப்பாயா','బొప్పాయి','പപ്പായ'],
+"Banana":['केला','ಬಾಳೆಹಣ್ಣು','வாழைப்பழம்','అరటి','വാഴപ്പഴം'],
+"Mango":['आम','ಮಾವು','மாம்பழம்','మామిడి','മാമ്പഴം'],
+"Watermelon":['तरबूज','ಕರ್ಬೂಜಿ','தர்பூசணி','పుచ్చకాయ','തർബൂജ്'],
+"Potato, boiled":['उबला आलू','ಬೇಯಿಸಿದ ಆಲೂಗಡ್ಡೆ','வேகவைத்த உருளைக்கிழங்கு','ఉడికించిన బంగాళాదుంప','വേവിച്ച ഉരുളക്കിഴങ്ങ്'],
+"Sweet potato":['शकरकंद','ಸಿಹಿ ಆಲೂಗಡ್ಡೆ','சக்கர வள்ளிக்கிழங்கு','చిలగడదుంప','മധുരക്കിഴങ്ങ്'],
+"Whole wheat bread":['पूरी गेहूँ की ब्रेड','ಗೋಧಿ ಬ್ರೆಡ್','கோதுமை ரொட்டி','గోధి రొట్టె','ഗോതമ്പ് ബ്രെഡ്'],
+"Biscuits":['बिस्किट','ಬಿಸ್ಕೆಟ್','பிஸ்கெட்','బిస్కెట్లు','ബിസ്കറ്റ്'],
+"Gulab jamun":['गुलाब जामुन','ಗುಲಾಬ್ ಜಾಮೂನ್','குலாப் ஜாமூன்','గులాబ్ జామూన్','ഗുലാബ് ജാമൂൻ'],
+"Sweet drink":['मीठा पेय','ಸಿಹಿ ಪಾನೀಯ','இனிப்பு பானம்','తీపి పానీయం','മധുര പാനീയം'],
+"Upma":['उपमा','ಉಪ್ಪಿಟ್ಟು','உப்புமா','ఉప్మా','ഉപ്പുമാവ്'],
+"Poha":['पोहा','ಪೋಹಾ','போஹா','పోహా','പോഹ'],
+"Chapati / roti":['चपाती / रोटी','ಚಪಾತಿ / ರೊಟ್ಟಿ','சப்பாத்தி / ரொட்டி','చపాతీ / రోటీ','ചപ്പാത്തി / റൊട്ടി'],
+"Dal":['दाल','ಬೇಳೆ','பருப்பு','పప్పు','പരിപ്പ്'],
+"All":['सभी','ಎಲ್ಲಾ','அனைத்தும்','అన్నీ','എല്ലാം'],
+"Low GI":['कम GI','ಕಡಿಮೆ GI','குறைந்த GI','తక్కువ GI','കുറഞ്ഞ GI'],
+"Approximate values. They vary by recipe and portion.":['अनुमानित मान। ये रेसिपी और मात्रा के अनुसार बदलते हैं।','ಅಂದಾಜು ಮೌಲ್ಯಗಳು. ಅವು ರೆಸಿಪಿ ಮತ್ತು ಪ್ರಮಾಣದ ಪ್ರಕಾರ ಬದಲಾಗುತ್ತವೆ.','தோராய மதிப்புகள். இவை சமையல் முறை மற்றும் அளவைப் பொறுத்து மாறும்.','సుమారు విలువలు. ఇవి వంటకం మరియు పరిమాణాన్ని బట్టి మారతాయి.','ഏകദേശ മൂല്യങ്ങൾ. ഇവ പാചകക്കുറിപ്പും അളവും അനുസരിച്ച് മാറും.'],
+"No foods found.":['कोई खाद्य नहीं मिला।','ಯಾವುದೇ ಆಹಾರ ಸಿಗಲಿಲ್ಲ.','உணவு எதுவும் கிடைக்கவில்லை.','ఆహారం ఏదీ కనబడలేదు.','ഭക്ഷണമൊന്നും കണ്ടെത്തിയില്ല.'],
+"+ Add":['+ जोड़ें','+ ಸೇರಿಸಿ','+ சேர்','+ జోడించు','+ ചേർക്കുക'],
+"Smart swaps":['स्मार्ट बदलाव','ಸ್ಮಾರ್ಟ್ ಬದಲಿಗಳು','புத்திசாலித்தனமான மாற்றுகள்','స్మార్ట్ ప్రత్యామ్నాయాలు','സ്മാർട്ട് മാറ്റങ്ങൾ'],
+"White rice":['सफेद चावल','ಬಿಳಿ ಅನ್ನ','வெள்ளை அரிசி','తెల్ల అన్నం','വെള്ള ചോറ്'],
+"Millets or brown rice":['मोटे अनाज या ब्राउन राइस','ಸಿರಿಧಾನ್ಯ ಅಥವಾ ಕಂದು ಅಕ್ಕಿ ಅನ್ನ','சிறுதானியம் அல்லது பிரவுன் அரிசி','చిరుధాన్యాలు లేదా బ్రౌన్ రైస్','ചെറുധാന്യങ്ങൾ അല്ലെങ്കിൽ ബ്രൗൺ റൈസ്'],
+"Sugary drinks":['मीठे पेय','ಸಕ್ಕರೆಯ ಪಾನೀಯಗಳು','இனிப்பு பானங்கள்','చక్కెర పానీయాలు','മധുരപാനീയങ്ങൾ'],
+"Water or plain buttermilk":['पानी या सादा छाछ','ನೀರು ಅಥವಾ ಸಾದಾ ಮಜ್ಜಿಗೆ','தண்ணீர் அல்லது சாதாரண மோர்','నీరు లేదా సాదా మజ్జిగ','വെള്ളം അല്ലെങ്കിൽ സാദാ മോര്'],
+"Fruit juice":['फलों का रस','ಹಣ್ಣಿನ ರಸ','பழச்சாறு','పండ్ల రసం','പഴച്ചാർ'],
+"The whole fruit":['पूरा फल','ಪೂರ್ಣ ಹಣ್ಣು','முழு பழம்','పూర్తి పండు','മുഴുവൻ പഴം'],
+"White bread":['सफेद ब्रेड','ಬಿಳಿ ಬ್ರೆಡ್','வெள்ளை பிரெட்','తెల్ల బ్రెడ్','വെള്ള ബ്രെഡ്'],
+"Whole grain bread":['साबुत अनाज की ब्रेड','ಧಾನ್ಯದ ಬ್ರೆಡ್','முழு தானிய பிரெட்','తృణధాన్యాల బ్రెడ్','ധാന്യ ബ്രെഡ്'],
+"Fried snacks":['तले हुए स्नैक्स','ಕರಿದ ತಿಂಡಿಗಳು','பொரித்த தின்பண்டங்கள்','వేయించిన స్నాక్స్','വറുത്ത ലഘുഭക്ഷണങ്ങൾ'],
+"Roasted chana or nuts":['भुना चना या मेवे','ಹುರಿದ ಕಡಲೆ ಅಥವಾ ಬೀಜಗಳು','வறுத்த கடலை அல்லது கொட்டைகள்','వేయించిన శనగలు లేదా గింజలు','വറുത്ത കടല അല്ലെങ്കിൽ നട്സ്'],
+"Sweets":['मिठाइयां','ಸಿಹಿತಿಂಡಿಗಳು','இனிப்புகள்','స్వీట్లు','മധുരപലഹാരങ്ങൾ'],
+"A small fruit":['एक छोटा फल','ಒಂದು ಸಣ್ಣ ಹಣ್ಣು','ஒரு சிறிய பழம்','ఒక చిన్న పండు','ഒരു ചെറിയ പഴം'],
+"Food & glucose":['भोजन और ग्लूकोज़','ಆಹಾರ ಮತ್ತು ಗ್ಲೂಕೋಸ್','உணவு & குளுக்கோஸ்','ఆహారం & గ్లూకోజ్','ഭക്ഷണവും ഗ്ലൂക്കോസും'],
+"Monitoring →":['निगरानी →','ಮೇಲ್ವಿಚಾರಣೆ →','கண்காணிப்பு →','పర్యవేక్షణ →','നിരീക്ഷണം →'],
+"Healthy plate":['स्वस्थ थाली','ಆರೋಗ್ಯಕರ ತಟ್ಟೆ','ஆரோக்கியமான தட்டு','ఆరోగ్యకరమైన ప్లేట్','ആരോഗ്യകരമായ പ്ലേറ്റ്'],
+"Plate: half vegetables, quarter protein, quarter carbs":['थाली: आधी सब्जियां, चौथाई प्रोटीन, चौथाई कार्ब्स','ತಟ್ಟೆ: ಅರ್ಧ ತರಕಾರಿ, ಕಾಲು ಭಾಗ ಪ್ರೋಟೀನ್, ಕಾಲು ಭಾಗ ಕಾರ್ಬ್ಸ್','தட்டு: பாதி காய்கறிகள், கால் பங்கு புரதம், கால் பங்கு கார்ப்ஸ்','ప్లేట్: సగం కూరగాయలు, పావు ప్రోటీన్, పావు కార్బ్స్','പ്ലേറ്റ്: പകുതി പച്ചക്കറി, കാൽ ഭാഗം പ്രോട്ടീൻ, കാൽ ഭാഗം കാർബ്സ്'],
+"Vegetables":['सब्जियां','ತರಕಾರಿಗಳು','காய்கறிகள்','కూరగాయలు','പച്ചക്കറികൾ'],
+"Leafy greens, beans, salad":['पत्तेदार साग, फलियां, सलाद','ಸೊಪ್ಪು, ಬೀನ್ಸ್, ಸಲಾಡ್','கீரை, பீன்ஸ், சாலட்','ఆకుకూరలు, బీన్స్, సలాడ్','ഇലക്കറികൾ, ബീൻസ്, സാലഡ്'],
+"Protein":['प्रोटीन','ಪ್ರೋಟೀನ್','புரதம்','ప్రోటీన్','പ്രോട്ടീൻ'],
+"Dal, egg, fish, paneer, chicken":['दाल, अंडा, मछली, पनीर, चिकन','ಬೇಳೆ, ಮೊಟ್ಟೆ, ಮೀನು, ಪನೀರ್, ಚಿಕನ್','பருப்பு, முட்டை, மீன், பனீர், கோழி','పప్పు, గుడ్డు, చేప, పన్నీర్, చికెన్','പരിപ്പ്, മുട്ട, മീൻ, പനീർ, ചിക്കൻ'],
+"Carbs":['कार्ब्स','ಕಾರ್ಬ್ಸ್','கார்ப்ஸ்','కార్బ్స్','കാർബ്സ്'],
+"Millets, roti, brown rice":['मोटे अनाज, रोटी, ब्राउन राइस','ಸಿರಿಧಾನ್ಯ, ರೊಟ್ಟಿ, ಕಂದು ಅಕ್ಕಿ','சிறுதானியம், ரொட்டி, பிரவுன் அரிசி','చిరుధాన్యాలు, రొట్టె, బ్రౌన్ రైస్','ചെറുധാന്യങ്ങൾ, റൊട്ടി, ബ്രൗൺ റൈസ്'],
+"AI meal ideas":['एआई भोजन विचार','ಎಐ ಊಟದ ಐಡಿಯಾಗಳು','AI உணவு யோசனைகள்','AI భోజన ఆలోచనలు','എഐ ഭക്ഷണ ആശയങ്ങൾ'],
+"Meal":['भोजन','ಊಟ','உணவு','భోజనం','ഭക്ഷണം'],
+"Style":['प्रकार','ಶೈಲಿ','பாணி','శైలి','ശൈലി'],
+"Any meal":['कोई भी भोजन','ಯಾವುದೇ ಊಟ','எந்த உணவும்','ఏదైనా భోజనం','ഏത് ഭക്ഷണവും'],
+"Any":['कोई भी','ಯಾವುದಾದರೂ','ஏதேனும்','ఏదైనా','ഏതും'],
+"Vegetarian":['शाकाहारी','ಸಸ್ಯಾಹಾರಿ','சைவம்','శాకాహారం','സസ്യാഹാരം'],
+"Non-vegetarian":['मांसाहारी','ಮಾಂಸಾಹಾರಿ','அசைவம்','మాంసాహారం','മാംസാഹാരം'],
+"South Indian":['दक्षिण भारतीय','ದಕ್ಷಿಣ ಭಾರತೀಯ','தென்னிந்திய','దక్షిణ భారతీయ','ദക്ഷിണേന്ത്യൻ'],
+"North Indian":['उत्तर भारतीय','ಉತ್ತರ ಭಾರತೀಯ','வட இந்திய','ఉత్తర భారతీయ','ഉത്തരേന്ത്യൻ'],
+"Get ideas":['विचार पाएं','ಐಡಿಯಾಗಳನ್ನು ಪಡೆಯಿರಿ','யோசனைகளைப் பெறு','ఆలోచనలు పొందండి','ആശയങ്ങൾ നേടുക'],
+"Thinking…":['सोच रहा है…','ಯೋಚಿಸುತ್ತಿದೆ…','யோசிக்கிறது…','ఆలోచిస్తోంది…','ചിന്തിക്കുന്നു…'],
+"Finding ideas…":['विचार खोज रहा है…','ಐಡಿಯಾಗಳನ್ನು ಹುಡುಕುತ್ತಿದೆ…','யோசனைகளைத் தேடுகிறது…','ఆలోచనలు వెతుకుతోంది…','ആശയങ്ങൾ തിരയുന്നു…'],
+"General guidance only. Follow your doctor’s or dietitian’s plan.":['केवल सामान्य मार्गदर्शन। अपने डॉक्टर या आहार विशेषज्ञ की योजना का पालन करें।','ಸಾಮಾನ್ಯ ಮಾರ್ಗದರ್ಶನ ಮಾತ್ರ. ನಿಮ್ಮ ವೈದ್ಯರು ಅಥವಾ ಆಹಾರ ತಜ್ಞರ ಯೋಜನೆಯನ್ನು ಅನುಸರಿಸಿ.','பொதுவான வழிகாட்டுதல் மட்டுமே. உங்கள் மருத்துவர் அல்லது உணவியல் நிபுணரின் திட்டத்தைப் பின்பற்றுங்கள்.','సాధారణ మార్గదర్శకం మాత్రమే. మీ డాక్టర్ లేదా డైటీషియన్ ప్లాన్‌ను అనుసరించండి.','പൊതുവായ മാർഗ്ഗനിർദ്ദേശം മാത്രം. നിങ്ങളുടെ ഡോക്ടറുടെയോ ഡയറ്റീഷ്യന്റെയോ പ്ലാൻ പിന്തുടരുക.'],
+"Log glucose":['ग्लूकोज़ दर्ज करें','ಗ್ಲೂಕೋಸ್ ದಾಖಲಿಸಿ','குளுக்கோஸைப் பதிவு செய்','గ్లూకోజ్ నమోదు చేయండి','ഗ്ലൂക്കോസ് രേഖപ്പെടുത്തുക'],
+"Glucose (mg/dL)":['ग्लूकोज़ (mg/dL)','ಗ್ಲೂಕೋಸ್ (mg/dL)','குளுக்கோஸ் (mg/dL)','గ్లూకోజ్ (mg/dL)','ഗ്ലൂക്കോസ് (mg/dL)'],
+"20 to 600":['20 से 600','20 ರಿಂದ 600','20 முதல் 600','20 నుండి 600','20 മുതൽ 600'],
+"Cancel":['रद्द करें','ರದ್ದುಮಾಡಿ','ரத்து செய்','రద్దు చేయండి','റദ്ദാക്കുക'],
+"Save":['सहेजें','ಉಳಿಸಿ','சேமி','సేవ్ చేయండి','സംരക്ഷിക്കുക'],
+"Delete":['हटाएं','ಅಳಿಸಿ','நீக்கு','తొలగించు','ഇല്ലാതാക്കുക'],
+"Delete meal":['भोजन हटाएं','ಊಟ ಅಳಿಸಿ','உணவை நீக்கு','భోజనం తొలగించండి','ഭക്ഷണം ഇല്ലാതാക്കുക'],
+"After: ":['बाद में: ','ನಂತರ: ','பிறகு: ','తర్వాత: ','ശേഷം: '],
+"Say what you ate.":['बताएं कि आपने क्या खाया।','ನೀವು ಏನು ತಿಂದಿರಿ ಎಂದು ಹೇಳಿ.','நீங்கள் என்ன சாப்பிட்டீர்கள் என்று சொல்லுங்கள்.','మీరు ఏమి తిన్నారో చెప్పండి.','നിങ്ങൾ എന്താണ് കഴിച്ചതെന്ന് പറയുക.'],
+"Meal saved":['भोजन सहेजा गया','ಊಟ ಉಳಿಸಲಾಗಿದೆ','உணவு சேமிக்கப்பட்டது','భోజనం సేవ్ చేయబడింది','ഭക്ഷണം സംരക്ഷിച്ചു'],
+"Reading saved":['रीडिंग सहेजी गई','ರೀಡಿಂಗ್ ಉಳಿಸಲಾಗಿದೆ','அளவீடு சேமிக்கப்பட்டது','రీడింగ్ సేవ్ చేయబడింది','റീഡിംഗ് സംരക്ഷിച്ചു'],
+"Enter a value from 20 to 600.":['20 से 600 के बीच मान दर्ज करें।','20 ರಿಂದ 600 ರ ನಡುವಿನ ಮೌಲ್ಯವನ್ನು ನಮೂದಿಸಿ.','20 முதல் 600 வரையிலான மதிப்பை உள்ளிடுங்கள்.','20 నుండి 600 మధ్య విలువను నమోదు చేయండి.','20 മുതൽ 600 വരെയുള്ള മൂല്യം നൽകുക.'],
+"Something went wrong":['कुछ गलत हो गया','ಏನೋ ತಪ್ಪಾಗಿದೆ','ஏதோ தவறு நடந்தது','ఏదో తప్పు జరిగింది','എന്തോ കുഴപ്പം സംഭവിച്ചു'],
+"Good time to log your glucose":['आपका ग्लूकोज़ दर्ज करने का अच्छा समय','ನಿಮ್ಮ ಗ್ಲೂಕೋಸ್ ದಾಖಲಿಸಲು ಒಳ್ಳೆಯ ಸಮಯ','உங்கள் குளுக்கோஸைப் பதிவு செய்ய நல்ல நேரம்','మీ గ్లూకోజ్ నమోదు చేయడానికి మంచి సమయం','ഗ്ലൂക്കോസ് രേഖപ്പെടുത്താൻ പറ്റിയ സമയം'],
+"1 to 3 hour window passed":['1 से 3 घंटे की अवधि बीत गई','1 ರಿಂದ 3 ಗಂಟೆಗಳ ಅವಧಿ ಮುಗಿದಿದೆ','1 முதல் 3 மணி நேர இடைவெளி கடந்துவிட்டது','1 నుండి 3 గంటల సమయం గడిచిపోయింది','1 മുതൽ 3 മണിക്കൂർ സമയം കഴിഞ്ഞു'],
+"Add a meal, then log your glucose 1 to 3 hours later. Your food patterns will show here.":['भोजन जोड़ें, फिर 1 से 3 घंटे बाद अपना ग्लूकोज़ दर्ज करें। आपके खान-पान के पैटर्न यहां दिखेंगे।','ಊಟ ಸೇರಿಸಿ, ನಂತರ 1 ರಿಂದ 3 ಗಂಟೆಗಳ ಬಳಿಕ ನಿಮ್ಮ ಗ್ಲೂಕೋಸ್ ದಾಖಲಿಸಿ. ನಿಮ್ಮ ಆಹಾರ ಮಾದರಿಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.','உணவைச் சேர்த்து, 1 முதல் 3 மணி நேரத்திற்குப் பிறகு உங்கள் குளுக்கோஸைப் பதிவு செய்யுங்கள். உங்கள் உணவு முறைகள் இங்கே தெரியும்.','భోజనం జోడించి, 1 నుండి 3 గంటల తర్వాత మీ గ్లూకోజ్ నమోదు చేయండి. మీ ఆహార నమూనాలు ఇక్కడ కనిపిస్తాయి.','ഭക്ഷണം ചേർക്കുക, തുടർന്ന് 1 മുതൽ 3 മണിക്കൂറിന് ശേഷം ഗ്ലൂക്കോസ് രേഖപ്പെടുത്തുക. നിങ്ങളുടെ ഭക്ഷണ രീതികൾ ഇവിടെ കാണിക്കും.'],
+"After {a} meals your glucose averages {b}, vs {c} after {d}.":['{a} खाने के बाद आपका ग्लूकोज़ औसतन {b} रहता है, जबकि {d} खाने के बाद {c}।','{a} ಊಟದ ನಂತರ ನಿಮ್ಮ ಗ್ಲೂಕೋಸ್ ಸರಾಸರಿ {b}, ಆದರೆ {d} ನಂತರ {c}.','{a} உணவுக்குப் பிறகு உங்கள் குளுக்கோஸ் சராசரியாக {b}, ஆனால் {d} உணவுக்குப் பிறகு {c}.','{a} భోజనం తర్వాత మీ గ్లూకోజ్ సగటున {b}, అదే {d} తర్వాత {c}.','{a} ഭക്ഷണത്തിന് ശേഷം നിങ്ങളുടെ ഗ്ലൂക്കോസ് ശരാശരി {b}, എന്നാൽ {d} ശേഷം {c}.'],
+"After {a} meals your glucose averages {b}. Log another main food to compare.":['{a} खाने के बाद आपका ग्लूकोज़ औसतन {b} रहता है। तुलना के लिए एक और मुख्य भोजन दर्ज करें।','{a} ಊಟದ ನಂತರ ನಿಮ್ಮ ಗ್ಲೂಕೋಸ್ ಸರಾಸರಿ {b}. ಹೋಲಿಸಲು ಮತ್ತೊಂದು ಮುಖ್ಯ ಆಹಾರವನ್ನು ದಾಖಲಿಸಿ.','{a} உணவுக்குப் பிறகு உங்கள் குளுக்கோஸ் சராசரியாக {b}. ஒப்பிட மற்றொரு முக்கிய உணவைப் பதிவு செய்யுங்கள்.','{a} భోజనం తర్వాత మీ గ్లూకోజ్ సగటున {b}. పోల్చడానికి మరొక ప్రధాన ఆహారాన్ని నమోదు చేయండి.','{a} ഭക്ഷണത്തിന് ശേഷം നിങ്ങളുടെ ഗ്ലൂക്കോസ് ശരാശരി {b}. താരതമ്യം ചെയ്യാൻ മറ്റൊരു പ്രധാന ഭക്ഷണം രേഖപ്പെടുത്തുക.'],
+"Your glucose is similar after the main foods you logged so far.":['अब तक दर्ज किए गए मुख्य खाद्य पदार्थों के बाद आपका ग्लूकोज़ लगभग समान है।','ಇಲ್ಲಿಯವರೆಗೆ ದಾಖಲಿಸಿದ ಮುಖ್ಯ ಆಹಾರಗಳ ನಂತರ ನಿಮ್ಮ ಗ್ಲೂಕೋಸ್ ಹೆಚ್ಚುಕಡಿಮೆ ಒಂದೇ ಆಗಿದೆ.','இதுவரை பதிவு செய்த முக்கிய உணவுகளுக்குப் பிறகு உங்கள் குளுக்கோஸ் கிட்டத்தட்ட ஒரே அளவில் உள்ளது.','ఇప్పటివరకు నమోదు చేసిన ప్రధాన ఆహారాల తర్వాత మీ గ్లూకోజ్ దాదాపు ఒకేలా ఉంది.','ഇതുവരെ രേഖപ്പെടുത്തിയ പ്രധാന ഭക്ഷണങ്ങൾക്ക് ശേഷം നിങ്ങളുടെ ഗ്ലൂക്കോസ് ഏകദേശം ഒരുപോലെയാണ്.'],
+"Log meals with foods like rice, oats, roti or idli to compare them.":['तुलना के लिए चावल, ओट्स, रोटी या इडली जैसे खाद्य वाले भोजन दर्ज करें।','ಹೋಲಿಸಲು ಅನ್ನ, ಓಟ್ಸ್, ರೊಟ್ಟಿ ಅಥವಾ ಇಡ್ಲಿಯಂತಹ ಆಹಾರಗಳ ಊಟವನ್ನು ದಾಖಲಿಸಿ.','ஒப்பிட அரிசி, ஓட்ஸ், ரொட்டி அல்லது இட்லி போன்ற உணவுகளைப் பதிவு செய்யுங்கள்.','పోల్చడానికి అన్నం, ఓట్స్, రొట్టె లేదా ఇడ్లీ వంటి ఆహారాలతో భోజనాలు నమోదు చేయండి.','താരതമ്യം ചെയ്യാൻ ചോറ്, ഓട്സ്, റൊട്ടി അല്ലെങ്കിൽ ഇഡ്ഡലി പോലുള്ള ഭക്ഷണങ്ങൾ രേഖപ്പെടുത്തുക.'],
+"70–180 target":['70–180 लक्ष्य','70–180 ಗುರಿ','70–180 இலக்கு','70–180 లక్ష్యం','70–180 ലക്ഷ്യം'],
+"Patterns, not proof. Portions, timing and medicines also matter. Share this with your doctor or dietitian.":['पैटर्न हैं, प्रमाण नहीं। मात्रा, समय और दवाएं भी मायने रखती हैं। इसे अपने डॉक्टर या आहार विशेषज्ञ के साथ साझा करें।','ಇವು ಮಾದರಿಗಳು, ಸಾಕ್ಷ್ಯವಲ್ಲ. ಪ್ರಮಾಣ, ಸಮಯ ಮತ್ತು ಔಷಧಿಗಳೂ ಮುಖ್ಯ. ಇದನ್ನು ನಿಮ್ಮ ವೈದ್ಯರು ಅಥವಾ ಆಹಾರ ತಜ್ಞರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ.','இவை முறைகள் மட்டுமே, ஆதாரம் அல்ல. அளவு, நேரம் மற்றும் மருந்துகளும் முக்கியம். இதை உங்கள் மருத்துவர் அல்லது உணவியல் நிபுணருடன் பகிருங்கள்.','ఇవి నమూనాలు మాత్రమే, రుజువు కాదు. పరిమాణం, సమయం, మందులు కూడా ముఖ్యం. దీన్ని మీ డాక్టర్ లేదా డైటీషియన్‌తో పంచుకోండి.','ഇവ രീതികൾ മാത്രമാണ്, തെളിവല്ല. അളവ്, സമയം, മരുന്നുകൾ എന്നിവയും പ്രധാനമാണ്. ഇത് നിങ്ങളുടെ ഡോക്ടറുമായോ ഡയറ്റീഷ്യനുമായോ പങ്കിടുക.'],
+"Rice":['चावल','ಅನ್ನ','அரிசி','అన్నం','ചോറ്'],
+"Oats":['ओट्स','ಓಟ್ಸ್','ஓட்ஸ்','ఓట్స్','ഓട്സ്'],
+"Idli":['इडली','ಇಡ್ಲಿ','இட்லி','ఇడ్లీ','ഇഡ്ഡലി'],
+"Dosa":['डोसा','ದೋಸೆ','தோசை','దోసె','ദോശ'],
+"Roti / chapati":['रोटी / चपाती','ರೊಟ್ಟಿ / ಚಪಾತಿ','ரொட்டி / சப்பாத்தி','రొట్టె / చపాతీ','റൊട്ടി / ചപ്പാത്തി'],
+"Ragi / millets":['रागी / मोटे अनाज','ರಾಗಿ / ಸಿರಿಧಾನ್ಯ','கேழ்வரகு / சிறுதானியம்','రాగి / చిరుధాన్యాలు','റാഗി / ചെറുധാന്യങ്ങൾ'],
+"Upma / poha":['उपमा / पोहा','ಉಪ್ಪಿಟ್ಟು / ಅವಲಕ್ಕಿ','உப்புமா / அவல்','ఉప్మా / అటుకులు','ഉപ്പുമാവ് / അവൽ'],
+"Bread":['ब्रेड','ಬ್ರೆಡ್','பிரெட்','బ్రెడ్','ബ്രെഡ്'],
+"Potato":['आलू','ಆಲೂಗಡ್ಡೆ','உருளைக்கிழங்கு','బంగాళాదుంప','ഉരുളക്കിഴങ്ങ്'],
+"Dal / pulses":['दाल / दलहन','ಬೇಳೆ / ಕಾಳುಗಳು','பருப்பு / பயறு வகைகள்','పప్పు / పప్పుధాన్యాలు','പരിപ്പ് / പയർവർഗ്ഗങ്ങൾ'],
+"Egg":['अंडा','ಮೊಟ್ಟೆ','முட்டை','గుడ్డు','മുട്ട'],
+"Chicken / fish":['चिकन / मछली','ಚಿಕನ್ / ಮೀನು','கோழி / மீன்','చికెన్ / చేప','ചിക്കൻ / മീൻ'],
+"Paneer":['पनीर','ಪನೀರ್','பனீர்','పన్నీర్','പനീർ'],
+"Curd / milk":['दही / दूध','ಮೊಸರು / ಹಾಲು','தயிர் / பால்','పెరుగు / పాలు','തൈര് / പാൽ'],
+"Fruit":['फल','ಹಣ್ಣು','பழம்','పండు','പഴം'],
+"Sweets / sugary drinks":['मिठाई / मीठे पेय','ಸಿಹಿತಿಂಡಿ / ಸಕ್ಕರೆ ಪಾನೀಯ','இனிப்பு / சர்க்கரை பானங்கள்','స్వీట్లు / చక్కెర పానీయాలు','മധുരം / മധുരപാനീയങ്ങൾ'],
+"Salad / vegetables":['सलाद / सब्जियां','ಸಲಾಡ್ / ತರಕಾರಿ','சாலட் / காய்கறிகள்','సలాడ్ / కూరగాయలు','സാലഡ് / പച്ചക്കറികൾ']
+};
+// Patterns for text that contains numbers or names. $1, $2 = the captured parts.
+const R=[
+[/^Log glucose in (\d+) min$/,['$1 मिनट में ग्लूकोज़ दर्ज करें','$1 ನಿಮಿಷದಲ್ಲಿ ಗ್ಲೂಕೋಸ್ ದಾಖಲಿಸಿ','$1 நிமிடத்தில் குளுக்கோஸைப் பதிவு செய்யுங்கள்','$1 నిమిషాల్లో గ్లూకోజ్ నమోదు చేయండి','$1 മിനിറ്റിനുള്ളിൽ ഗ്ലൂക്കോസ് രേഖപ്പെടുത്തുക']],
+[/^After this meal: (\d+) mg\/dL$/,['इस भोजन के बाद: $1 mg/dL','ಈ ಊಟದ ನಂತರ: $1 mg/dL','இந்த உணவுக்குப் பிறகு: $1 mg/dL','ఈ భోజనం తర్వాత: $1 mg/dL','ഈ ഭക്ഷണത്തിന് ശേഷം: $1 mg/dL']],
+[/(\d+(?:\.\d+)?) g carbs/,['$1 g कार्ब्स','$1 g ಕಾರ್ಬ್ಸ್','$1 g கார்ப்ஸ்','$1 g కార్బ్స్','$1 g കാർബ്സ്']],
+[/^(\d+) meals?$/,['$1 भोजन','$1 ಊಟ','$1 உணவுகள்','$1 భోజనాలు','$1 ഭക്ഷണം']],
+[/^\/ (\d+) glasses$/,['/ $1 गिलास','/ $1 ಲೋಟ','/ $1 டம்ளர்','/ $1 గ్లాసులు','/ $1 ഗ്ലാസ്']],
+[/^\/ (\d+) days$/,['/ $1 दिन','/ $1 ದಿನ','/ $1 நாட்கள்','/ $1 రోజులు','/ $1 ദിവസം']],
+[/^Set water to (\d+) glasses$/,['पानी $1 गिलास करें','ನೀರನ್ನು $1 ಲೋಟಕ್ಕೆ ಹೊಂದಿಸಿ','தண்ணீரை $1 டம்ளராக அமை','నీటిని $1 గ్లాసులకు సెట్ చేయండి','വെള്ളം $1 ഗ്ലാസ് ആക്കുക']],
+[/^(.+) added to the meal form$/,['$1 भोजन फ़ॉर्म में जोड़ा गया','$1 ಊಟದ ಫಾರ್ಮ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ','$1 உணவுப் படிவத்தில் சேர்க்கப்பட்டது','$1 భోజన ఫారమ్‌కు జోడించబడింది','$1 ഭക്ഷണ ഫോമിൽ ചേർത്തു']],
+[/^Meals logged on (\d+) of 7 days\. Water goal met on (\d+) days?\.$/,['7 में से $1 दिन भोजन दर्ज किया। $2 दिन पानी का लक्ष्य पूरा हुआ।','7 ರಲ್ಲಿ $1 ದಿನ ಊಟ ದಾಖಲಿಸಲಾಗಿದೆ. $2 ದಿನ ನೀರಿನ ಗುರಿ ಪೂರೈಸಲಾಗಿದೆ.','7 நாட்களில் $1 நாட்கள் உணவு பதிவு செய்யப்பட்டது. $2 நாட்கள் தண்ணீர் இலக்கு எட்டப்பட்டது.','7 రోజులలో $1 రోజులు భోజనం నమోదైంది. $2 రోజులు నీటి లక్ష్యం చేరుకున్నారు.','7 ദിവസത്തിൽ $1 ദിവസം ഭക്ഷണം രേഖപ്പെടുത്തി. $2 ദിവസം വെള്ളത്തിന്റെ ലക്ഷ്യം നേടി.']]
+];
+const tr=k=>(lang==="en"||!T[k])?k:T[k][LI[lang]];
+function tx(s){
+  if(lang==="en")return s;
+  const v=s.trim();
+  if(T[v])return s.replace(v,()=>T[v][LI[lang]]);
+  for(const[re,t]of R){if(re.test(s))return s.replace(re,t[LI[lang]])}
+  return s;
+}
+// Fill a template like "After {a} meals ... {b}" with bold values (word order differs per language)
+const tpl=(el,key,v)=>tr(key).split(/(\{\w\})/).forEach(s=>{const m=s.match(/^\{(\w)\}$/);if(m)el.appendChild(h("b",null,v[m[1]]));else if(s)el.appendChild(document.createTextNode(s))});
+const skip={acceptNode:n=>n.parentElement&&n.parentElement.closest("script,style,.nt,select#lang,select[data-lang]")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT};
+function applyLang(){
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,skip);let n;
+  while(n=w.nextNode()){
+    if(n.__o===undefined)n.__o=n.nodeValue;
+    const t=tx(n.__o);if(n.nodeValue!==t)n.nodeValue=t;
+  }
+  document.querySelectorAll("[placeholder],[aria-label],[title]").forEach(el=>{
+    el.__a=el.__a||{};
+    ["placeholder","aria-label","title"].forEach(a=>{
+      if(!el.hasAttribute(a))return;
+      if(!(a in el.__a))el.__a[a]=el.getAttribute(a);
+      const t=tx(el.__a[a]);if(el.getAttribute(a)!==t)el.setAttribute(a,t);
+    });
+  });
+  document.title=tx("Nutrition & Diet")+" | Diabetes AI Care";
+}
+// Translate new content automatically whenever the page renders it
+let raf;new MutationObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(applyLang)}).observe(document.body,{childList:true,subtree:true});
+const sel=document.querySelector("select[data-lang]")||$("lang");
+sel.innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join("");sel.value=lang;
+document.documentElement.lang=lang;
+sel.onchange=()=>{lang=sel.value;localStorage.setItem("lang",lang);document.documentElement.lang=lang;applyLang();renderAll()};
+/* =================== END LANGUAGE =================== */
+
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3000)}
+function logout(){["user_id","userId","user_name","name"].forEach(k=>localStorage.removeItem(k));location.href="/"}
+$("logout").onclick=logout;
+async function loadBadge(){
+  if(!uid) return;
+  try{const r=await fetch("/api/reminders/"+encodeURIComponent(uid));const a=await r.json();const n=Array.isArray(a)?a.filter(x=>x.status==="active").length:0;const b=document.getElementById("badge");if(b){b.textContent=n||"";b.classList.toggle("on",n>0);}}catch(e){}
+}
+loadBadge();
+fetch("/api/profile/"+uid).then(r=>r.json()).then(p=>{if(p&&p.name){$("uname").textContent=p.name;$("av").textContent=p.name[0].toUpperCase()}}).catch(()=>{});
+async function api(url,opt){const r=await fetch(url,opt);let d=null;try{d=await r.json()}catch{}
+  if(r.status===404&&(!d||d.detail==="Not Found"))throw new Error("Nutrition API not found. Add backend/nutrition.py and restart the server.");
+  if(!r.ok)throw new Error(d&&typeof d.detail==="string"?d.detail:"Something went wrong");return d}
+const J=(m,b)=>({method:m,headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+function ts(s){let t=String(s).replace(" ","T");if(!/[zZ]|[+-]\d\d:?\d\d$/.test(t))t+="Z";return new Date(t)}
+const dayKey=d=>d.toLocaleDateString("en-CA");
+const fmtT=d=>d.toLocaleTimeString(LOC[lang]||[],{hour:"2-digit",minute:"2-digit"});
+function gStat(v){if(v<54)return["Very low","p-bad"];if(v<70)return["Low","p-warn"];if(v<=180)return["Normal","p-ok"];if(v<=250)return["High","p-warn"];return["Very high","p-bad"]}
+
+let meals=[],glu=[],wl=[],water={},mtype="Breakfast",gi="";
+const GOAL=8,today=()=>dayKey(new Date());
+
+// ---- Add meal ----
+function setType(v){mtype=v;document.querySelectorAll("#mtype button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
+function setNow(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$("when").value=d.toISOString().slice(0,16)}
+const hr=new Date().getHours();setType(hr<11?"Breakfast":hr<16?"Lunch":hr<19?"Snack":"Dinner");setNow();
+$("mtype").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setType(b.dataset.v)});
+$("saveMeal").onclick=async()=>{
+  const description=$("desc").value.trim();
+  if(!description){toast("Say what you ate.");return}
+  const c=$("carbs").value.trim(),when=$("when").value;
+  const b=$("saveMeal");b.disabled=true;
+  try{
+    await api("/api/meals",J("POST",{user_id:Number(uid),meal_type:mtype,description,carbs_g:c===""?null:Number(c),eaten_at:when?new Date(when).toISOString():null}));
+    $("desc").value="";$("carbs").value="";setNow();toast("Meal saved");await loadAll();
+  }catch(e){toast(e.message)}
+  b.disabled=false;
+};
+
+// ---- Readings 1 to 3 hours after a meal (real readings only) ----
+const WIN=[36e5,108e5],avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+function after(m){
+  const t=ts(m.eaten_at).getTime();
+  return glu.filter(e=>e.source!=="simulated").filter(e=>{const d=ts(e.timestamp).getTime()-t;return d>=WIN[0]&&d<=WIN[1]});
+}
+
+// ---- Today's meals + summary ----
+function renderToday(){
+  const list=meals.filter(m=>dayKey(ts(m.eaten_at))===today()).sort((a,b)=>ts(a.eaten_at)-ts(b.eaten_at));
+  $("sMeals").textContent=list.length;
+  $("sCarbs").textContent=Math.round(list.reduce((s,m)=>s+(m.carbs_g||0),0));
+  const box=$("todayList");box.replaceChildren();
+  if(!list.length){box.appendChild(h("div","muted","No meals logged today."));return}
+  list.forEach(m=>{
+    const r=h("div","mrow"),b=h("div","b"),el=Date.now()-ts(m.eaten_at).getTime(),rd=after(m);
+    let hint,cls="muted",canLog=false;
+    if(rd.length){hint="After this meal: "+Math.round(avg(rd.map(e=>Number(e.glucose))))+" mg/dL";cls="due"}
+    else if(el<WIN[0]){hint="Log glucose in "+Math.ceil((WIN[0]-el)/6e4)+" min";}
+    else if(el<=WIN[1]){hint="Good time to log your glucose";cls="due";canLog=true}
+    else hint="1 to 3 hour window passed";
+    const hn=h("small",cls,hint);hn.style.display="block";
+    b.append(h("b","nt",m.description),h("small",null,fmtT(ts(m.eaten_at))+(m.carbs_g!=null?" · "+m.carbs_g+" g carbs":"")),hn);
+    const x=h("button","x");x.type="button";x.title="Delete";x.setAttribute("aria-label","Delete meal");
+    x.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    x.onclick=async()=>{try{await api("/api/meals/"+m.id+"?user_id="+uid,{method:"DELETE"});toast("Meal deleted");loadAll()}catch(e){toast(e.message)}};
+    r.append(h("span","tag",m.meal_type),b);
+    if(canLog){const l=h("button","lg","Log glucose");l.type="button";l.onclick=()=>openLog(m);r.appendChild(l)}
+    r.appendChild(x);box.appendChild(r);
+  });
+}
+function openLog(m){
+  $("gFor").textContent=tr("After: ")+m.description;$("gVal").value="";
+  if($("gDlg").showModal)$("gDlg").showModal();else $("gDlg").setAttribute("open","");
+  $("gVal").focus();
+}
+$("gCancel").onclick=()=>$("gDlg").close();
+$("gSave").onclick=async()=>{
+  const v=Number($("gVal").value);
+  if(!$("gVal").value.trim()||!(v>=20&&v<=600)){toast("Enter a value from 20 to 600.");return}
+  const b=$("gSave");b.disabled=true;
+  try{
+    await api("/api/glucose-entry",J("POST",{user_id:Number(uid),glucose:v,source:"manual"}));
+    $("gDlg").close();toast("Reading saved");await loadAll();
+  }catch(e){toast(e.message)}
+  b.disabled=false;
+};
+
+// ---- Water ----
+function renderWater(){
+  const n=water[today()]||0;$("sWater").textContent=n;
+  const g=$("glasses");g.replaceChildren();
+  for(let i=0;i<GOAL;i++){
+    const b=h("button",i<n?"on":"");b.type="button";b.setAttribute("aria-label","Set water to "+(i+1)+" glasses");
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.4 0z"/></svg>';
+    b.onclick=async()=>{
+      const v=n===i+1?i:i+1,old=water[today()];water[today()]=v;renderWater();renderWeek();
+      try{await api("/api/water",J("PUT",{user_id:Number(uid),day:today(),glasses:v}))}catch(e){water[today()]=old;renderWater();renderWeek();toast(e.message)}
+    };
+    g.appendChild(b);
+  }
+}
+
+// ---- Food guide (approximate values) ----
+const FOODS="Idli|2 pieces|30|M;Plain dosa|1 medium|30|M;Ragi dosa|1 medium|25|L;Upma|1 cup|40|M;Poha|1 cup|35|M;Oats porridge|1 cup|27|L;Chapati / roti|1 medium|18|M;Jowar roti|1 medium|20|L;Brown rice|1 cup cooked|45|M;White rice|1 cup cooked|45|H;Dal|1 cup|20|L;Rajma|1 cup|40|L;Chana (chickpeas)|½ cup|20|L;Sambar|1 cup|15|L;Paneer|100 g|4|L;Egg|1 whole|1|L;Chicken curry|1 cup|8|L;Fish curry|1 cup|6|L;Curd / yogurt|1 cup|10|L;Milk|1 cup|12|L;Cucumber salad|1 bowl|4|L;Spinach, cooked|1 cup|7|L;Almonds|10 nuts|3|L;Apple|1 medium|25|L;Guava|1 medium|12|L;Orange|1 medium|15|L;Papaya|1 cup|14|M;Banana|1 medium|27|M;Mango|1 cup|25|M;Watermelon|1 cup|12|H;Potato, boiled|1 medium|30|H;Sweet potato|1 medium|24|M;White bread|1 slice|15|H;Whole wheat bread|1 slice|12|M;Biscuits|2 pieces|15|H;Gulab jamun|1 piece|25|H;Sweet drink|1 cup|25|H".split(";").map(s=>{const[a,b,c,d]=s.split("|");return{n:a,s:b,c:+c,g:d}});
+const GI={L:["Low","p-ok"],M:["Medium","p-warn"],H:["High","p-bad"]};
+function renderFoods(){
+  const q=$("search").value.trim().toLowerCase(),box=$("foods");box.replaceChildren();
+  const list=FOODS.filter(f=>(!gi||f.g===gi)&&(tr(f.n)+" "+tr(f.s)+" "+f.n+" "+f.s).toLowerCase().includes(q));
+  if(!list.length){box.appendChild(h("div","muted",tr("No foods found.")));return}
+  list.forEach(f=>{
+    const r=h("div","frow"),b=h("div","b");b.append(h("b",null,tr(f.n)),h("small",null,tr(f.s)));
+    const t=h("span","pill "+GI[f.g][1],tr(GI[f.g][0]));t.style.margin="0";
+    const a=h("button","add","+ "+tr("Add"));a.type="button";
+    a.onclick=()=>{
+      const d=$("desc");d.value=(d.value?d.value+", ":"")+tr(f.n)+" ("+tr(f.s)+")";
+      $("carbs").value=(Number($("carbs").value)||0)+f.c;toast(tr(f.n)+" added to the meal form");
+    };
+    r.append(b,h("span","c",f.c+" g"),t,a);box.appendChild(r);
+  });
+}
+$("search").addEventListener("input",renderFoods);
+$("giTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gi=b.dataset.v;
+  document.querySelectorAll("#giTabs button").forEach(x=>x.classList.toggle("on",x===b));renderFoods()});
+
+// ---- Swaps ----
+[["White rice","Millets or brown rice"],["Sugary drinks","Water or plain buttermilk"],["Fruit juice","The whole fruit"],["White bread","Whole grain bread"],["Fried snacks","Roasted chana or nuts"],["Sweets","A small fruit"]].forEach(([a,b])=>{
+  const d=h("div","sw");d.append(h("s",null,a),document.createTextNode(" → "),h("b",null,b));$("swaps").appendChild(d);
+});
+
+// ---- Food & glucose: average reading 1 to 3 hours after meals containing each food ----
+const GROUPS=[["Rice",/\brice\b|biryani|pulao|pulav/i,1],["Oats",/\boats?\b|oatmeal/i,1],["Idli",/idli|idly/i,1],["Dosa",/dosa|dosai/i,1],["Roti / chapati",/roti|chapati|chapathi|phulka|paratha/i,1],["Ragi / millets",/ragi|millet|jowar|bajra|kambu|cholam/i,1],["Upma / poha",/upma|poha|aval/i,1],["Bread",/\bbread\b|toast|sandwich|bun\b/i,1],["Potato",/potato|aloo/i,1],["Dal / pulses",/\bdal\b|dhal|sambar|rajma|chana|chole|lentil|moong/i],["Egg",/\beggs?\b|omelet|omelette/i],["Chicken / fish",/chicken|fish|mutton|prawn/i],["Paneer",/paneer/i],["Curd / milk",/curd|yogurt|yoghurt|milk|buttermilk/i],["Fruit",/apple|banana|mango|orange|papaya|guava|watermelon|grapes|fruit/i,1],["Sweets / sugary drinks",/sweet|sugar|gulab|jalebi|cake|biscuit|cookie|juice|soda|cola|ice cream|chocolate|laddu|halwa/i,1],["Salad / vegetables",/salad|vegetable|spinach|palak|cucumber|carrot|cabbage/i]];
+function renderInsight(){
+  const box=$("insight");box.replaceChildren();
+  const stats={};
+  meals.forEach(m=>{
+    const rd=after(m);if(!rd.length)return;
+    const a=avg(rd.map(e=>Number(e.glucose)));
+    GROUPS.forEach(([n,re])=>{if(re.test(m.description))(stats[n]=stats[n]||[]).push(a)});
+  });
+  const rows=Object.keys(stats).map(n=>({n,c:stats[n].length,avg:Math.round(avg(stats[n]))})).sort((a,b)=>b.avg-a.avg);
+  if(!rows.length){box.appendChild(h("div","muted","Add a meal, then log your glucose 1 to 3 hours later. Your food patterns will show here."));return}
+  const isCarb=n=>GROUPS.some(g=>g[0]===n&&g[2]);
+  const cr=rows.filter(r=>isCarb(r.n)),low=s=>s.toLowerCase();
+  const big=h("div","big2");
+  if(cr.length>1&&cr[0].avg-cr[cr.length-1].avg>=10){
+    const hi=cr[0],lo=cr[cr.length-1];
+    tpl(big,"After {a} meals your glucose averages {b}, vs {c} after {d}.",{a:low(tr(hi.n)),b:hi.avg+" mg/dL",c:lo.avg+" mg/dL",d:low(tr(lo.n))});
+  }else if(cr.length>1){big.textContent=tr("Your glucose is similar after the main foods you logged so far.")}
+  else if(cr.length===1)tpl(big,"After {a} meals your glucose averages {b}. Log another main food to compare.",{a:low(tr(cr[0].n)),b:cr[0].avg+" mg/dL"});
+  else big.textContent=tr("Log meals with foods like rice, oats, roti or idli to compare them.");
+  box.appendChild(big);
+  rows.forEach(r=>{
+    const s=gStat(r.avg),col=s[1]==="p-ok"?"#16a37f":s[1]==="p-warn"?"#e0a400":"#e0475b";
+    const d=h("div","fb"),n=h("div","fn");n.append(h("b",null,r.n),h("small",null,r.c+" meal"+(r.c>1?"s":"")));
+    const t=h("div","trk"),bar=h("i");bar.style.width=Math.min(100,r.avg/300*100)+"%";bar.style.background=col;t.appendChild(bar);
+    d.append(n,t,h("span","fv",r.avg));box.appendChild(d);
+  });
+  const sc=h("div","scalehint");sc.append(h("span"),h("div"),h("span"));
+  sc.children[1].append(h("span",null,"0"),h("span",null,"70–180 target"),h("span",null,"300"));box.appendChild(sc);
+  box.appendChild(h("p","muted","Patterns, not proof. Portions, timing and medicines also matter. Share this with your doctor or dietitian."));
+  box.lastChild.style.cssText="font-size:12px;margin:12px 0 0";
+}
+
+// ---- Week ----
+function renderWeek(){
+  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d)}
+  const cnt={};meals.forEach(m=>{const k=dayKey(ts(m.eaten_at));cnt[k]=(cnt[k]||0)+1});
+  const wk=$("wk");wk.replaceChildren();let logged=0,wdays=0;
+  days.forEach(d=>{
+    const k=dayKey(d),n=cnt[k]||0;if(n)logged++;if((water[k]||0)>=GOAL)wdays++;
+    const c=h("div"),bar=h("i",n?"on":"");bar.style.height=Math.min(n,6)*14+4+"px";bar.title=n+" meal"+(n===1?"":"s");
+    c.append(bar,h("span",null,d.toLocaleDateString(LOC[lang]||[],{weekday:"narrow"})));wk.appendChild(c);
+  });
+  $("sDays").textContent=logged;
+  $("wkNote").textContent="Meals logged on "+logged+" of 7 days. Water goal met on "+wdays+" day"+(wdays===1?"":"s")+".";
+}
+
+// ---- AI meal ideas ----
+function fill(el,text){
+  let ul=null;
+  const bold=(p,line)=>line.split(/(\*\*[^*]+\*\*)/g).forEach(s=>{
+    if(/^\*\*[^*]+\*\*$/.test(s))p.appendChild(h("strong",null,s.slice(2,-2)));else if(s)p.appendChild(document.createTextNode(s))});
+  String(text).split("\n").forEach(raw=>{
+    const line=raw.trim();if(!line){ul=null;return}
+    const li=line.match(/^[*\-•]\s+(.*)$/);
+    if(li){if(!ul){ul=h("ul");el.appendChild(ul)}const i=h("li");bold(i,li[1]);ul.appendChild(i)}
+    else{ul=null;const p=h("p");bold(p,line.replace(/^#+\s*/,""));el.appendChild(p)}
+  });
+}
+$("ideaBtn").onclick=async()=>{
+  const b=$("ideaBtn"),o=$("ideaOut");b.disabled=true;b.textContent="Thinking…";o.hidden=false;o.replaceChildren(h("p",null,tr("Finding ideas…")));
+  try{
+    // "language" tells the backend which language to answer in (hi, kn, ta, te, ml or en)
+    const d=await api("/api/meal-ideas",J("POST",{user_id:Number(uid),meal_type:$("ideaType").value,preference:$("pref").value,language:lang}));
+    o.replaceChildren();fill(o,d.ideas);
+  }catch(e){o.hidden=true;toast(e.message)}
+  b.disabled=false;b.textContent="Get ideas";
+};
+
+function renderAll(){renderToday();renderWater();renderInsight();renderWeek()}
+async function loadAll(){
+  try{
+    [meals,glu,wl]=await Promise.all([api("/api/meals/"+uid+"?days=14"),api("/api/glucose-entry/"+uid).catch(()=>[]),api("/api/water/"+uid+"?days=7")]);
+    water={};wl.forEach(w=>water[w.day]=w.glasses);
+  }catch(e){toast(e.message)}
+  renderAll();
+}
+applyLang();renderFoods();loadAll();
+</script>
+</body>
+</html>
+
+
+
+

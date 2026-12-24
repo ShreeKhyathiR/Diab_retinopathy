@@ -1,0 +1,330 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retinopathy Detection | Diabetes AI Care</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#10254d;--mute:#5b6f96;--blue:#2878f8;--line:#e1e9f7}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans","Segoe UI",sans-serif;color:var(--ink);background:#f5f8ff;font-size:14px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:flex;min-height:100vh}
+.side{width:250px;flex:none;background:#fff;border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;padding:0 10px 18px;color:var(--blue)}
+.brand svg{width:34px;height:34px}.brand b{display:block;font-size:17px;color:var(--ink)}.brand small{color:var(--mute)}
+.nav{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;color:#3a4f7a;font-weight:500}
+.nav:hover{background:#f0f5ff}.nav.on{background:#e3eeff;color:var(--blue)}
+.main{flex:1;min-width:0}
+.top{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:0 32px}
+.ib{position:relative;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center}
+.badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e0475b;color:#fff;font-size:11px;font-weight:700;line-height:20px;text-align:center;display:none}
+.badge.on{display:block}
+.lang{position:relative;display:flex;align-items:center}
+.lang svg{position:absolute;pointer-events:none;color:#3a4f7a;width:18px;height:18px}
+.lang .g{left:12px}.lang .ch{right:11px;width:15px;height:15px}
+.lang select{appearance:none;-webkit-appearance:none;font:inherit;color:inherit;height:42px;padding:0 34px 0 38px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;cursor:pointer}
+.lang select:hover{background:#f0f5ff}
+.av{width:38px;height:38px;border-radius:50%;background:#cfe0ff;color:var(--blue);display:grid;place-items:center;font-weight:700}
+.lo{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer}
+.lo:hover{background:#f0f5ff}
+.page{padding:28px 32px 40px;display:flex;flex-direction:column;gap:20px;max-width:1190px}
+h1{margin:0;font-size:28px;letter-spacing:-.02em}
+.sub{margin:4px 0 0;color:var(--mute)}
+h2{margin:0 0 14px;font-size:17px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(35,77,137,.04)}
+.drop{border:2px dashed #a9c6f5;background:#f8fbff;border-radius:16px;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}
+.drop:hover,.drop.over{background:#eef5ff;border-color:var(--blue)}
+.drop .ic{width:56px;height:56px;border-radius:16px;background:#eaf2ff;color:var(--blue);display:grid;place-items:center}
+.drop .ic svg{width:28px;height:28px}
+.drop small{color:var(--mute)}
+.drop img{max-width:100%;max-height:240px;border-radius:12px;object-fit:contain}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;border:0;border-radius:12px;padding:13px 22px;font-weight:700;cursor:pointer;width:100%;margin-top:16px}
+.btn:hover{background:#1768e9}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.g{background:#eef4ff;color:var(--blue);margin-top:10px}
+.upload{max-width:760px;width:100%;margin:0 auto;text-align:center}
+.upload .drop{min-height:230px}
+.preview-wrap{margin-top:6px}
+.result{display:none;border-left:5px solid #16a37f;background:#edf8f3;border-radius:16px;padding:24px 26px;box-shadow:0 4px 18px rgba(35,77,137,.04)}
+.result h2{color:#176b4d;margin:0 0 14px}
+.ri{margin:10px 0;font-size:16px;line-height:1.5}
+.info p{margin:0;line-height:1.7;color:var(--mute);font-size:15px}
+.info h2{margin-bottom:12px}
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:4px}
+.st{background:#f7faff;border:1px solid var(--line);border-radius:14px;padding:18px;transition:all .2s}
+.st h3{margin:0 0 8px;font-size:16px;color:var(--blue)}
+.st p{margin:0;font-size:13px;line-height:1.55;color:var(--mute)}
+.st.on{background:#fff;border:2px solid var(--blue);box-shadow:0 6px 20px rgba(40,120,248,.18);transform:translateY(-2px)}
+.warn{border-left:5px solid #e0a400;background:#fff8e6;border-radius:16px;padding:24px 26px}
+.warn h2{color:#8a6500;margin:0 0 12px}.warn p{margin:0 0 10px;line-height:1.7;color:#6b5a2e;font-size:15px}.warn p:last-child{margin:0}
+.loading{display:none;margin-top:14px;color:var(--blue);font-weight:700}
+.error-box{display:none;max-width:760px;width:100%;margin:0 auto 18px;background:#fff1f3;border:2px solid #e0475b;border-left:8px solid #e0475b;border-radius:16px;padding:26px 30px;text-align:center;color:#b3283d;font-size:26px;font-weight:800;line-height:1.35;letter-spacing:-.01em;box-shadow:0 8px 24px rgba(176,40,61,.1)}
+@media(max-width:600px){.error-box{font-size:20px;padding:20px}}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
+#toast.on{opacity:1}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:1000px){.stages{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+.app{flex-direction:column}
+.side{width:100%;height:auto;position:static;flex-direction:row;overflow-x:auto;padding:10px;align-items:center}
+.brand{padding:0 10px 0 4px}.brand small{display:none}.nav{white-space:nowrap}
+.top{padding:0 16px}.page{padding:18px 14px 40px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.4 0z"/><path d="M12 10v6M9 13h6"/></svg><div><b>Diabetes AI Care</b><small>Your Health, Our Priority</small></div></div>
+  <a class="nav" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a class="nav" href="/dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Dashboard</a>
+  <a class="nav" href="/monitoring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Monitoring</a>
+  <a class="nav on" href="/dr-detection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Retinopathy Detection</a>
+  <a class="nav" href="/ai-doctor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-1"/><circle cx="19" cy="13" r="2"/></svg>AI Doctor</a>
+  <a class="nav" href="/medications-appointments"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Medication &amp; Appointments</a>
+  <a class="nav" href="/nutrition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-2-6-1-6 4 0 5 3 9 6 9s6-4 6-9c0-5-4-6-6-4zM12 7c0-2 1-4 3-4"/></svg>Nutrition &amp; Diet</a>
+  <a class="nav" href="/profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</a>
+</aside>
+
+<div class="main">
+  <header class="top">
+    <div class="lang"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><select id="lang" data-lang aria-label="Language"></select><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+    <a class="ib" href="/medications-appointments" aria-label="Reminders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="badge" id="badge"></span></a>
+    <a href="/profile" style="display:flex;gap:10px;align-items:center;font-weight:600"><div class="av" id="av">U</div><span id="uname">User</span></a>
+    <button type="button" class="lo" id="logout">Log out</button>
+  </header>
+
+  <div class="page">
+    <div style="text-align:center"><h1>Diabetic Retinopathy Detection</h1><p class="sub">Upload a retinal fundus image to analyze it for possible signs of diabetic retinopathy.</p></div>
+
+    <section class="card upload">
+      <h2>Upload Retinal Image</h2>
+      <label class="drop" id="drop" for="imageInput">
+        <div id="dropEmpty" style="display:contents">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <b>Select a retinal image</b>
+          <small>Upload a clear retinal fundus photograph in JPG, JPEG or PNG format.</small>
+          <span class="btn" style="width:auto;margin-top:6px">Choose Image</span>
+        </div>
+        <img id="preview" alt="Retinal image preview" hidden>
+      </label>
+      <input type="file" id="imageInput" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden>
+      <div id="fileName" style="color:#5b6f96;margin-top:10px;overflow-wrap:anywhere"></div>
+      <button type="button" class="btn" id="analyzeBtn" disabled style="max-width:320px;margin-left:auto;margin-right:auto">Analyze Image</button>
+      <div class="loading" id="loading">AI is analyzing the retinal image...</div>
+    </section>
+
+    <div class="error-box" id="errorBox" role="alert" aria-live="assertive"></div>
+
+    <section class="result" id="result" aria-live="polite">
+      <h2>Analysis Result</h2>
+      <div class="ri"><strong>Predicted Stage:</strong> <span id="predictedStage">-</span></div>
+      <div class="ri"><strong>Model Confidence:</strong> <span id="confidence">-</span></div>
+      <div class="ri"><strong>Risk Level:</strong> <span id="riskLevel">-</span></div>
+      <div class="ri"><strong>Recommendation:</strong> <span id="recommendation">-</span></div>
+    </section>
+
+    <section class="card info">
+      <h2>What is Diabetic Retinopathy?</h2>
+      <p>Diabetic retinopathy is an eye condition associated with diabetes that can affect the blood vessels of the retina. In its early stages, it may not cause noticeable symptoms. Regular eye screening can help detect changes early and support timely medical evaluation.</p>
+    </section>
+
+    <section class="card info">
+      <h2>Why is Retinal Screening Important?</h2>
+      <p>Detecting retinal changes early can help people with diabetes seek appropriate professional eye care. Regular screening is particularly important because diabetic retinopathy can progress before significant vision problems become noticeable.</p>
+    </section>
+
+    <section class="card info">
+      <h2>Diabetic Retinopathy Stages</h2>
+      <div class="stages">
+        <div class="st" data-c="No_DR"><h3>No DR</h3><p>No visible signs of diabetic retinopathy are identified by the classification model.</p></div>
+        <div class="st" data-c="Mild"><h3>Mild NPDR</h3><p>Early non-proliferative changes may be present in the retina.</p></div>
+        <div class="st" data-c="Moderate"><h3>Moderate NPDR</h3><p>More retinal blood-vessel abnormalities may be present.</p></div>
+        <div class="st" data-c="Severe"><h3>Severe NPDR</h3><p>Advanced non-proliferative retinal changes may be present and require medical attention.</p></div>
+        <div class="st" data-c="Proliferate_DR"><h3>Proliferative DR</h3><p>New abnormal blood vessels may develop and require prompt professional evaluation.</p></div>
+      </div>
+    </section>
+
+    <section class="warn">
+      <h2>Important Medical Notice</h2>
+      <p>The Diabetic Retinopathy Detection module uses artificial intelligence and deep learning to analyze retinal fundus images and classify them into different stages of diabetic retinopathy.</p>
+      <p>The system is designed as an AI-based image-classification demonstration and should not be used as a replacement for examination or diagnosis by a qualified healthcare professional.</p>
+    </section>
+  </div>
+</div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const uid=localStorage.getItem("user_id")||localStorage.getItem("userId");
+if(!uid){location.href="/login"}
+const $=id=>document.getElementById(id);
+
+/* ===================== LANGUAGE ===================== */
+// The choice is saved in localStorage key "lang" so other pages can read the same value.
+const LANGS=[["en","English"],["hi","हिन्दी"],["kn","ಕನ್ನಡ"],["ta","தமிழ்"],["te","తెలుగు"],["ml","മലയാളം"]];
+const LOC={en:undefined,hi:"hi-IN",kn:"kn-IN",ta:"ta-IN",te:"te-IN",ml:"ml-IN"},LI={hi:0,kn:1,ta:2,te:3,ml:4};
+let lang=localStorage.getItem("lang");if(!LANGS.some(l=>l[0]===lang))lang="en";
+// English text : [Hindi, Kannada, Tamil, Telugu, Malayalam]
+const PAGE="Retinopathy Detection";
+const T={
+"Your Health, Our Priority":['आपका स्वास्थ्य, हमारी प्राथमिकता','ನಿಮ್ಮ ಆರೋಗ್ಯ, ನಮ್ಮ ಆದ್ಯತೆ','உங்கள் ஆரோக்கியம், எங்கள் முன்னுரிமை','మీ ఆరోగ్యం, మా ప్రాధాన్యత','നിങ്ങളുടെ ആരോഗ്യം, ഞങ്ങളുടെ മുൻഗണന'],
+"Home":['होम','ಮುಖಪುಟ','முகப்பு','హోమ్','ഹോം'],
+"Dashboard":['डैशबोर्ड','ಡ್ಯಾಶ್‌ಬೋರ್ಡ್','டாஷ்போர்டு','డాష్‌బోర్డ్','ഡാഷ്ബോർഡ്'],
+"Monitoring":['निगरानी','ಮೇಲ್ವಿಚಾರಣೆ','கண்காணிப்பு','పర్యవేక్షణ','നിരീക്ഷണം'],
+"Retinopathy Detection":['रेटिनोपैथी जांच','ರೆಟಿನೋಪತಿ ಪತ್ತೆ','ரெட்டினோபதி கண்டறிதல்','రెటినోపతి గుర్తింపు','റെറ്റിനോപ്പതി കണ്ടെത്തൽ'],
+"AI Doctor":['एआई डॉक्टर','ಎಐ ವೈದ್ಯ','AI மருத்துவர்','AI డాక్టర్','എഐ ഡോക്ടർ'],
+"Medication & Appointments":['दवाएं और अपॉइंटमेंट','ಔಷಧಿ ಮತ್ತು ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್‌ಗಳು','மருந்துகள் & சந்திப்புகள்','మందులు & అపాయింట్‌మెంట్లు','മരുന്നുകളും അപ്പോയിന്റ്മെന്റുകളും'],
+"Nutrition & Diet":['पोषण और आहार','ಪೋಷಣೆ ಮತ್ತು ಆಹಾರ','ஊட்டச்சத்து & உணவு','పోషణ & ఆహారం','പോഷകാഹാരവും ഭക്ഷണക്രമവും'],
+"Profile":['प्रोफ़ाइल','ಪ್ರೊಫೈಲ್','சுயவிவரம்','ప్రొఫైల్','പ്രൊഫൈൽ'],
+"Log out":['लॉग आउट','ಲಾಗ್ ಔಟ್','வெளியேறு','లాగ్ అవుట్','ലോഗ് ഔട്ട്'],
+"Language":['भाषा','ಭಾಷೆ','மொழி','భాష','ഭാഷ'],
+"Reminders":['रिमाइंडर','ರಿಮೈಂಡರ್‌ಗಳು','நினைவூட்டல்கள்','రిమైండర్లు','റിമൈൻഡറുകൾ'],
+"Diabetic Retinopathy Detection":['डायबिटिक रेटिनोपैथी जांच','ಡಯಾಬಿಟಿಕ್ ರೆಟಿನೋಪತಿ ಪತ್ತೆ','நீரிழிவு ரெட்டினோபதி கண்டறிதல்','డయాబెటిక్ రెటినోపతి గుర్తింపు','ഡയബറ്റിക് റെറ്റിനോപ്പതി കണ്ടെത്തൽ'],
+"Upload a retinal fundus image to analyze it for possible signs of diabetic retinopathy.":['डायबिटिक रेटिनोपैथी के संभावित संकेतों के लिए जांचने हेतु रेटिना की फंडस इमेज अपलोड करें।','ಮಧುಮೇಹ ರೆಟಿನೋಪತಿಯ ಸಂಭವನೀಯ ಲಕ್ಷಣಗಳಿಗಾಗಿ ವಿಶ್ಲೇಷಿಸಲು ರೆಟಿನಾ ಫಂಡಸ್ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.','நீரிழிவு விழித்திரை நோயின் சாத்தியமான அறிகுறிகளுக்காக ஆய்வு செய்ய விழித்திரை ஃபண்டஸ் படத்தைப் பதிவேற்றுங்கள்.','డయాబెటిక్ రెటినోపతి సంభావ్య సంకేతాల కోసం విశ్లేషించడానికి రెటీనా ఫండస్ చిత్రాన్ని అప్‌లోడ్ చేయండి.','ഡയബറ്റിക് റെറ്റിനോപ്പതിയുടെ സാധ്യമായ ലക്ഷണങ്ങൾ പരിശോധിക്കാൻ റെറ്റിന ഫണ്ടസ് ചിത്രം അപ്‌ലോഡ് ചെയ്യുക.'],
+"Upload Retinal Image":['रेटिना की इमेज अपलोड करें','ರೆಟಿನಾ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ','விழித்திரைப் படத்தைப் பதிவேற்றவும்','రెటీనా చిత్రాన్ని అప్‌లోడ్ చేయండి','റെറ്റിന ചിത്രം അപ്‌ലോഡ് ചെയ്യുക'],
+"Select a retinal image":['रेटिना की इमेज चुनें','ರೆಟಿನಾ ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ','விழித்திரைப் படத்தைத் தேர்ந்தெடுக்கவும்','రెటీనా చిత్రాన్ని ఎంచుకోండి','റെറ്റിന ചിത്രം തിരഞ്ഞെടുക്കുക'],
+"Upload a clear retinal fundus photograph in JPG, JPEG or PNG format.":['JPG, JPEG या PNG फ़ॉर्मेट में रेटिना की साफ़ फंडस तस्वीर अपलोड करें।','JPG, JPEG ಅಥವಾ PNG ಸ್ವರೂಪದಲ್ಲಿ ಸ್ಪಷ್ಟವಾದ ರೆಟಿನಾ ಫಂಡಸ್ ಛಾಯಾಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.','JPG, JPEG அல்லது PNG வடிவத்தில் தெளிவான விழித்திரை ஃபண்டஸ் புகைப்படத்தைப் பதிவேற்றவும்.','JPG, JPEG లేదా PNG ఫార్మాట్‌లో స్పష్టమైన రెటీనా ఫండస్ ఫోటోను అప్‌లోడ్ చేయండి.','JPG, JPEG അല്ലെങ്കിൽ PNG ഫോർമാറ്റിൽ വ്യക്തമായ റെറ്റിന ഫണ്ടസ് ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക.'],
+"Choose Image":['इमेज चुनें','ಚಿತ್ರ ಆಯ್ಕೆಮಾಡಿ','படத்தைத் தேர்ந்தெடு','చిత్రాన్ని ఎంచుకోండి','ചിത്രം തിരഞ്ഞെടുക്കുക'],
+"Retinal image preview":['रेटिना इमेज का पूर्वावलोकन','ರೆಟಿನಾ ಚಿತ್ರದ ಪೂರ್ವವೀಕ್ಷಣೆ','விழித்திரைப் பட முன்னோட்டம்','రెటీనా చిత్ర ప్రివ్యూ','റെറ്റിന ചിത്ര പ്രിവ്യൂ'],
+"Analyze Image":['इमेज का विश्लेषण करें','ಚಿತ್ರವನ್ನು ವಿಶ್ಲೇಷಿಸಿ','படத்தை ஆய்வு செய்','చిత్రాన్ని విశ్లేషించండి','ചിത്രം വിശകലനം ചെയ്യുക'],
+"Analyzing...":['विश्लेषण हो रहा है...','ವಿಶ್ಲೇಷಿಸಲಾಗುತ್ತಿದೆ...','ஆய்வு செய்யப்படுகிறது...','విశ్లేషిస్తోంది...','വിശകലനം ചെയ്യുന്നു...'],
+"AI is analyzing the retinal image...":['एआई रेटिना इमेज का विश्लेषण कर रहा है...','ಎಐ ರೆಟಿನಾ ಚಿತ್ರವನ್ನು ವಿಶ್ಲೇಷಿಸುತ್ತಿದೆ...','AI விழித்திரைப் படத்தை ஆய்வு செய்கிறது...','AI రెటీనా చిత్రాన్ని విశ్లేషిస్తోంది...','എഐ റെറ്റിന ചിത്രം വിശകലനം ചെയ്യുന്നു...'],
+"Analysis Result":['विश्लेषण का परिणाम','ವಿಶ್ಲೇಷಣೆಯ ಫಲಿತಾಂಶ','ஆய்வு முடிவு','విశ్లేషణ ఫలితం','വിശകലന ഫലം'],
+"Predicted Stage:":['अनुमानित चरण:','ಅಂದಾಜಿಸಿದ ಹಂತ:','கணிக்கப்பட்ட நிலை:','అంచనా వేసిన దశ:','പ്രവചിച്ച ഘട്ടം:'],
+"Model Confidence:":['मॉडल का विश्वास स्तर:','ಮಾದರಿಯ ವಿಶ್ವಾಸ:','மாதிரியின் நம்பகத்தன்மை:','మోడల్ విశ్వాసం:','മോഡൽ ആത്മവിശ്വാസം:'],
+"Risk Level:":['जोखिम स्तर:','ಅಪಾಯದ ಮಟ್ಟ:','ஆபத்து நிலை:','ప్రమాద స్థాయి:','അപകട നില:'],
+"Recommendation:":['सिफारिश:','ಶಿಫಾರಸು:','பரிந்துரை:','సిఫార్సు:','ശുപാർശ:'],
+"What is Diabetic Retinopathy?":['डायबिटिक रेटिनोपैथी क्या है?','ಡಯಾಬಿಟಿಕ್ ರೆಟಿನೋಪತಿ ಎಂದರೇನು?','நீரிழிவு ரெட்டினோபதி என்றால் என்ன?','డయాబెటిక్ రెటినోపతి అంటే ఏమిటి?','ഡയബറ്റിക് റെറ്റിനോപ്പതി എന്താണ്?'],
+"Diabetic retinopathy is an eye condition associated with diabetes that can affect the blood vessels of the retina. In its early stages, it may not cause noticeable symptoms. Regular eye screening can help detect changes early and support timely medical evaluation.":['डायबिटिक रेटिनोपैथी मधुमेह से जुड़ी एक आंखों की समस्या है जो रेटिना की रक्त वाहिकाओं को प्रभावित कर सकती है। शुरुआती चरणों में इसके कोई स्पष्ट लक्षण नहीं हो सकते। नियमित आंखों की जांच से बदलावों का जल्दी पता लगाने और समय पर चिकित्सा मूल्यांकन में मदद मिल सकती है।','ಡಯಾಬಿಟಿಕ್ ರೆಟಿನೋಪತಿ ಮಧುಮೇಹಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಕಣ್ಣಿನ ಸಮಸ್ಯೆಯಾಗಿದ್ದು, ರೆಟಿನಾದ ರಕ್ತನಾಳಗಳ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರಬಹುದು. ಆರಂಭಿಕ ಹಂತಗಳಲ್ಲಿ ಇದು ಗಮನಾರ್ಹ ಲಕ್ಷಣಗಳನ್ನು ಉಂಟುಮಾಡದಿರಬಹುದು. ನಿಯಮಿತ ಕಣ್ಣಿನ ತಪಾಸಣೆಯು ಬದಲಾವಣೆಗಳನ್ನು ಬೇಗನೆ ಪತ್ತೆಹಚ್ಚಲು ಮತ್ತು ಸಕಾಲಿಕ ವೈದ್ಯಕೀಯ ಮೌಲ್ಯಮಾಪನಕ್ಕೆ ಸಹಾಯ ಮಾಡಬಹುದು.','நீரிழிவு ரெட்டினோபதி என்பது நீரிழிவுடன் தொடர்புடைய ஒரு கண் நிலை; இது விழித்திரையின் இரத்த நாளங்களைப் பாதிக்கலாம். ஆரம்ப நிலைகளில் இது கவனிக்கத்தக்க அறிகுறிகளை ஏற்படுத்தாமல் இருக்கலாம். வழக்கமான கண் பரிசோதனை மாற்றங்களை ஆரம்பத்திலேயே கண்டறியவும், சரியான நேரத்தில் மருத்துவ மதிப்பீட்டிற்கும் உதவும்.','డయాబెటిక్ రెటినోపతి అనేది మధుమేహంతో ముడిపడిన కంటి సమస్య; ఇది రెటీనాలోని రక్తనాళాలను ప్రభావితం చేయవచ్చు. ప్రారంభ దశల్లో ఇది స్పష్టమైన లక్షణాలను కలిగించకపోవచ్చు. క్రమం తప్పకుండా కంటి పరీక్షలు చేయించుకోవడం వల్ల మార్పులను త్వరగా గుర్తించి, సకాలంలో వైద్య పరీక్ష చేయించుకోవచ్చు.','ഡയബറ്റിക് റെറ്റിനോപ്പതി പ്രമേഹവുമായി ബന്ധപ്പെട്ട ഒരു കണ്ണ് രോഗാവസ്ഥയാണ്; ഇത് റെറ്റിനയിലെ രക്തക്കുഴലുകളെ ബാധിച്ചേക്കാം. ആദ്യഘട്ടങ്ങളിൽ ശ്രദ്ധേയമായ ലക്ഷണങ്ങൾ ഉണ്ടാകണമെന്നില്ല. കൃത്യമായ നേത്രപരിശോധന മാറ്റങ്ങൾ നേരത്തേ കണ്ടെത്താനും സമയബന്ധിതമായ വൈദ്യപരിശോധനയ്ക്കും സഹായിക്കും.'],
+"Why is Retinal Screening Important?":['रेटिना की जांच क्यों जरूरी है?','ರೆಟಿನಾ ತಪಾಸಣೆ ಏಕೆ ಮುಖ್ಯ?','விழித்திரைப் பரிசோதனை ஏன் முக்கியம்?','రెటీనా స్క్రీనింగ్ ఎందుకు ముఖ్యం?','റെറ്റിന പരിശോധന എന്തുകൊണ്ട് പ്രധാനമാണ്?'],
+"Detecting retinal changes early can help people with diabetes seek appropriate professional eye care. Regular screening is particularly important because diabetic retinopathy can progress before significant vision problems become noticeable.":['रेटिना में बदलावों का जल्दी पता चलने से मधुमेह के रोगी उचित पेशेवर नेत्र देखभाल ले सकते हैं। नियमित जांच खास तौर पर जरूरी है, क्योंकि दृष्टि की गंभीर समस्याएं दिखने से पहले ही डायबिटिक रेटिनोपैथी बढ़ सकती है।','ರೆಟಿನಾದ ಬದಲಾವಣೆಗಳನ್ನು ಬೇಗನೆ ಪತ್ತೆಹಚ್ಚುವುದರಿಂದ ಮಧುಮೇಹ ಇರುವವರು ಸೂಕ್ತ ವೃತ್ತಿಪರ ಕಣ್ಣಿನ ಆರೈಕೆಯನ್ನು ಪಡೆಯಲು ಸಹಾಯವಾಗುತ್ತದೆ. ನಿಯಮಿತ ತಪಾಸಣೆ ವಿಶೇಷವಾಗಿ ಮುಖ್ಯ, ಏಕೆಂದರೆ ದೃಷ್ಟಿ ಸಮಸ್ಯೆಗಳು ಗಮನಕ್ಕೆ ಬರುವ ಮೊದಲೇ ಡಯಾಬಿಟಿಕ್ ರೆಟಿನೋಪತಿ ಮುಂದುವರಿಯಬಹುದು.','விழித்திரை மாற்றங்களை ஆரம்பத்தில் கண்டறிவது, நீரிழிவு உள்ளவர்கள் தகுந்த தொழில்முறை கண் சிகிச்சையைப் பெற உதவும். பார்வைப் பிரச்சினைகள் கவனிக்கத்தக்கதாக மாறுவதற்கு முன்பே நீரிழிவு ரெட்டினோபதி முன்னேறக்கூடும் என்பதால் வழக்கமான பரிசோதனை மிகவும் முக்கியம்.','రెటీనా మార్పులను ముందుగా గుర్తించడం వల్ల మధుమేహం ఉన్నవారు తగిన వృత్తిపరమైన కంటి సంరక్షణ పొందవచ్చు. దృష్టి సమస్యలు గమనించదగినవిగా మారకముందే డయాబెటిక్ రెటినోపతి ముదిరే అవకాశం ఉన్నందున క్రమం తప్పని పరీక్షలు ముఖ్యం.','റെറ്റിനയിലെ മാറ്റങ്ങൾ നേരത്തേ കണ്ടെത്തുന്നത് പ്രമേഹമുള്ളവർക്ക് ഉചിതമായ പ്രൊഫഷണൽ നേത്ര പരിചരണം തേടാൻ സഹായിക്കും. കാഴ്ചപ്രശ്നങ്ങൾ ശ്രദ്ധയിൽപ്പെടുന്നതിന് മുമ്പുതന്നെ ഡയബറ്റിക് റെറ്റിനോപ്പതി മൂർച്ഛിക്കാമെന്നതിനാൽ കൃത്യമായ പരിശോധന വളരെ പ്രധാനമാണ്.'],
+"Diabetic Retinopathy Stages":['डायबिटिक रेटिनोपैथी के चरण','ಡಯಾಬಿಟಿಕ್ ರೆಟಿನೋಪತಿಯ ಹಂತಗಳು','நீரிழிவு ரெட்டினோபதியின் நிலைகள்','డయాబెటిక్ రెటినోపతి దశలు','ഡയബറ്റിക് റെറ്റിനോപ്പതിയുടെ ഘട്ടങ്ങൾ'],
+"No DR":['कोई DR नहीं','DR ಇಲ್ಲ','DR இல்லை','DR లేదు','DR ഇല്ല'],
+"Mild NPDR":['हल्का NPDR','ಸೌಮ್ಯ NPDR','லேசான NPDR','తేలికపాటి NPDR','നേരിയ NPDR'],
+"Moderate NPDR":['मध्यम NPDR','ಮಧ್ಯಮ NPDR','மிதமான NPDR','మధ్యస్థ NPDR','മിതമായ NPDR'],
+"Severe NPDR":['गंभीर NPDR','ತೀವ್ರ NPDR','தீவிர NPDR','తీవ్ర NPDR','ഗുരുതര NPDR'],
+"Proliferative DR":['प्रोलिफेरेटिव DR','ಪ್ರೊಲಿಫರೇಟಿವ್ DR','புரொலிஃபெரேடிவ் DR','ప్రొలిఫరేటివ్ DR','പ്രൊലിഫറേറ്റീവ് DR'],
+"No visible signs of diabetic retinopathy are identified by the classification model.":['वर्गीकरण मॉडल को डायबिटिक रेटिनोपैथी के कोई दिखाई देने वाले संकेत नहीं मिले।','ವರ್ಗೀಕರಣ ಮಾದರಿಯು ಡಯಾಬಿಟಿಕ್ ರೆಟಿನೋಪತಿಯ ಯಾವುದೇ ಗೋಚರ ಲಕ್ಷಣಗಳನ್ನು ಗುರುತಿಸಿಲ್ಲ.','வகைப்படுத்தும் மாதிரி நீரிழிவு ரெட்டினோபதியின் எந்தத் தெரியும் அறிகுறிகளையும் கண்டறியவில்லை.','వర్గీకరణ మోడల్ డయాబెటిక్ రెటినోపతి యొక్క కనిపించే సంకేతాలేవీ గుర్తించలేదు.','ഡയബറ്റിക് റെറ്റിനോപ്പതിയുടെ ദൃശ്യമായ ലക്ഷണങ്ങളൊന്നും വർഗ്ഗീകരണ മോഡൽ കണ്ടെത്തിയിട്ടില്ല.'],
+"Early non-proliferative changes may be present in the retina.":['रेटिना में शुरुआती नॉन-प्रोलिफेरेटिव बदलाव हो सकते हैं।','ರೆಟಿನಾದಲ್ಲಿ ಆರಂಭಿಕ ನಾನ್-ಪ್ರೊಲಿಫರೇಟಿವ್ ಬದಲಾವಣೆಗಳು ಇರಬಹುದು.','விழித்திரையில் ஆரம்பகால நான்-புரொலிஃபெரேடிவ் மாற்றங்கள் இருக்கலாம்.','రెటీనాలో ప్రారంభ నాన్-ప్రొలిఫరేటివ్ మార్పులు ఉండవచ్చు.','റെറ്റിനയിൽ ആദ്യഘട്ട നോൺ-പ്രൊലിഫറേറ്റീവ് മാറ്റങ്ങൾ ഉണ്ടാകാം.'],
+"More retinal blood-vessel abnormalities may be present.":['रेटिना की रक्त वाहिकाओं में और अधिक असामान्यताएं हो सकती हैं।','ರೆಟಿನಾದ ರಕ್ತನಾಳಗಳಲ್ಲಿ ಹೆಚ್ಚಿನ ಅಸಹಜತೆಗಳು ಇರಬಹುದು.','விழித்திரையின் இரத்த நாளங்களில் கூடுதல் அசாதாரணங்கள் இருக்கலாம்.','రెటీనా రక్తనాళాల్లో మరిన్ని అసాధారణతలు ఉండవచ్చు.','റെറ്റിനയിലെ രക്തക്കുഴലുകളിൽ കൂടുതൽ അസാധാരണത്വങ്ങൾ ഉണ്ടാകാം.'],
+"Advanced non-proliferative retinal changes may be present and require medical attention.":['रेटिना में उन्नत नॉन-प्रोलिफेरेटिव बदलाव हो सकते हैं और इन्हें चिकित्सा ध्यान की जरूरत है।','ರೆಟಿನಾದಲ್ಲಿ ಮುಂದುವರಿದ ನಾನ್-ಪ್ರೊಲಿಫರೇಟಿವ್ ಬದಲಾವಣೆಗಳು ಇರಬಹುದು ಮತ್ತು ವೈದ್ಯಕೀಯ ಗಮನದ ಅಗತ್ಯವಿದೆ.','விழித்திரையில் முற்றிய நான்-புரொலிஃபெரேடிவ் மாற்றங்கள் இருக்கலாம்; மருத்துவக் கவனம் தேவை.','రెటీనాలో ముదిరిన నాన్-ప్రొలిఫరేటివ్ మార్పులు ఉండవచ్చు; వైద్య శ్రద్ధ అవసరం.','റെറ്റിനയിൽ മൂർച്ഛിച്ച നോൺ-പ്രൊലിഫറേറ്റീവ് മാറ്റങ്ങൾ ഉണ്ടാകാം; വൈദ്യശ്രദ്ധ ആവശ്യമാണ്.'],
+"New abnormal blood vessels may develop and require prompt professional evaluation.":['नई असामान्य रक्त वाहिकाएं बन सकती हैं और इन्हें तुरंत पेशेवर जांच की जरूरत है।','ಹೊಸ ಅಸಹಜ ರಕ್ತನಾಳಗಳು ಬೆಳೆಯಬಹುದು ಮತ್ತು ತಕ್ಷಣದ ವೃತ್ತಿಪರ ಮೌಲ್ಯಮಾಪನದ ಅಗತ್ಯವಿದೆ.','புதிய அசாதாரண இரத்த நாளங்கள் உருவாகலாம்; உடனடி தொழில்முறை மதிப்பீடு தேவை.','కొత్త అసాధారణ రక్తనాళాలు ఏర్పడవచ్చు; వెంటనే వృత్తిపరమైన పరీక్ష అవసరం.','പുതിയ അസാധാരണ രക്തക്കുഴലുകൾ രൂപപ്പെടാം; ഉടൻ പ്രൊഫഷണൽ പരിശോധന ആവശ്യമാണ്.'],
+"Important Medical Notice":['महत्वपूर्ण चिकित्सा सूचना','ಮುಖ್ಯ ವೈದ್ಯಕೀಯ ಸೂಚನೆ','முக்கிய மருத்துவ அறிவிப்பு','ముఖ్యమైన వైద్య సూచన','പ്രധാന വൈദ്യ അറിയിപ്പ്'],
+"The Diabetic Retinopathy Detection module uses artificial intelligence and deep learning to analyze retinal fundus images and classify them into different stages of diabetic retinopathy.":['डायबिटिक रेटिनोपैथी डिटेक्शन मॉड्यूल कृत्रिम बुद्धिमत्ता और डीप लर्निंग का उपयोग करके रेटिना की फंडस इमेज का विश्लेषण करता है और उन्हें डायबिटिक रेटिनोपैथी के अलग-अलग चरणों में वर्गीकृत करता है।','ಡಯಾಬಿಟಿಕ್ ರೆಟಿನೋಪತಿ ಪತ್ತೆ ಮಾಡ್ಯೂಲ್ ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ ಮತ್ತು ಡೀಪ್ ಲರ್ನಿಂಗ್ ಬಳಸಿ ರೆಟಿನಾ ಫಂಡಸ್ ಚಿತ್ರಗಳನ್ನು ವಿಶ್ಲೇಷಿಸಿ ಡಯಾಬಿಟಿಕ್ ರೆಟಿನೋಪತಿಯ ವಿವಿಧ ಹಂತಗಳಾಗಿ ವರ್ಗೀಕರಿಸುತ್ತದೆ.','நீரிழிவு ரெட்டினோபதி கண்டறிதல் தொகுதி செயற்கை நுண்ணறிவு மற்றும் ஆழ்ந்த கற்றலைப் பயன்படுத்தி விழித்திரை ஃபண்டஸ் படங்களை ஆய்வு செய்து, நீரிழிவு ரெட்டினோபதியின் பல்வேறு நிலைகளாக வகைப்படுத்துகிறது.','డయాబెటిక్ రెటినోపతి డిటెక్షన్ మాడ్యూల్ కృత్రిమ మేధస్సు మరియు డీప్ లెర్నింగ్‌ను ఉపయోగించి రెటీనా ఫండస్ చిత్రాలను విశ్లేషించి, డయాబెటిక్ రెటినోపతి వివిధ దశలుగా వర్గీకరిస్తుంది.','ഡയബറ്റിക് റെറ്റിനോപ്പതി ഡിറ്റക്ഷൻ മൊഡ്യൂൾ നിർമ്മിത ബുദ്ധിയും ഡീപ് ലേണിംഗും ഉപയോഗിച്ച് റെറ്റിന ഫണ്ടസ് ചിത്രങ്ങൾ വിശകലനം ചെയ്ത് ഡയബറ്റിക് റെറ്റിനോപ്പതിയുടെ വിവിധ ഘട്ടങ്ങളായി തരംതിരിക്കുന്നു.'],
+"The system is designed as an AI-based image-classification demonstration and should not be used as a replacement for examination or diagnosis by a qualified healthcare professional.":['यह प्रणाली एआई-आधारित इमेज वर्गीकरण के प्रदर्शन के रूप में बनाई गई है और इसे योग्य स्वास्थ्य पेशेवर की जांच या निदान का विकल्प नहीं माना जाना चाहिए।','ಈ ವ್ಯವಸ್ಥೆಯನ್ನು ಎಐ ಆಧಾರಿತ ಚಿತ್ರ ವರ್ಗೀಕರಣ ಪ್ರದರ್ಶನವಾಗಿ ರೂಪಿಸಲಾಗಿದೆ ಮತ್ತು ಅರ್ಹ ಆರೋಗ್ಯ ವೃತ್ತಿಪರರ ಪರೀಕ್ಷೆ ಅಥವಾ ರೋಗನಿರ್ಣಯಕ್ಕೆ ಪರ್ಯಾಯವಾಗಿ ಬಳಸಬಾರದು.','இந்த அமைப்பு AI அடிப்படையிலான பட வகைப்பாட்டு செயல்விளக்கமாக வடிவமைக்கப்பட்டுள்ளது; தகுதிவாய்ந்த சுகாதார நிபுணரின் பரிசோதனை அல்லது நோயறிதலுக்கு மாற்றாகப் பயன்படுத்தக் கூடாது.','ఈ వ్యవస్థ AI ఆధారిత చిత్ర వర్గీకరణ ప్రదర్శనగా రూపొందించబడింది; అర్హత కలిగిన ఆరోగ్య నిపుణుల పరీక్ష లేదా నిర్ధారణకు ప్రత్యామ్నాయంగా ఉపయోగించకూడదు.','ഈ സംവിധാനം എഐ അടിസ്ഥാനമാക്കിയുള്ള ചിത്ര വർഗ്ഗീകരണ പ്രദർശനമായി രൂപകൽപ്പന ചെയ്തതാണ്; യോഗ്യതയുള്ള ആരോഗ്യ വിദഗ്ധന്റെ പരിശോധനയ്ക്കോ രോഗനിർണയത്തിനോ പകരമായി ഉപയോഗിക്കരുത്.'],
+"Please upload a JPG, JPEG or PNG retinal image.":['कृपया JPG, JPEG या PNG रेटिना इमेज अपलोड करें।','ದಯವಿಟ್ಟು JPG, JPEG ಅಥವಾ PNG ರೆಟಿನಾ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.','தயவுசெய்து JPG, JPEG அல்லது PNG விழித்திரைப் படத்தைப் பதிவேற்றவும்.','దయచేసి JPG, JPEG లేదా PNG రెటీనా చిత్రాన్ని అప్‌లోడ్ చేయండి.','ദയവായി JPG, JPEG അല്ലെങ്കിൽ PNG റെറ്റിന ചിത്രം അപ്‌ലോഡ് ചെയ്യുക.'],
+"Please select a retinal image first.":['कृपया पहले रेटिना की इमेज चुनें।','ದಯವಿಟ್ಟು ಮೊದಲು ರೆಟಿನಾ ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.','தயவுசெய்து முதலில் விழித்திரைப் படத்தைத் தேர்ந்தெடுக்கவும்.','దయచేసి ముందుగా రెటీనా చిత్రాన్ని ఎంచుకోండి.','ദയവായി ആദ്യം റെറ്റിന ചിത്രം തിരഞ്ഞെടുക്കുക.'],
+"Unable to analyze the image.":['इमेज का विश्लेषण नहीं हो सका।','ಚಿತ್ರವನ್ನು ವಿಶ್ಲೇಷಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.','படத்தை ஆய்வு செய்ய முடியவில்லை.','చిత్రాన్ని విశ్లేషించలేకపోయాం.','ചിത്രം വിശകലനം ചെയ്യാൻ കഴിഞ്ഞില്ല.'],"This is not a human retinal image. Please upload a proper retinal image.":['यह मनुष्य की रेटिना की तस्वीर नहीं है। कृपया एक सही रेटिना चित्र अपलोड करें।','इदु मानवन रेटिनाद चित्रवल्ले अल्ल. दायविट्तु सरियाद रेटिना चित्रवन्नु अप्लोड् माडलि.','इतु मनितन् विऔऔच्चोत्तुप्पाड्यिल् आकळम् अल्ल. तयाविऔऔच्चोत्तुप्पाड्यिल् पतिमाम् उततिन्तुम्.','इदि मानव रेटिना चित्रम् कादु. दयाचेसि सरियैना रेटिना चित्रम् अप्लोड् चेययन्दि.','इत्र मानुष्यन्ते ग्रित्स्पर्दिल् ऑरुविल् अल्ल. दयथेव्वम् शरियाव्ह्ता इर्तल् ऑरुविल् अप्लोड् चेय्युक.'],
+"Low":['कम','ಕಡಿಮೆ','குறைவு','తక్కువ','കുറവ്'],
+"Moderate":['मध्यम','ಮಧ್ಯಮ','மிதமான','మధ్యస్థ','മിതമായ'],
+"High":['उच्च','ಹೆಚ್ಚು','அதிகம்','ఎక్కువ','ഉയർന്നത്'],
+"Very High":['बहुत उच्च','ಅತಿ ಹೆಚ್ಚು','மிக அதிகம்','చాలా ఎక్కువ','വളരെ ഉയർന്നത്']
+};
+const R=[
+[/^Selected file: (.+)$/,['चयनित फ़ाइल: $1','ಆಯ್ಕೆಮಾಡಿದ ಫೈಲ್: $1','தேர்ந்தெடுத்த கோப்பு: $1','ఎంచుకున్న ఫైల్: $1','തിരഞ്ഞെടുത്ത ഫയൽ: $1']]
+];
+const tr=k=>(lang==="en"||!T[k])?k:T[k][LI[lang]];
+function tx(s){
+  if(lang==="en")return s;
+  const v=s.trim();
+  if(T[v])return s.replace(v,()=>T[v][LI[lang]]);
+  for(const[re,t]of R){if(re.test(s))return s.replace(re,t[LI[lang]])}
+  return s;
+}
+const skip={acceptNode:n=>n.parentElement&&n.parentElement.closest("script,style,.nt,select#lang")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT};
+function applyLang(){
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,skip);let n;
+  while(n=w.nextNode()){
+    if(n.__o===undefined)n.__o=n.nodeValue;
+    const t=tx(n.__o);if(n.nodeValue!==t)n.nodeValue=t;
+  }
+  document.querySelectorAll("[placeholder],[aria-label],[title],[alt]").forEach(el=>{
+    el.__a=el.__a||{};
+    ["placeholder","aria-label","title","alt"].forEach(a=>{
+      if(!el.hasAttribute(a))return;
+      if(!(a in el.__a))el.__a[a]=el.getAttribute(a);
+      const t=tx(el.__a[a]);if(el.getAttribute(a)!==t)el.setAttribute(a,t);
+    });
+  });
+  document.title=tx(PAGE)+" | Diabetes AI Care";
+}
+// Translate new content automatically whenever the page renders it
+let raf;new MutationObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(applyLang)}).observe(document.body,{childList:true,subtree:true});
+const sel=document.querySelector("select[data-lang]")||$("lang");
+sel.innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join("");sel.value=lang;
+document.documentElement.lang=lang;
+sel.onchange=()=>{lang=sel.value;localStorage.setItem("lang",lang);document.documentElement.lang=lang;applyLang();if(typeof onLang==="function")onLang()};
+/* =================== END LANGUAGE =================== */
+
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3200)}
+function showError(msg){
+  const box=$("errorBox");if(!box)return;
+  box.dataset.raw=msg;
+  box.textContent=tr(msg)||"Unable to analyze the image.";
+  box.style.display="block";
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function clearError(){const box=$("errorBox");if(box){box.style.display="none";box.textContent="";delete box.dataset.raw}}
+function onLang(){const box=$("errorBox");if(box&&box.style.display==="block"&&box.dataset.raw)box.textContent=tr(box.dataset.raw)||"Unable to analyze the image."}
+$("logout").onclick=()=>{["user_id","userId","user_name","name"].forEach(k=>localStorage.removeItem(k));location.href="/"};
+async function loadBadge(){
+  if(!uid) return;
+  try{const r=await fetch("/api/reminders/"+encodeURIComponent(uid));const a=await r.json();const n=Array.isArray(a)?a.filter(x=>x.status==="active").length:0;const b=document.getElementById("badge");if(b){b.textContent=n||"";b.classList.toggle("on",n>0);}}catch(e){}
+}
+loadBadge();
+fetch("/api/profile/"+uid).then(r=>r.json()).then(p=>{if(p&&p.name){$("uname").textContent=p.name;$("av").textContent=p.name[0].toUpperCase()}}).catch(()=>{});
+
+let file=null;
+const input=$("imageInput"),drop=$("drop"),prev=$("preview"),result=$("result");
+
+function markStage(c){document.querySelectorAll(".st").forEach(x=>x.classList.toggle("on",x.dataset.c===c))}
+function setFile(f){
+  if(!f)return;
+  if(!["image/jpeg","image/png"].includes(f.type)){showError("Please upload a JPG, JPEG or PNG retinal image.");input.value="";return}
+  file=f;
+  if(prev.src)URL.revokeObjectURL(prev.src);
+  prev.src=URL.createObjectURL(f);prev.hidden=false;$("dropEmpty").style.display="none";
+  $("fileName").textContent="Selected file: "+f.name;$("analyzeBtn").disabled=false;
+  clearError();result.style.display="none";markStage(null);
+}
+input.onchange=()=>setFile(input.files[0]);
+["dragenter","dragover"].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",ev=>setFile(ev.dataTransfer.files[0]));
+
+$("analyzeBtn").onclick=async()=>{
+  if(!file){showError("Please select a retinal image first.");return}
+  const b=$("analyzeBtn");b.disabled=true;b.textContent="Analyzing...";
+  clearError();$("loading").style.display="block";result.style.display="none";markStage(null);
+  try{
+    const fd=new FormData();fd.append("file",file);
+    // "language" tells the backend which language to write the recommendation in (en, hi, kn, ta, te, ml)
+    fd.append("language",lang);
+    const r=await fetch("/api/predict-dr",{method:"POST",body:fd});
+    const d=await r.json();
+    if(!r.ok)throw new Error(typeof d.detail==="string"?d.detail:"Unable to analyze the image.");
+    $("predictedStage").textContent=d.predicted_stage;
+    $("confidence").textContent=d.confidence+"%";
+    $("riskLevel").textContent=d.risk_level;
+    $("recommendation").textContent=d.recommendation;
+    result.style.display="block";
+    markStage(d.predicted_class);
+    result.scrollIntoView({behavior:"smooth",block:"center"});
+  }catch(e){
+    console.error("DR prediction error:",e);
+    showError(e.message||"Unable to analyze the image.");
+  }
+  b.disabled=false;b.textContent="Analyze Image";$("loading").style.display="none";
+};
+</script>
+</body>
+</html>
+
+
+
+

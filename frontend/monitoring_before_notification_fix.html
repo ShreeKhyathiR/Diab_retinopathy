@@ -1,0 +1,1058 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glucose Monitoring | Diabetes AI Care</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f3f7f8;
+            color: #20323b;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .header, .card {
+            background: white;
+            padding: 24px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 14px #173c4b12;
+        }
+
+        .header {
+            background: #123e4a;
+            color: white;
+        }
+
+        h1, h2 {
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: #d6e9ed;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccd9dd;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 15px;
+            background: #087f8c;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #066671;
+        }
+
+        .secondary {
+            background: #e7f0f2;
+            color: #123e4a;
+        }
+
+        .notice {
+            padding: 13px;
+            border-radius: 8px;
+            background: #fff2d8;
+            color: #714b00;
+            line-height: 1.5;
+            margin: 15px 0;
+        }
+
+        .result {
+            padding: 14px;
+            margin-top: 15px;
+            border-radius: 8px;
+            background: #e9f5f1;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .reading {
+            border: 1px solid #e1e9eb;
+            border-radius: 9px;
+            padding: 13px;
+            margin-top: 10px;
+            line-height: 1.7;
+        }
+
+        .muted {
+            color: #647780;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        a {
+            color: #8de2e5;
+        }
+
+        .card a {
+            color: #087f8c;
+        }
+
+        /* Glucose Trend Graph */
+        .chart-card {
+            padding: 24px 20px 20px;
+            overflow: hidden;
+        }
+
+        .chart-card h2 {
+            text-align: center;
+            color: #111827;
+            font-size: 28px;
+            margin: 15px 0 22px;
+        }
+
+        .chart-legend {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .legend-line {
+            width: 35px;
+            height: 14px;
+            background: #b6dcfa;
+            border: 2px solid #36a5f8;
+        }
+
+        .chart-wrap {
+            position: relative;
+            width: 100%;
+            height: 300px;
+        }
+
+        #glucoseChart {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: pan-y;
+        }
+
+        .chart-status {
+            text-align: center;
+            color: #647780;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        .chart-note {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #647780;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .header, .card {
+                padding: 18px;
+            }
+
+            .chart-card h2 {
+                font-size: 23px;
+            }
+
+            .chart-wrap {
+                height: 270px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>Daily Health Monitoring</h1>
+        <p class="subtitle">
+            Record glucose values and review your saved entries.
+        </p>
+        <a href="/">← Back to Home</a>
+    </div>
+
+    <div class="card">
+        <h2>Glucose Entry</h2>
+
+        <label for="userId">User ID</label>
+        <input id="userId" type="number" min="1" value="1">
+
+        <label for="source">Entry type</label>
+        <select id="source" onchange="updateMode()">
+            <option value="manual">Manual reading from a glucometer</option>
+            <option value="simulated">Simulated demo reading</option>
+        </select>
+
+        <div id="demoNotice" class="notice" hidden>
+            SIMULATED — NOT A REAL MEASUREMENT.
+            Use this mode only to test the application.
+        </div>
+
+        <label for="glucose">Glucose value (mg/dL)</label>
+        <input
+            id="glucose"
+            type="number"
+            min="20"
+            max="600"
+            step="1"
+            placeholder="Enter a value from 20 to 600"
+        >
+
+        <div id="demoControls" hidden>
+            <label for="preset">Demo value</label>
+            <select id="preset" onchange="setDemoValue()">
+                <option value="55">55 mg/dL — demo</option>
+                <option value="105" selected>105 mg/dL — demo</option>
+                <option value="200">200 mg/dL — demo</option>
+                <option value="270">270 mg/dL — demo</option>
+            </select>
+
+            <button class="secondary" type="button"
+                onclick="randomDemoValue()">
+                Generate Demo Value
+            </button>
+        </div>
+
+        <button type="button" onclick="saveReading()">
+            Save Glucose Entry
+        </button>
+
+        <div id="result" class="result" hidden aria-live="polite"></div>
+
+        <p class="muted">
+            Manual entries are user-provided and are not independently verified.
+            This prototype does not replace a medical device or professional care.
+        </p>
+    </div>
+
+    <!-- NEW: GLUCOSE TREND GRAPH -->
+    <div class="card chart-card">
+        <h2>Glucose Trend</h2>
+
+        <div class="chart-legend">
+            <span class="legend-line"></span>
+            <span>Glucose</span>
+        </div>
+
+        <div class="chart-wrap">
+            <canvas
+                id="glucoseChart"
+                role="img"
+                aria-label="Glucose trend chart showing saved glucose readings over time">
+            </canvas>
+        </div>
+
+        <div id="chartStatus" class="chart-status" aria-live="polite">
+            Loading glucose trend...
+        </div>
+
+        <p class="chart-note">
+            The graph displays saved readings for the selected user.
+            Simulated readings are demo data, not actual measurements.
+            This chart is for tracking and is not a diagnosis.
+        </p>
+    </div>
+    <!-- END NEW GRAPH -->
+
+    <div class="card">
+        <h2>Recent Glucose Entries</h2>
+        <button class="secondary" type="button" onclick="loadHistory()">
+            Refresh History
+        </button>
+        <div id="history" aria-live="polite">
+            Enter a user ID and select Refresh History.
+        </div>
+
+<!-- Medication and Appointment Reminders -->
+<section id="remindersSection" style="max-width:900px;margin:40px auto;padding:25px;background:white;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.1);text-align:left;">
+    <h2>Medication & Appointment Reminders</h2>
+
+    <form id="reminderForm">
+        <label for="reminderType">Reminder type</label>
+        <select id="reminderType" required style="display:block;width:100%;padding:10px;margin:8px 0 15px;">
+            <option value="medication">Medication</option>
+            <option value="appointment">Doctor appointment</option>
+        </select>
+
+        <label for="reminderTitle">Title</label>
+        <input id="reminderTitle" required placeholder="e.g. Morning medicine or Doctor visit"
+            style="display:block;width:100%;padding:10px;margin:8px 0 15px;box-sizing:border-box;">
+
+        <label for="medicineName">Medicine name (medication only)</label>
+        <input id="medicineName" placeholder="Medicine name"
+            style="display:block;width:100%;padding:10px;margin:8px 0 15px;box-sizing:border-box;">
+
+        <label for="dosage">Dosage (medication only)</label>
+        <input id="dosage" placeholder="As prescribed"
+            style="display:block;width:100%;padding:10px;margin:8px 0 15px;box-sizing:border-box;">
+
+        <label for="foodInstruction">Food instruction (medication only)</label>
+        <input id="foodInstruction" placeholder="As prescribed"
+            style="display:block;width:100%;padding:10px;margin:8px 0 15px;box-sizing:border-box;">
+
+        <label for="reminderDescription">Notes</label>
+        <textarea id="reminderDescription" placeholder="Optional notes"
+            style="display:block;width:100%;padding:10px;margin:8px 0 15px;box-sizing:border-box;"></textarea>
+
+        <label for="scheduledAt">Date and time</label>
+        <input id="scheduledAt" type="datetime-local" required
+            style="display:block;width:100%;padding:10px;margin:8px 0 15px;box-sizing:border-box;">
+
+        <label for="recurrence">Repeat</label>
+        <select id="recurrence" style="display:block;width:100%;padding:10px;margin:8px 0 15px;">
+            <option value="none">Does not repeat</option>
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+        </select>
+
+        <button type="submit" style="padding:12px 20px;cursor:pointer;">Save Reminder</button>
+        <p id="reminderMessage" role="status"></p>
+    </form>
+
+    <h3>My Saved Reminders</h3>
+    
+<div style="margin:20px 0;padding:15px;background:#e9f5f1;border-radius:10px;">
+    <h3>Medication & Appointment Notifications</h3>
+    <p class="muted">
+        Enable browser notifications to receive scheduled reminders.
+    </p>
+    <button type="button" id="enablePushNotifications">
+        Enable Notifications
+    </button>
+    <p id="pushNotificationMessage" role="status" aria-live="polite"></p>
+</div>
+
+    <button type="button" id="refreshReminders">Refresh Reminders</button>
+    <div id="reminderList" aria-live="polite">Loading reminders...</div>
+</section>
+
+
+</div>
+
+<script>
+    const sourceField = document.getElementById("source");
+    const glucoseField = document.getElementById("glucose");
+    const resultBox = document.getElementById("result");
+    const historyBox = document.getElementById("history");
+    const chartCanvas = document.getElementById("glucoseChart");
+    const chartStatus = document.getElementById("chartStatus");
+
+    let glucoseEntries = [];
+    let chartPoints = [];
+
+    function updateMode() {
+        const isSimulated = sourceField.value === "simulated";
+
+        document.getElementById("demoNotice").hidden = !isSimulated;
+        document.getElementById("demoControls").hidden = !isSimulated;
+
+        if (isSimulated) {
+            setDemoValue();
+        } else {
+            glucoseField.value = "";
+        }
+    }
+
+    function setDemoValue() {
+        glucoseField.value = document.getElementById("preset").value;
+    }
+
+    function randomDemoValue() {
+        const value = Math.floor(Math.random() * 201) + 50;
+        glucoseField.value = value;
+        document.getElementById("preset").value = "105";
+    }
+
+    async function saveReading() {
+        resultBox.hidden = false;
+        resultBox.textContent = "Saving entry...";
+
+        const userId = Number(document.getElementById("userId").value);
+        const glucose = Number(glucoseField.value);
+        const source = sourceField.value;
+
+        if (!Number.isInteger(userId) || userId < 1) {
+            resultBox.textContent = "Please enter a valid user ID.";
+            return;
+        }
+
+        if (
+            glucoseField.value.trim() === "" ||
+            !Number.isFinite(glucose) ||
+            glucose < 20 ||
+            glucose > 600
+        ) {
+            resultBox.textContent =
+                "Enter a glucose value between 20 and 600 mg/dL.";
+            return;
+        }
+
+        try {
+            const response = await fetch("/api/glucose-entry", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    user_id: userId,
+                    glucose: glucose,
+                    source: source
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Could not save entry.");
+            }
+
+            resultBox.textContent =
+                (source === "simulated"
+                    ? "SIMULATED — NOT A REAL MEASUREMENT. "
+                    : "Manual entry saved. ") +
+                "Value: " + data.glucose + " mg/dL. " +
+                "Prototype status: " + data.status;
+
+            // Refresh history and graph after saving.
+            await loadHistory();
+
+        } catch (error) {
+            resultBox.textContent =
+                "Could not save the entry. Make sure the FastAPI server " +
+                "is running and check the error: " + error.message;
+        }
+    }
+
+    async function loadHistory() {
+        const userId = Number(document.getElementById("userId").value);
+        historyBox.textContent = "Loading history...";
+        chartStatus.textContent = "Loading glucose trend...";
+
+        if (!Number.isInteger(userId) || userId < 1) {
+            historyBox.textContent = "Please enter a valid user ID.";
+            glucoseEntries = [];
+            drawGlucoseChart();
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                "/api/glucose-entry/" + encodeURIComponent(userId)
+            );
+
+            const entries = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    typeof entries.detail === "string"
+                        ? entries.detail
+                        : "Could not load history."
+                );
+            }
+
+            if (!Array.isArray(entries)) {
+                throw new Error("Unexpected glucose history response.");
+            }
+
+            glucoseEntries = entries;
+
+            historyBox.replaceChildren();
+
+            if (entries.length === 0) {
+                historyBox.textContent = "No saved glucose entries yet.";
+                drawGlucoseChart();
+                return;
+            }
+
+            entries.forEach(entry => {
+                const item = document.createElement("div");
+                item.className = "reading";
+
+                const heading = document.createElement("strong");
+                heading.textContent = entry.glucose + " mg/dL";
+
+                const details = document.createElement("div");
+                details.textContent =
+                    "Type: " +
+                    (entry.source === "simulated"
+                        ? "SIMULATED — NOT A REAL MEASUREMENT"
+                        : "Manual entry");
+
+                const timestamp = document.createElement("div");
+                timestamp.className = "muted";
+                timestamp.textContent = "Saved: " + entry.timestamp;
+
+                item.append(heading, details, timestamp);
+                historyBox.appendChild(item);
+            });
+
+            drawGlucoseChart();
+
+        } catch (error) {
+            historyBox.textContent =
+                "Could not load history: " + error.message;
+            glucoseEntries = [];
+            drawGlucoseChart();
+        }
+    }
+
+    // Draw the glucose trend using the actual saved API readings.
+    function drawGlucoseChart() {
+        const ctx = chartCanvas.getContext("2d");
+
+        if (!ctx) {
+            chartStatus.textContent = "Chart is unavailable in this browser.";
+            return;
+        }
+
+        const width = chartCanvas.clientWidth;
+        const height = chartCanvas.clientHeight;
+
+        if (!width || !height) {
+            chartStatus.textContent = "Chart is waiting to display.";
+            return;
+        }
+
+        const dpr = window.devicePixelRatio || 1;
+
+        chartCanvas.width = Math.round(width * dpr);
+        chartCanvas.height = Math.round(height * dpr);
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+
+        chartPoints = [];
+
+        // API returns newest first; reverse to display oldest to newest.
+        const entries = [...glucoseEntries]
+            .filter(entry =>
+                Number.isFinite(Number(entry.glucose)) &&
+                entry.timestamp
+            )
+            .reverse();
+
+        if (entries.length === 0) {
+            ctx.fillStyle = "#647780";
+            ctx.font = "14px Arial";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(
+                "Save a glucose entry to see your trend",
+                width / 2,
+                height / 2
+            );
+
+            chartStatus.textContent = "No saved glucose readings to display.";
+            return;
+        }
+
+        const compact = width < 450;
+        const margin = {
+            top: 10,
+            right: 12,
+            bottom: compact ? 85 : 75,
+            left: compact ? 45 : 55
+        };
+
+        const plotWidth = width - margin.left - margin.right;
+        const plotHeight = height - margin.top - margin.bottom;
+
+        if (plotWidth <= 0 || plotHeight <= 0) {
+            chartStatus.textContent = "Increase the chart width to view readings.";
+            return;
+        }
+
+        const values = entries.map(entry => Number(entry.glucose));
+        const minValue = Math.min(...values);
+        const maxValue = Math.max(...values);
+
+        // Use a readable scale while including every reading.
+        const yMin = Math.max(0, Math.floor((minValue - 10) / 20) * 20);
+        const yMax = Math.ceil((maxValue + 10) / 20) * 20;
+        const yRange = Math.max(yMax - yMin, 40);
+
+        const xAt = index => {
+            if (entries.length === 1) {
+                return margin.left + plotWidth / 2;
+            }
+            return margin.left +
+                (index / (entries.length - 1)) * plotWidth;
+        };
+
+        const yAt = value =>
+            margin.top + ((yMax - value) / yRange) * plotHeight;
+
+        // White plot background.
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(margin.left, margin.top, plotWidth, plotHeight);
+
+        // Horizontal grid lines and y-axis labels.
+        const tickCount = 4;
+
+        ctx.font = "12px Arial";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+
+        for (let i = 0; i <= tickCount; i++) {
+            const value = yMin + (yRange * i / tickCount);
+            const y = yAt(value);
+
+            ctx.beginPath();
+            ctx.moveTo(margin.left, y);
+            ctx.lineTo(margin.left + plotWidth, y);
+            ctx.strokeStyle = "#e1e5e8";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            ctx.fillStyle = "#72777c";
+            ctx.fillText(
+                String(Math.round(value)),
+                margin.left - 8,
+                y
+            );
+        }
+
+        // Vertical axis.
+        ctx.beginPath();
+        ctx.moveTo(margin.left, margin.top);
+        ctx.lineTo(margin.left, margin.top + plotHeight);
+        ctx.strokeStyle = "#c8ced3";
+        ctx.stroke();
+
+        // Draw the blue line connecting each saved reading.
+        ctx.beginPath();
+
+        entries.forEach((entry, index) => {
+            const x = xAt(index);
+            const y = yAt(Number(entry.glucose));
+
+            chartPoints.push({
+                x,
+                y,
+                entry
+            });
+
+            if (index === 0) {
+                ctx.moveTo(x, y);
+            } else {
+                ctx.lineTo(x, y);
+            }
+        });
+
+        ctx.strokeStyle = "#36a5f8";
+        ctx.lineWidth = 2.5;
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        // Circular markers.
+        chartPoints.forEach(point => {
+            ctx.beginPath();
+            ctx.arc(point.x, point.y, 4, 0, Math.PI * 2);
+            ctx.fillStyle = "#b6dcfa";
+            ctx.fill();
+            ctx.strokeStyle = "#36a5f8";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        });
+
+        // Timestamp labels along the x-axis.
+        const labelCount = Math.min(entries.length, compact ? 5 : 8);
+
+        ctx.fillStyle = "#72777c";
+        ctx.font = compact ? "10px Arial" : "11px Arial";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+
+        for (let i = 0; i < labelCount; i++) {
+            const index = labelCount === 1
+                ? 0
+                : Math.round(
+                    i * (entries.length - 1) / (labelCount - 1)
+                );
+
+            const entry = entries[index];
+            const x = xAt(index);
+            const label = formatTimestamp(entry.timestamp);
+
+            ctx.save();
+            ctx.translate(x + 3, margin.top + plotHeight + 12);
+            ctx.rotate(-Math.PI / 3);
+            ctx.fillText(label, 0, 0);
+            ctx.restore();
+        }
+
+        chartStatus.textContent =
+            entries.length + " saved reading" +
+            (entries.length === 1 ? "" : "s") +
+            " displayed, oldest to newest.";
+    }
+
+    function formatTimestamp(timestamp) {
+        const date = new Date(timestamp);
+
+        if (Number.isNaN(date.getTime())) {
+            return String(timestamp);
+        }
+
+        return date.toLocaleString([], {
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+        });
+    }
+
+    // Show reading details when hovering over or tapping a graph point.
+    function showPointDetails(event) {
+        if (!chartPoints.length) return;
+
+        const rect = chartCanvas.getBoundingClientRect();
+        const scaleX = chartCanvas.clientWidth / rect.width;
+        const scaleY = chartCanvas.clientHeight / rect.height;
+
+        const x = (event.clientX - rect.left) * scaleX;
+        const y = (event.clientY - rect.top) * scaleY;
+
+        let nearest = null;
+        let nearestDistance = Infinity;
+
+        chartPoints.forEach(point => {
+            const distance = Math.hypot(point.x - x, point.y - y);
+
+            if (distance < nearestDistance) {
+                nearestDistance = distance;
+                nearest = point;
+            }
+        });
+
+        if (nearest && nearestDistance < 24) {
+            const entry = nearest.entry;
+            chartCanvas.title =
+                entry.glucose + " mg/dL | " +
+                formatTimestamp(entry.timestamp) + " | " +
+                (entry.source === "simulated"
+                    ? "SIMULATED — NOT A REAL MEASUREMENT"
+                    : "Manual entry");
+
+            chartStatus.textContent =
+                entry.glucose + " mg/dL — " +
+                formatTimestamp(entry.timestamp) + " — " +
+                (entry.source === "simulated"
+                    ? "Simulated demo reading"
+                    : "Manual entry");
+        }
+    }
+
+    chartCanvas.addEventListener("pointermove", showPointDetails);
+    chartCanvas.addEventListener("click", showPointDetails);
+
+    // Redraw graph when screen size changes.
+    window.addEventListener("resize", drawGlucoseChart);
+
+    // Refresh history and chart when the selected user changes.
+    document.getElementById("userId").addEventListener("change", loadHistory);
+
+    updateMode();
+    loadHistory();
+</script>
+
+<script>
+(function () {
+    const userId = localStorage.getItem("user_id");
+    const form = document.getElementById("reminderForm");
+    const message = document.getElementById("reminderMessage");
+    const list = document.getElementById("reminderList");
+
+    if (!userId) {
+        message.textContent = "Please log in again to manage your reminders.";
+        form.querySelector('button[type="submit"]').disabled = true;
+        list.textContent = "Log in to view your reminders.";
+        return;
+    }
+
+    async function loadReminders() {
+        list.textContent = "Loading reminders...";
+        try {
+            const response = await fetch("/api/reminders/" + encodeURIComponent(userId));
+            if (!response.ok) throw new Error("Could not load reminders");
+            const reminders = await response.json();
+
+            list.replaceChildren();
+
+            if (reminders.length === 0) {
+                list.textContent = "No reminders saved yet.";
+                return;
+            }
+
+            reminders.forEach(function (r) {
+                const item = document.createElement("div");
+                item.style.cssText = "padding:12px 0;border-bottom:1px solid #ddd;";
+
+                const details = document.createElement("p");
+                details.textContent =
+                    r.title + " — " + r.reminder_type +
+                    " — " + new Date(r.scheduled_at).toLocaleString() +
+                    " — " + r.status;
+                item.appendChild(details);
+
+                if (r.medicine_name) {
+                    const medicine = document.createElement("p");
+                    medicine.textContent = "Medicine: " + r.medicine_name +
+                        (r.dosage ? " | Dosage: " + r.dosage : "");
+                    item.appendChild(medicine);
+                }
+
+                if (r.status === "active") {
+                    const complete = document.createElement("button");
+                    complete.type = "button";
+                    complete.textContent = "Mark Completed";
+                    complete.addEventListener("click", async function () {
+                        await updateStatus(r.id, "completed");
+                    });
+
+                    const cancel = document.createElement("button");
+                    cancel.type = "button";
+                    cancel.textContent = "Cancel";
+                    cancel.style.marginLeft = "8px";
+                    cancel.addEventListener("click", async function () {
+                        await updateStatus(r.id, "cancelled");
+                    });
+
+                    item.append(complete, cancel);
+                }
+
+                list.appendChild(item);
+            });
+        } catch (error) {
+            list.textContent = "Unable to load reminders. Please try refreshing.";
+            console.error(error);
+        }
+    }
+
+    async function updateStatus(reminderId, status) {
+        try {
+            const response = await fetch(
+                "/api/reminders/" + reminderId + "/status?status=" +
+                encodeURIComponent(status) + "&user_id=" +
+                encodeURIComponent(userId),
+                { method: "PUT" }
+            );
+
+            if (!response.ok) throw new Error("Status update failed");
+            message.textContent = "Reminder status updated.";
+            await loadReminders();
+        } catch (error) {
+            message.textContent = "Could not update reminder status.";
+            console.error(error);
+        }
+    }
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        message.textContent = "Saving reminder...";
+
+        const type = document.getElementById("reminderType").value;
+        const scheduledValue = document.getElementById("scheduledAt").value;
+
+        if (!scheduledValue) {
+            message.textContent = "Please select a date and time.";
+            return;
+        }
+
+        const payload = {
+            user_id: Number(userId),
+            reminder_type: type,
+            title: document.getElementById("reminderTitle").value.trim(),
+            description: document.getElementById("reminderDescription").value.trim() || null,
+            medicine_name: type === "medication"
+                ? (document.getElementById("medicineName").value.trim() || null) : null,
+            dosage: type === "medication"
+                ? (document.getElementById("dosage").value.trim() || null) : null,
+            food_instruction: type === "medication"
+                ? (document.getElementById("foodInstruction").value.trim() || null) : null,
+            scheduled_at: scheduledValue,
+            recurrence: document.getElementById("recurrence").value
+        };
+
+        try {
+            const response = await fetch("/api/reminders", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+            if (!response.ok) {
+                throw new Error(result.detail || "Could not save reminder");
+            }
+
+            message.textContent = "Reminder saved successfully.";
+            form.reset();
+            await loadReminders();
+        } catch (error) {
+            message.textContent = "Failed to save reminder: " + error.message;
+        }
+    });
+
+    document.getElementById("refreshReminders")
+        .addEventListener("click", loadReminders);
+
+    loadReminders();
+})();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", async function () {
+        try {
+            const registration =
+                await navigator.serviceWorker.register(
+                    "/service-worker.js"
+                );
+
+            console.log(
+                "Diabetes AI Care service worker registered:",
+                registration.scope
+            );
+        } catch (error) {
+            console.error(
+                "Service worker registration failed:",
+                error
+            );
+        }
+    });
+}
+</script>
+
+
+<script>
+(function () {
+    const button = document.getElementById("enablePushNotifications");
+    const message = document.getElementById("pushNotificationMessage");
+
+    function urlBase64ToUint8Array(base64String) {
+        const padding = "=".repeat((4 - base64String.length % 4) % 4);
+        const base64 = (base64String + padding)
+            .replace(/-/g, "+")
+            .replace(/_/g, "/");
+
+        const raw = atob(base64);
+        return Uint8Array.from(raw, char => char.charCodeAt(0));
+    }
+
+    button.addEventListener("click", async function () {
+        button.disabled = true;
+        message.textContent = "Setting up notifications...";
+
+        try {
+            const userId = Number(localStorage.getItem("user_id"));
+
+            if (!Number.isInteger(userId) || userId < 1) {
+                throw new Error("Please log in again before enabling notifications.");
+            }
+
+            if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+                throw new Error("Push notifications are not supported by this browser.");
+            }
+
+            if (!("Notification" in window)) {
+                throw new Error("Browser notifications are not supported.");
+            }
+
+            const permission = await Notification.requestPermission();
+
+            if (permission !== "granted") {
+                throw new Error("Notification permission was not granted.");
+            }
+
+            const registration = await navigator.serviceWorker.ready;
+
+            const keyResponse = await fetch("/api/push-public-key");
+
+            if (!keyResponse.ok) {
+                throw new Error("Could not load the public push key.");
+            }
+
+            const keyData = await keyResponse.json();
+
+           let subscription = await registration.pushManager.getSubscription();
+
+if (subscription) {
+    await subscription.unsubscribe();
+}
+
+subscription = await registration.pushManager.subscribe({
+    userVisibleOnly: true,
+    applicationServerKey: urlBase64ToUint8Array(keyData.publicKey)
+});
+            const subscriptionJson = subscription.toJSON();
+
+            const saveResponse = await fetch("/api/push-subscriptions", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    user_id: userId,
+                    endpoint: subscriptionJson.endpoint,
+                    p256dh_key: subscriptionJson.keys.p256dh,
+                    auth_key: subscriptionJson.keys.auth
+                })
+            });
+
+            const saveResult = await saveResponse.json();
+
+            if (!saveResponse.ok) {
+                throw new Error(saveResult.detail || "Could not save the subscription.");
+            }
+
+            message.textContent = "Notifications enabled and browser subscription saved.";
+
+        } catch (error) {
+            message.textContent = error.message || "Could not enable notifications.";
+            console.error("Push setup error:", error);
+        } finally {
+            button.disabled = false;
+        }
+    });
+})();
+</script>
+
+
+</body>
+</html>

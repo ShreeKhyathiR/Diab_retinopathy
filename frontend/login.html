@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in | Diabetes AI Care</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#10254d;--mute:#5b6f96;--blue:#2878f8;--line:#e1e9f7}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans","Segoe UI",sans-serif;color:var(--ink);background:#f5f8ff;font-size:14px}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.art{background:linear-gradient(135deg,#eaf3ff,#edfaf7);border-right:1px solid #d3e4ff;padding:40px 56px;display:flex;flex-direction:column;justify-content:space-between}
+.brand{display:flex;gap:10px;align-items:center;color:var(--blue)}
+.brand svg{width:36px;height:36px}.brand b{font-size:19px;color:var(--ink)}
+.art h2{margin:0 0 10px;font-size:44px;line-height:1.1;letter-spacing:-.035em}
+.art h2 span{color:#0e9f8a}
+.art p{margin:0;color:var(--mute);font-size:17px}
+.disc{width:240px;height:240px;border-radius:50%;background:#fbfdff;display:grid;place-items:center;box-shadow:0 16px 48px rgba(40,120,248,.16);margin:0 auto}
+.disc svg{width:96px;height:96px;stroke:#5b3fb0;stroke-width:2}
+.form{display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.box{width:100%;max-width:420px}
+.box h1{margin:0 0 6px;font-size:30px;letter-spacing:-.02em}
+.sub{margin:0 0 24px;color:var(--mute)}
+label{display:block;font-weight:600;font-size:13px;margin:16px 0 6px;color:#304a77}
+.in{position:relative}
+.in>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#8fa3c9;width:18px;height:18px}
+input{width:100%;padding:13px 14px 13px 44px;border:1px solid #d6e1f4;border-radius:12px;background:#fff;outline:none;font-size:15px}
+input:focus{border-color:#76a8ff;box-shadow:0 0 0 3px rgba(40,120,248,.12)}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;width:38px;height:38px;border-radius:10px;cursor:pointer;color:#8fa3c9;display:grid;place-items:center}
+.eye:hover{background:#f0f5ff;color:var(--blue)}
+.eye svg{width:18px;height:18px}
+input.has-eye{padding-right:48px}
+.btn{width:100%;margin-top:22px;background:var(--blue);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:700;font-size:16px;cursor:pointer}
+.btn:hover{background:#1768e9}.btn:disabled{opacity:.55;cursor:not-allowed}
+#message{min-height:22px;margin:14px 0 0;text-align:center;font-weight:600}
+#message.err{color:#b3283d}#message.ok{color:#0c7a5f}#message.info{color:var(--mute)}
+.alt{text-align:center;margin-top:12px;color:var(--mute)}
+.alt a{color:var(--blue);font-weight:700}.alt a:hover{text-decoration:underline}
+.meter{display:flex;gap:6px;margin-top:8px}
+.meter i{flex:1;height:5px;border-radius:99px;background:#e8effb;transition:background .2s}
+.hint{font-size:12px;color:var(--mute);margin-top:6px;min-height:16px}
+.home{position:fixed;top:20px;right:24px;color:var(--mute);font-weight:600;display:none}
+.lang{position:relative;display:flex;align-items:center}
+.lang.fix{position:fixed;top:18px;right:24px;z-index:20}
+.lang svg{position:absolute;pointer-events:none;color:#3a4f7a;width:18px;height:18px}
+.lang .g{left:12px}.lang .ch{right:11px;width:15px;height:15px}
+.lang select{appearance:none;-webkit-appearance:none;font:inherit;color:inherit;height:42px;padding:0 34px 0 38px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;cursor:pointer}
+.lang select:hover{background:#f0f5ff}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:900px){
+.wrap{grid-template-columns:1fr}
+.art{padding:22px 24px;flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid #d3e4ff}
+.art>div:not(:first-child){display:none}
+.form{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+<div class="lang fix"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><select id="lang" data-lang aria-label="Language"></select><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+<div class="wrap">
+  <aside class="art">
+    <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.4 0z"/><path d="M12 10v6M9 13h6"/></svg><b>Diabetes AI Care</b></a>
+    <div class="disc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3v6a5 5 0 0 0 10 0V3M11 14v2a4 4 0 0 0 8 0v-1"/><circle cx="19" cy="13" r="2"/></svg></div>
+    <div><h2>Better health,<br><span>smarter care.</span></h2><p>Track, screen and stay on top of your diabetes.</p></div>
+  </aside>
+  <main class="form">
+    <div class="box">
+      <h1>Welcome back</h1>
+      <p class="sub">Log in to your account.</p>
+      <form id="loginForm" novalidate>
+        <label for="email">Email</label>
+        <div class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input type="email" id="email" placeholder="you@example.com" autocomplete="email" required></div>
+
+      <label for="password">Password</label>
+      <div class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input type="password" id="password" class="has-eye" placeholder="Your password" autocomplete="current-password" required><button type="button" class="eye" data-for="password" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+
+        <button type="submit" class="btn" id="loginButton">Log in</button>
+      </form>
+      <p id="message" role="status" aria-live="polite"></p>
+      <p class="alt">New here? <a href="/register">Create account</a></p>
+    </div>
+  </main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+
+/* ===================== LANGUAGE ===================== */
+// The choice is saved in localStorage key "lang" so other pages can read the same value.
+const LANGS=[["en","English"],["hi","à¤¹à¤¿à¤¨à¥à¤¦à¥€"],["kn","à²•à²¨à³à²¨à²¡"],["ta","à®¤à®®à®¿à®´à¯"],["te","à°¤à±†à°²à±à°—à±"],["ml","à´®à´²à´¯à´¾à´³à´‚"]];
+const LOC={en:undefined,hi:"hi-IN",kn:"kn-IN",ta:"ta-IN",te:"te-IN",ml:"ml-IN"},LI={hi:0,kn:1,ta:2,te:3,ml:4};
+let lang=localStorage.getItem("lang");if(!LANGS.some(l=>l[0]===lang))lang="en";
+// English text : [Hindi, Kannada, Tamil, Telugu, Malayalam]
+const PAGE="Log in";
+const T={
+"Your Health, Our Priority":['à¤†à¤ªà¤•à¤¾ à¤¸à¥à¤µà¤¾à¤¸à¥à¤¥à¥à¤¯, à¤¹à¤®à¤¾à¤°à¥€ à¤ªà¥à¤°à¤¾à¤¥à¤®à¤¿à¤•à¤¤à¤¾','à²¨à²¿à²®à³à²® à²†à²°à³‹à²—à³à²¯, à²¨à²®à³à²® à²†à²¦à³à²¯à²¤à³†','à®‰à®™à¯à®•à®³à¯ à®†à®°à¯‹à®•à¯à®•à®¿à®¯à®®à¯, à®Žà®™à¯à®•à®³à¯ à®®à¯à®©à¯à®©à¯à®°à®¿à®®à¯ˆ','à°®à±€ à°†à°°à±‹à°—à±à°¯à°‚, à°®à°¾ à°ªà±à°°à°¾à°§à°¾à°¨à±à°¯à°¤','à´¨à´¿à´™àµà´™à´³àµà´Ÿàµ† à´†à´°àµ‹à´—àµà´¯à´‚, à´žà´™àµà´™à´³àµà´Ÿàµ† à´®àµàµ»à´—à´£à´¨'],
+"Home":['à¤¹à¥‹à¤®','à²®à³à²–à²ªà³à²Ÿ','à®®à¯à®•à®ªà¯à®ªà¯','à°¹à±‹à°®à±','à´¹àµ‹à´‚'],
+"Dashboard":['à¤¡à¥ˆà¤¶à¤¬à¥‹à¤°à¥à¤¡','à²¡à³à²¯à²¾à²¶à³â€Œà²¬à³‹à²°à³à²¡à³','à®Ÿà®¾à®·à¯à®ªà¯‹à®°à¯à®Ÿà¯','à°¡à°¾à°·à±â€Œà°¬à±‹à°°à±à°¡à±','à´¡à´¾à´·àµà´¬àµ‹àµ¼à´¡àµ'],
+"Monitoring":['à¤¨à¤¿à¤—à¤°à¤¾à¤¨à¥€','à²®à³‡à²²à³à²µà²¿à²šà²¾à²°à²£à³†','à®•à®£à¯à®•à®¾à®£à®¿à®ªà¯à®ªà¯','à°ªà°°à±à°¯à°µà±‡à°•à±à°·à°£','à´¨à´¿à´°àµ€à´•àµà´·à´£à´‚'],
+"Retinopathy Detection":['à¤°à¥‡à¤Ÿà¤¿à¤¨à¥‹à¤ªà¥ˆà¤¥à¥€ à¤œà¤¾à¤‚à¤š','à²°à³†à²Ÿà²¿à²¨à³‹à²ªà²¤à²¿ à²ªà²¤à³à²¤à³†','à®°à¯†à®Ÿà¯à®Ÿà®¿à®©à¯‹à®ªà®¤à®¿ à®•à®£à¯à®Ÿà®±à®¿à®¤à®²à¯','à°°à±†à°Ÿà°¿à°¨à±‹à°ªà°¤à°¿ à°—à±à°°à±à°¤à°¿à°‚à°ªà±','à´±àµ†à´±àµà´±à´¿à´¨àµ‹à´ªàµà´ªà´¤à´¿ à´•à´£àµà´Ÿàµ†à´¤àµà´¤àµ½'],
+"AI Doctor":['à¤à¤†à¤ˆ à¤¡à¥‰à¤•à¥à¤Ÿà¤°','à²Žà² à²µà³ˆà²¦à³à²¯','AI à®®à®°à¯à®¤à¯à®¤à¯à®µà®°à¯','AI à°¡à°¾à°•à±à°Ÿà°°à±','à´Žà´ à´¡àµ‹à´•àµà´Ÿàµ¼'],
+"Medication & Appointments":['à¤¦à¤µà¤¾à¤à¤‚ à¤”à¤° à¤…à¤ªà¥‰à¤‡à¤‚à¤Ÿà¤®à¥‡à¤‚à¤Ÿ','à²”à²·à²§à²¿ à²®à²¤à³à²¤à³ à²…à²ªà²¾à²¯à²¿à²‚à²Ÿà³â€Œà²®à³†à²‚à²Ÿà³â€Œà²—à²³à³','à®®à®°à¯à®¨à¯à®¤à¯à®•à®³à¯ & à®šà®¨à¯à®¤à®¿à®ªà¯à®ªà¯à®•à®³à¯','à°®à°‚à°¦à±à°²à± & à°…à°ªà°¾à°¯à°¿à°‚à°Ÿà±â€Œà°®à±†à°‚à°Ÿà±à°²à±','à´®à´°àµà´¨àµà´¨àµà´•à´³àµà´‚ à´…à´ªàµà´ªàµ‹à´¯à´¿à´¨àµà´±àµà´®àµ†à´¨àµà´±àµà´•à´³àµà´‚'],
+"Nutrition & Diet":['à¤ªà¥‹à¤·à¤£ à¤”à¤° à¤†à¤¹à¤¾à¤°','à²ªà³‹à²·à²£à³† à²®à²¤à³à²¤à³ à²†à²¹à²¾à²°','à®Šà®Ÿà¯à®Ÿà®šà¯à®šà®¤à¯à®¤à¯ & à®‰à®£à®µà¯','à°ªà±‹à°·à°£ & à°†à°¹à°¾à°°à°‚','à´ªàµ‹à´·à´•à´¾à´¹à´¾à´°à´µàµà´‚ à´­à´•àµà´·à´£à´•àµà´°à´®à´µàµà´‚'],
+"Profile":['à¤ªà¥à¤°à¥‹à¤«à¤¼à¤¾à¤‡à¤²','à²ªà³à²°à³Šà²«à³ˆà²²à³','à®šà¯à®¯à®µà®¿à®µà®°à®®à¯','à°ªà±à°°à±Šà°«à±ˆà°²à±','à´ªàµà´°àµŠà´«àµˆàµ½'],
+"Log out":['à¤²à¥‰à¤— à¤†à¤‰à¤Ÿ','à²²à²¾à²—à³ à²”à²Ÿà³','à®µà¯†à®³à®¿à®¯à¯‡à®±à¯','à°²à°¾à°—à± à°…à°µà±à°Ÿà±','à´²àµ‹à´—àµ à´”à´Ÿàµà´Ÿàµ'],
+"Language":['à¤­à¤¾à¤·à¤¾','à²­à²¾à²·à³†','à®®à¯Šà®´à®¿','à°­à°¾à°·','à´­à´¾à´·'],
+"Reminders":['à¤°à¤¿à¤®à¤¾à¤‡à¤‚à¤¡à¤°','à²°à²¿à²®à³ˆà²‚à²¡à²°à³â€Œà²—à²³à³','à®¨à®¿à®©à¯ˆà®µà¯‚à®Ÿà¯à®Ÿà®²à¯à®•à®³à¯','à°°à°¿à°®à±ˆà°‚à°¡à°°à±à°²à±','à´±à´¿à´®àµˆàµ»à´¡à´±àµà´•àµ¾'],
+"Log in":['à¤²à¥‰à¤— à¤‡à¤¨ à¤•à¤°à¥‡à¤‚','à²²à²¾à²—à³ à²‡à²¨à³ à²®à²¾à²¡à²¿','à®‰à®³à¯à®¨à¯à®´à¯ˆà®•','à°²à°¾à°—à°¿à°¨à± à°šà±‡à°¯à°‚à°¡à°¿','à´²àµ‹à´—à´¿àµ» à´šàµ†à´¯àµà´¯àµà´•'],
+"Create account":['à¤–à¤¾à¤¤à¤¾ à¤¬à¤¨à¤¾à¤à¤‚','à²–à²¾à²¤à³† à²°à²šà²¿à²¸à²¿','à®•à®£à®•à¯à®•à¯ˆ à®‰à®°à¯à®µà®¾à®•à¯à®•à¯','à°–à°¾à°¤à°¾ à°¸à±ƒà°·à±à°Ÿà°¿à°‚à°šà°‚à°¡à°¿','à´…à´•àµà´•àµ—à´£àµà´Ÿàµ à´¸àµƒà´·àµà´Ÿà´¿à´•àµà´•àµà´•'],
+"Better health,":['à¤¬à¥‡à¤¹à¤¤à¤° à¤¸à¥à¤µà¤¾à¤¸à¥à¤¥à¥à¤¯,','à²‰à²¤à³à²¤à²® à²†à²°à³‹à²—à³à²¯,','à®šà®¿à®±à®¨à¯à®¤ à®†à®°à¯‹à®•à¯à®•à®¿à®¯à®®à¯,','à°®à±†à°°à±à°—à±ˆà°¨ à°†à°°à±‹à°—à±à°¯à°‚,','à´®àµ†à´šàµà´šà´ªàµà´ªàµ†à´Ÿàµà´Ÿ à´†à´°àµ‹à´—àµà´¯à´‚,'],
+"smarter care.":['à¤¸à¥à¤®à¤¾à¤°à¥à¤Ÿ à¤¦à¥‡à¤–à¤­à¤¾à¤²à¥¤','à²¸à³à²®à²¾à²°à³à²Ÿà³ à²†à²°à³ˆà²•à³†.','à®ªà¯à®¤à¯à®¤à®¿à®šà®¾à®²à®¿à®¤à¯à®¤à®©à®®à®¾à®© à®ªà®°à®¾à®®à®°à®¿à®ªà¯à®ªà¯.','à°¸à±à°®à°¾à°°à±à°Ÿà± à°¸à°‚à°°à°•à±à°·à°£.','à´¸àµà´®à´¾àµ¼à´Ÿàµà´Ÿàµ à´ªà´°à´¿à´šà´°à´£à´‚.'],
+"Welcome back":['à¤µà¤¾à¤ªà¤¸à¥€ à¤ªà¤° à¤¸à¥à¤µà¤¾à¤—à¤¤ à¤¹à¥ˆ','à²®à²°à²³à²¿ à²¸à³à²µà²¾à²—à²¤','à®®à¯€à®£à¯à®Ÿà¯à®®à¯ à®µà®°à¯à®•','à°¤à°¿à°°à°¿à°—à°¿ à°¸à±à°µà°¾à°—à°¤à°‚','à´¤à´¿à´°à´¿à´•àµ† à´¸àµà´µà´¾à´—à´¤à´‚'],
+"Log in to your account.":['à¤…à¤ªà¤¨à¥‡ à¤–à¤¾à¤¤à¥‡ à¤®à¥‡à¤‚ à¤²à¥‰à¤— à¤‡à¤¨ à¤•à¤°à¥‡à¤‚à¥¤','à²¨à²¿à²®à³à²® à²–à²¾à²¤à³†à²—à³† à²²à²¾à²—à³ à²‡à²¨à³ à²®à²¾à²¡à²¿.','à®‰à®™à¯à®•à®³à¯ à®•à®£à®•à¯à®•à®¿à®²à¯ à®‰à®³à¯à®¨à¯à®´à¯ˆà®¯à¯à®™à¯à®•à®³à¯.','à°®à±€ à°–à°¾à°¤à°¾à°²à±‹ à°²à°¾à°—à°¿à°¨à± à°šà±‡à°¯à°‚à°¡à°¿.','à´¨à´¿à´™àµà´™à´³àµà´Ÿàµ† à´…à´•àµà´•àµ—à´£àµà´Ÿà´¿à´²àµ‡à´•àµà´•àµ à´²àµ‹à´—à´¿àµ» à´šàµ†à´¯àµà´¯àµà´•.'],
+"Track, screen and stay on top of your diabetes.":['à¤…à¤ªà¤¨à¥‡ à¤®à¤§à¥à¤®à¥‡à¤¹ à¤•à¥‹ à¤Ÿà¥à¤°à¥ˆà¤• à¤•à¤°à¥‡à¤‚, à¤œà¤¾à¤‚à¤š à¤•à¤°à¥‡à¤‚ à¤”à¤° à¤¨à¤¿à¤¯à¤‚à¤¤à¥à¤°à¤£ à¤®à¥‡à¤‚ à¤°à¤–à¥‡à¤‚à¥¤','à²¨à²¿à²®à³à²® à²®à²§à³à²®à³‡à²¹à²µà²¨à³à²¨à³ à²Ÿà³à²°à³à²¯à²¾à²•à³ à²®à²¾à²¡à²¿, à²¤à²ªà²¾à²¸à²£à³† à²®à²¾à²¡à²¿ à²®à²¤à³à²¤à³ à²¨à²¿à²¯à²‚à²¤à³à²°à²£à²¦à²²à³à²²à²¿à²¡à²¿.','à®‰à®™à¯à®•à®³à¯ à®¨à¯€à®°à®¿à®´à®¿à®µà¯ˆà®•à¯ à®•à®£à¯à®•à®¾à®£à®¿à®¤à¯à®¤à¯, à®ªà®°à®¿à®šà¯‹à®¤à®¿à®¤à¯à®¤à¯, à®•à®Ÿà¯à®Ÿà¯à®•à¯à®•à¯à®³à¯ à®µà¯ˆà®¤à¯à®¤à®¿à®°à¯à®™à¯à®•à®³à¯.','à°®à±€ à°®à°§à±à°®à±‡à°¹à°¾à°¨à±à°¨à°¿ à°Ÿà±à°°à°¾à°•à± à°šà±‡à°¯à°‚à°¡à°¿, à°ªà°°à±€à°•à±à°·à°¿à°‚à°šà±à°•à±‹à°‚à°¡à°¿, à°…à°¦à±à°ªà±à°²à±‹ à°‰à°‚à°šà±à°•à±‹à°‚à°¡à°¿.','à´¨à´¿à´™àµà´™à´³àµà´Ÿàµ† à´ªàµà´°à´®àµ‡à´¹à´‚ à´Ÿàµà´°à´¾à´•àµà´•àµ à´šàµ†à´¯àµà´¯àµà´•, à´ªà´°à´¿à´¶àµ‹à´§à´¿à´•àµà´•àµà´•, à´¨à´¿à´¯à´¨àµà´¤àµà´°à´£à´¤àµà´¤à´¿àµ½ à´¨à´¿àµ¼à´¤àµà´¤àµà´•.'],
+"Email":['à¤ˆà¤®à¥‡à¤²','à²‡à²®à³‡à²²à³','à®®à®¿à®©à¯à®©à®žà¯à®šà®²à¯','à°‡à°®à±†à°¯à°¿à°²à±','à´‡à´®àµ†à´¯à´¿àµ½'],
+"Password":['à¤ªà¤¾à¤¸à¤µà¤°à¥à¤¡','à²ªà²¾à²¸à³â€Œà²µà²°à³à²¡à³','à®•à®Ÿà®µà¯à®šà¯à®šà¯Šà®²à¯','à°ªà°¾à°¸à±â€Œà°µà°°à±à°¡à±','à´ªà´¾à´¸àµâ€Œà´µàµ‡à´¡àµ'],
+"Your password":['à¤†à¤ªà¤•à¤¾ à¤ªà¤¾à¤¸à¤µà¤°à¥à¤¡','à²¨à²¿à²®à³à²® à²ªà²¾à²¸à³â€Œà²µà²°à³à²¡à³','à®‰à®™à¯à®•à®³à¯ à®•à®Ÿà®µà¯à®šà¯à®šà¯Šà®²à¯','à°®à±€ à°ªà°¾à°¸à±â€Œà°µà°°à±à°¡à±','à´¨à´¿à´™àµà´™à´³àµà´Ÿàµ† à´ªà´¾à´¸àµâ€Œà´µàµ‡à´¡àµ'],
+"Show password":['à¤ªà¤¾à¤¸à¤µà¤°à¥à¤¡ à¤¦à¤¿à¤–à¤¾à¤à¤‚','à²ªà²¾à²¸à³â€Œà²µà²°à³à²¡à³ à²¤à³‹à²°à²¿à²¸à²¿','à®•à®Ÿà®µà¯à®šà¯à®šà¯Šà®²à¯à®²à¯ˆà®•à¯ à®•à®¾à®Ÿà¯à®Ÿà¯','à°ªà°¾à°¸à±â€Œà°µà°°à±à°¡à± à°šà±‚à°ªà°¿à°‚à°šà±','à´ªà´¾à´¸àµâ€Œà´µàµ‡à´¡àµ à´•à´¾à´£à´¿à´•àµà´•àµà´•'],
+"Hide password":['à¤ªà¤¾à¤¸à¤µà¤°à¥à¤¡ à¤›à¤¿à¤ªà¤¾à¤à¤‚','à²ªà²¾à²¸à³â€Œà²µà²°à³à²¡à³ à²®à²°à³†à²®à²¾à²¡à²¿','à®•à®Ÿà®µà¯à®šà¯à®šà¯Šà®²à¯à®²à¯ˆ à®®à®±à¯ˆ','à°ªà°¾à°¸à±â€Œà°µà°°à±à°¡à± à°¦à°¾à°šà±','à´ªà´¾à´¸àµâ€Œà´µàµ‡à´¡àµ à´®à´±à´¯àµà´•àµà´•àµà´•'],
+"Logging inâ€¦":['à¤²à¥‰à¤— à¤‡à¤¨ à¤¹à¥‹ à¤°à¤¹à¤¾ à¤¹à¥ˆâ€¦','à²²à²¾à²—à³ à²‡à²¨à³ à²†à²—à³à²¤à³à²¤à²¿à²¦à³†â€¦','à®‰à®³à¯à®¨à¯à®´à¯ˆà®•à®¿à®±à®¤à¯â€¦','à°²à°¾à°—à°¿à°¨à± à°…à°µà±à°¤à±‹à°‚à°¦à°¿â€¦','à´²àµ‹à´—à´¿àµ» à´šàµ†à´¯àµà´¯àµà´¨àµà´¨àµâ€¦'],
+"Checking your detailsâ€¦":['à¤†à¤ªà¤•à¤¾ à¤µà¤¿à¤µà¤°à¤£ à¤œà¤¾à¤‚à¤šà¤¾ à¤œà¤¾ à¤°à¤¹à¤¾ à¤¹à¥ˆâ€¦','à²¨à²¿à²®à³à²® à²µà²¿à²µà²°à²—à²³à²¨à³à²¨à³ à²ªà²°à²¿à²¶à³€à²²à²¿à²¸à²²à²¾à²—à³à²¤à³à²¤à²¿à²¦à³†â€¦','à®‰à®™à¯à®•à®³à¯ à®µà®¿à®µà®°à®™à¯à®•à®³à¯ˆà®šà¯ à®šà®°à®¿à®ªà®¾à®°à¯à®•à¯à®•à®¿à®±à®¤à¯â€¦','à°®à±€ à°µà°¿à°µà°°à°¾à°²à°¨à± à°¤à°¨à°¿à°–à±€ à°šà±‡à°¸à±à°¤à±‹à°‚à°¦à°¿â€¦','à´¨à´¿à´™àµà´™à´³àµà´Ÿàµ† à´µà´¿à´µà´°à´™àµà´™àµ¾ à´ªà´°à´¿à´¶àµ‹à´§à´¿à´•àµà´•àµà´¨àµà´¨àµâ€¦'],
+"Please enter email and password.":['à¤•à¥ƒà¤ªà¤¯à¤¾ à¤ˆà¤®à¥‡à¤² à¤”à¤° à¤ªà¤¾à¤¸à¤µà¤°à¥à¤¡ à¤¦à¤°à¥à¤œ à¤•à¤°à¥‡à¤‚à¥¤','à²¦à²¯à²µà²¿à²Ÿà³à²Ÿà³ à²‡à²®à³‡à²²à³ à²®à²¤à³à²¤à³ à²ªà²¾à²¸à³â€Œà²µà²°à³à²¡à³ à²¨à²®à³‚à²¦à²¿à²¸à²¿.','à®¤à®¯à®µà¯à®šà¯†à®¯à¯à®¤à¯ à®®à®¿à®©à¯à®©à®žà¯à®šà®²à¯ à®®à®±à¯à®±à¯à®®à¯ à®•à®Ÿà®µà¯à®šà¯à®šà¯Šà®²à¯à®²à¯ˆ à®‰à®³à¯à®³à®¿à®Ÿà¯à®™à¯à®•à®³à¯.','à°¦à°¯à°šà±‡à°¸à°¿ à°‡à°®à±†à°¯à°¿à°²à± à°®à°°à°¿à°¯à± à°ªà°¾à°¸à±â€Œà°µà°°à±à°¡à± à°¨à°®à±‹à°¦à± à°šà±‡à°¯à°‚à°¡à°¿.','à´¦à´¯à´µà´¾à´¯à´¿ à´‡à´®àµ†à´¯à´¿à´²àµà´‚ à´ªà´¾à´¸àµâ€Œà´µàµ‡à´¡àµà´‚ à´¨àµ½à´•àµà´•.'],
+"Login worked, but user information was not returned.":['à¤²à¥‰à¤— à¤‡à¤¨ à¤¸à¤«à¤² à¤°à¤¹à¤¾, à¤²à¥‡à¤•à¤¿à¤¨ à¤‰à¤ªà¤¯à¥‹à¤—à¤•à¤°à¥à¤¤à¤¾ à¤•à¥€ à¤œà¤¾à¤¨à¤•à¤¾à¤°à¥€ à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¥€à¥¤','à²²à²¾à²—à³ à²‡à²¨à³ à²¯à²¶à²¸à³à²µà²¿à²¯à²¾à²¯à²¿à²¤à³, à²†à²¦à²°à³† à²¬à²³à²•à³†à²¦à²¾à²°à²° à²®à²¾à²¹à²¿à²¤à²¿ à²¬à²°à²²à²¿à²²à³à²².','à®‰à®³à¯à®¨à¯à®´à¯ˆà®µà¯ à®µà¯†à®±à¯à®±à®¿, à®†à®©à®¾à®²à¯ à®ªà®¯à®©à®°à¯ à®¤à®•à®µà®²à¯ à®µà®°à®µà®¿à®²à¯à®²à¯ˆ.','à°²à°¾à°—à°¿à°¨à± à°µà°¿à°œà°¯à°µà°‚à°¤à°®à±ˆà°‚à°¦à°¿, à°•à°¾à°¨à±€ à°µà°¿à°¨à°¿à°¯à±‹à°—à°¦à°¾à°°à± à°¸à°®à°¾à°šà°¾à°°à°‚ à°°à°¾à°²à±‡à°¦à±.','à´²àµ‹à´—à´¿àµ» à´µà´¿à´œà´¯à´¿à´šàµà´šàµ, à´ªà´•àµà´·àµ‡ à´‰à´ªà´¯àµ‹à´•àµà´¤àµƒ à´µà´¿à´µà´°à´™àµà´™àµ¾ à´²à´­à´¿à´šàµà´šà´¿à´²àµà´².'],
+"Login successful!":['à¤²à¥‰à¤— à¤‡à¤¨ à¤¸à¤«à¤²!','à²²à²¾à²—à³ à²‡à²¨à³ à²¯à²¶à²¸à³à²µà²¿!','à®‰à®³à¯à®¨à¯à®´à¯ˆà®µà¯ à®µà¯†à®±à¯à®±à®¿!','à°²à°¾à°—à°¿à°¨à± à°µà°¿à°œà°¯à°µà°‚à°¤à°‚!','à´²àµ‹à´—à´¿àµ» à´µà´¿à´œà´¯à´¿à´šàµà´šàµ!'],
+"Invalid email or password.":['à¤ˆà¤®à¥‡à¤² à¤¯à¤¾ à¤ªà¤¾à¤¸à¤µà¤°à¥à¤¡ à¤—à¤²à¤¤ à¤¹à¥ˆà¥¤','à²‡à²®à³‡à²²à³ à²…à²¥à²µà²¾ à²ªà²¾à²¸à³â€Œà²µà²°à³à²¡à³ à²¤à²ªà³à²ªà²¾à²—à²¿à²¦à³†.','à®®à®¿à®©à¯à®©à®žà¯à®šà®²à¯ à®…à®²à¯à®²à®¤à¯ à®•à®Ÿà®µà¯à®šà¯à®šà¯Šà®²à¯ à®¤à®µà®±à®¾à®©à®¤à¯.','à°‡à°®à±†à°¯à°¿à°²à± à°²à±‡à°¦à°¾ à°ªà°¾à°¸à±â€Œà°µà°°à±à°¡à± à°¤à°ªà±à°ªà±.','à´‡à´®àµ†à´¯à´¿à´²àµ‹ à´ªà´¾à´¸àµâ€Œà´µàµ‡à´¡àµ‹ à´¤àµ†à´±àµà´±à´¾à´£àµ.'],
+"Cannot connect to the server. Please make sure FastAPI is running.":['à¤¸à¤°à¥à¤µà¤° à¤¸à¥‡ à¤•à¤¨à¥‡à¤•à¥à¤Ÿ à¤¨à¤¹à¥€à¤‚ à¤¹à¥‹ à¤ªà¤¾ à¤°à¤¹à¤¾à¥¤ à¤•à¥ƒà¤ªà¤¯à¤¾ à¤¸à¥à¤¨à¤¿à¤¶à¥à¤šà¤¿à¤¤ à¤•à¤°à¥‡à¤‚ à¤•à¤¿ FastAPI à¤šà¤² à¤°à¤¹à¤¾ à¤¹à¥ˆà¥¤','à²¸à²°à³à²µà²°à³â€Œà²—à³† à²¸à²‚à²ªà²°à³à²•à²¿à²¸à²²à³ à²¸à²¾à²§à³à²¯à²µà²¾à²—à³à²¤à³à²¤à²¿à²²à³à²². FastAPI à²šà²¾à²²à²¨à³†à²¯à²²à³à²²à²¿à²¦à³† à²Žà²‚à²¦à³ à²–à²šà²¿à²¤à²ªà²¡à²¿à²¸à²¿.','à®šà®°à¯à®µà®°à¯à®Ÿà®©à¯ à®‡à®£à¯ˆà®•à¯à®• à®®à¯à®Ÿà®¿à®¯à®µà®¿à®²à¯à®²à¯ˆ. FastAPI à®‡à®¯à®™à¯à®•à¯à®•à®¿à®±à®¤à®¾ à®Žà®©à¯à®ªà®¤à¯ˆ à®‰à®±à¯à®¤à®¿à®šà¯†à®¯à¯à®¯à¯à®™à¯à®•à®³à¯.','à°¸à°°à±à°µà°°à±â€Œà°•à± à°•à°¨à±†à°•à±à°Ÿà± à°•à°¾à°²à±‡à°•à°ªà±‹à°¤à±à°¨à±à°¨à°¾à°‚. FastAPI à°¨à°¡à±à°¸à±à°¤à±‹à°‚à°¦à°¨à°¿ à°¨à°¿à°°à±à°§à°¾à°°à°¿à°‚à°šà±à°•à±‹à°‚à°¡à°¿.','à´¸àµ†àµ¼à´µà´±àµà´®à´¾à´¯à´¿ à´¬à´¨àµà´§à´¿à´ªàµà´ªà´¿à´•àµà´•à´¾àµ» à´•à´´à´¿à´¯àµà´¨àµà´¨à´¿à´²àµà´². FastAPI à´ªàµà´°à´µàµ¼à´¤àµà´¤à´¿à´•àµà´•àµà´¨àµà´¨àµà´£àµà´Ÿàµ†à´¨àµà´¨àµ à´‰à´±à´ªàµà´ªà´¾à´•àµà´•àµà´•.'],
+"New here?":['à¤¯à¤¹à¤¾à¤‚ à¤¨à¤ à¤¹à¥ˆà¤‚?','à²‡à²²à³à²²à²¿ à²¹à³Šà²¸à²¬à²°à³‡?','à®ªà¯à®¤à®¿à®¯à®µà®°à®¾?','à°‡à°•à±à°•à°¡ à°•à±Šà°¤à±à°¤à°µà°¾à°°à°¾?','à´ªàµà´¤à´¿à´¯à´¤à´¾à´£àµ‹?']
+};
+const R=[];
+const tr=k=>(lang==="en"||!T[k])?k:T[k][LI[lang]];
+function tx(s){
+  if(lang==="en")return s;
+  const v=s.trim();
+  if(T[v])return s.replace(v,()=>T[v][LI[lang]]);
+  for(const[re,t]of R){if(re.test(s))return s.replace(re,t[LI[lang]])}
+  return s;
+}
+const skip={acceptNode:n=>n.parentElement&&n.parentElement.closest("script,style,.nt,select[data-lang]")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT};
+function applyLang(){
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,skip);let n;
+  while(n=w.nextNode()){
+    if(n.__o===undefined)n.__o=n.nodeValue;
+    const t=tx(n.__o);if(n.nodeValue!==t)n.nodeValue=t;
+  }
+  document.querySelectorAll("[placeholder],[aria-label],[title],[alt]").forEach(el=>{
+    el.__a=el.__a||{};
+    ["placeholder","aria-label","title","alt"].forEach(a=>{
+      if(!el.hasAttribute(a))return;
+      if(!(a in el.__a))el.__a[a]=el.getAttribute(a);
+      const t=tx(el.__a[a]);if(el.getAttribute(a)!==t)el.setAttribute(a,t);
+    });
+  });
+  document.title=tx(PAGE)+" | Diabetes AI Care";
+}
+// Translate new content automatically whenever the page renders it
+let raf;new MutationObserver(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(applyLang)}).observe(document.body,{childList:true,subtree:true});
+const sels=document.querySelectorAll("select[data-lang]");
+sels.forEach(s=>{s.innerHTML=LANGS.map(([c,n])=>`<option value="${c}">${n}</option>`).join("");s.value=lang;s.onchange=()=>{lang=s.value;localStorage.setItem("lang",lang);sels.forEach(x=>x.value=lang);document.documentElement.lang=lang;applyLang();if(typeof onLang==="function")onLang()}});
+document.documentElement.lang=lang;
+/* =================== END LANGUAGE =================== */
+
+// Called when the user picks another language: keep the eye buttons' labels in the right state
+function onLang(){document.querySelectorAll(".eye").forEach(b=>{const i=document.getElementById(b.dataset.for);b.setAttribute("aria-label",tr(i.type==="password"?"Show password":"Hide password"))})}
+
+document.querySelectorAll(".eye").forEach(b=>b.onclick=()=>{
+  const i=document.getElementById(b.dataset.for),show=i.type==="password";
+  i.type=show?"text":"password";b.setAttribute("aria-label",tr(show?"Hide password":"Show password"));
+});
+const msg=document.getElementById("message");
+function say(t,c){msg.textContent=t;msg.className=c||""}
+
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;
+  const b=document.getElementById("loginButton");
+  if(!email||!password){say("Please enter email and password.","err");return}
+  b.disabled=true;b.textContent="Logging inâ€¦";say("Checking your detailsâ€¦","info");
+  try{
+    const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"include",body:JSON.stringify({email,password})});
+    let d={};try{d=JSON.parse(await r.text())}catch(err){console.error("Server did not return JSON:",err)}
+    if(r.ok){
+      if(!d.user_id){say("Login worked, but user information was not returned.","err");b.disabled=false;b.textContent="Log in";return}
+      // Save the logged-in user (same keys as before)
+      localStorage.setItem("user_id",d.user_id);
+      localStorage.setItem("user_name",d.name||"");
+      say("Login successful!","ok");
+      setTimeout(()=>location.href="/",500);return;
+    }
+    const m=typeof d.detail==="string"&&d.detail.trim()?d.detail:"Invalid email or password.";
+    say(m,"err");
+  }catch(err){
+    console.error("Login connection error:",err);
+    say("Cannot connect to the server. Please make sure FastAPI is running.","err");
+  }
+  b.disabled=false;b.textContent="Log in";
+});
+</script>
+</body>
+</html>
+
+
